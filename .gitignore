@@ -1,0 +1,5 @@
+# Gitignore for website repository
+.DS_Store
+*.tmp
+downloads/*.exe
+*.exe
