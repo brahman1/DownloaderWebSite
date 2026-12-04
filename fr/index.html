@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Live & VOD Downloader | Gestionnaire de téléchargement pour vidéos, lives et fichiers</title>
-  <meta name="description" content="Un seul gestionnaire pour tout : vidéos et lives de plus de 1000 sites, fichiers en multi-connexion, torrents, liste de chaînes enregistrées automatiquement, planificateur et extension navigateur. Windows, macOS et Linux.">
+  <meta name="description" content="Un seul gestionnaire pour tout : vidéos et lives de plus de 1000 sites, fichiers en multi-connexion, torrents, liste de chaînes enregistrées automatiquement, planificateur et extension navigateur. Pour Windows ; macOS et Linux bientôt.">
   <meta property="og:title" content="Live & VOD Downloader">
-  <meta property="og:description" content="Vidéos, lives, fichiers et torrents dans un seul gestionnaire de téléchargement pour Windows, macOS et Linux.">
+  <meta property="og:description" content="Vidéos, lives, fichiers et torrents dans un seul gestionnaire de téléchargement pour Windows.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://brahman1.github.io/DownloaderWebSite/fr/">
@@ -53,7 +53,7 @@
         <a class="btn btn-primary" href="#download">Télécharger gratuitement</a>
         <a class="btn btn-secondary" href="#features">Voir les fonctions</a>
       </div>
-      <p class="hero-note">Essai gratuit de 10 téléchargements · Windows, macOS et Linux</p>
+      <p class="hero-note">Essai gratuit de 10 téléchargements · Windows 10/11 · macOS et Linux bientôt</p>
 
       <ul class="platforms-bar animate-on-scroll" aria-label="Plateformes prises en charge">
         <li class="platform-tag">🟣 Twitch</li>
@@ -219,32 +219,24 @@
           </div>
           <a href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Live_and_VOD_Downloader_Setup.exe" class="btn-download">Télécharger pour Windows (.exe)</a>
         </div>
-        <div class="download-card">
+        <div class="download-card is-soon">
           <div>
             <div class="os-icon" aria-hidden="true">🍎</div>
-            <h3>macOS (Apple Silicon)</h3>
-            <p class="os-subtitle">Mac M1, M2, M3, M4</p>
+            <h3>macOS</h3>
+            <p class="os-subtitle">Apple Silicon et Intel</p>
           </div>
-          <a href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Live_and_VOD_Downloader_macOS_arm64.dmg" class="btn-download">Télécharger pour Apple Silicon (.dmg)</a>
+          <span class="btn-download btn-disabled" aria-disabled="true">Bientôt disponible</span>
         </div>
-        <div class="download-card">
-          <div>
-            <div class="os-icon" aria-hidden="true">🍏</div>
-            <h3>macOS (Intel)</h3>
-            <p class="os-subtitle">Mac à processeur Intel</p>
-          </div>
-          <a href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Live_and_VOD_Downloader_macOS_x64.dmg" class="btn-download">Télécharger pour Mac Intel (.dmg)</a>
-        </div>
-        <div class="download-card">
+        <div class="download-card is-soon">
           <div>
             <div class="os-icon" aria-hidden="true">🐧</div>
             <h3>Linux</h3>
-            <p class="os-subtitle">Ubuntu, Debian, Fedora, Arch (.zip)</p>
+            <p class="os-subtitle">Ubuntu, Debian, Fedora, Arch</p>
           </div>
-          <a href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Live_and_VOD_Downloader_Linux.zip" class="btn-download">Télécharger pour Linux (.zip)</a>
+          <span class="btn-download btn-disabled" aria-disabled="true">Bientôt disponible</span>
         </div>
       </div>
-      <p class="download-note">Sur macOS et Linux, le multi-connexion et les torrents utilisent aria2 : installez-le avec <code>brew install aria2</code> ou <code>sudo apt install aria2</code>. Sur Windows, il est inclus.</p>
+      <p class="download-note">Version 1.5.0 · <a href="https://github.com/brahman1/DownloaderWebSite/releases/latest">Notes de version et SHA-256</a></p>
     </section>
 
     <!-- Avis SmartScreen -->
@@ -285,11 +277,11 @@
         </details>
         <details>
           <summary>Faut-il installer autre chose ?</summary>
-          <p>Pas sur Windows : tout est inclus. Sur macOS et Linux, installez aria2 pour le multi-connexion et les torrents (<code>brew install aria2</code> ou <code>sudo apt install aria2</code>).</p>
+          <p>Non. Le moteur vidéo, aria2 et FFmpeg sont inclus dans l'installeur.</p>
         </details>
         <details>
-          <summary>macOS dit que l'app ne peut pas être ouverte</summary>
-          <p>Faites un clic droit sur l'app, choisissez Ouvrir, puis confirmez. Vous pouvez aussi l'autoriser dans Réglages Système → Confidentialité et sécurité → Ouvrir quand même.</p>
+          <summary>Existe-t-il une version Mac ou Linux ?</summary>
+          <p>Pas encore pour cette version : elle est disponible pour Windows 10/11. Les versions macOS et Linux sont en préparation.</p>
         </details>
         <details>
           <summary>Que deviennent mes données ?</summary>
@@ -306,7 +298,7 @@
   <footer>
     <div class="container">
       <p>&copy; 2026 Live & VOD Downloader</p>
-      <p class="footer-small">Windows 10/11, macOS (Intel et Apple Silicon) et Linux · <a href="../" lang="en">English version</a></p>
+      <p class="footer-small">Windows 10/11 · macOS et Linux bientôt · <a href="../" lang="en">English version</a></p>
     </div>
   </footer>
 

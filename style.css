@@ -681,3 +681,26 @@ footer .footer-small {
   .smartscreen-card { padding: 1.5rem; }
   .logo span { font-size: 1.05rem; }
 }
+
+/* Platforms not released yet */
+.download-card.is-soon {
+  background: #f8fafc;
+  border-style: dashed;
+}
+
+.download-card.is-soon:hover {
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.btn-download.btn-disabled {
+  background: #e2e8f0;
+  color: #64748b;
+  box-shadow: none;
+  cursor: default;
+}
+
+.btn-download.btn-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
