@@ -1,23 +1,19 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // Intersection Observer for scroll animations
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-  };
+// Content stays visible without JavaScript: the hidden-until-scrolled style only applies under .js.
+document.documentElement.classList.add('js');
 
-  const observer = new IntersectionObserver((entries, observer) => {
+document.addEventListener('DOMContentLoaded', () => {
+  const animated = document.querySelectorAll('.animate-on-scroll');
+  if (!('IntersectionObserver' in window)) {
+    animated.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
-  }, observerOptions);
-
-  // Select all elements that need to be animated
-  const animatedElements = document.querySelectorAll('.animate-on-scroll');
-  animatedElements.forEach(el => {
-    observer.observe(el);
-  });
+  }, { threshold: 0.1 });
+  animated.forEach(el => observer.observe(el));
 });
