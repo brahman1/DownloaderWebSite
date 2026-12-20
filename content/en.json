@@ -11,10 +11,12 @@
     "home": "Home",
     "breadcrumbLabel": "Breadcrumb",
     "cta": "Download for Windows",
-    "ctaNote": "Free trial of 10 downloads · Windows 10 and 11 · Interface in English and French",
+    "ctaNote": "14-day Pro trial, then free · Windows 10 and 11 · Interface in English and French",
     "moreUses": "Also with Aval",
     "footerPlatforms": "Windows 10 and 11 · macOS and Linux coming soon",
     "footerLegal": "Only download what you have the right to download: your own videos, free content, or content whose author allows it.",
+
+    "privacy": "Privacy",
     "trademarks": "Twitch, Kick, YouTube and Internet Download Manager are trademarks of their respective owners. Aval is not affiliated with them.",
     "shotDownloadsAlt": "The Aval window: one list with a live recording, videos, files and a torrent in progress, and a panel showing the 16 connections and the speed curve of the selected file.",
     "shotChannelsAlt": "The watched channels screen of Aval: four channels, one of them live and being recorded."
@@ -83,7 +85,7 @@
     },
     "download": {
       "h2": "Download Aval",
-      "intro": "Free trial of 10 downloads, then a licence unlocks everything.",
+      "intro": "Everything is unlocked for 14 days. After that Aval stays free, with limits, and a licence unlocks everything.",
       "windows": "Windows",
       "windowsSub": "Windows 10 and 11 (64-bit)",
       "button": "Download for Windows (.exe)",
@@ -108,7 +110,7 @@
       "h2": "Frequently asked questions",
       "intro": "Short answers to the most common questions.",
       "items": [
-        { "q": "Is Aval free?", "a": "You get a free trial of 10 downloads, up to 720p. A licence unlocks unlimited downloads, 1080p and audio only. The licence is checked online from time to time and keeps working offline for 7 days." },
+        { "q": "Is Aval free?", "a": "Yes. Everything is unlocked for the first 14 days, then the free version keeps working: up to 1080p, 2 downloads at a time, 1 live recording at a time. Aval Pro adds the original quality up to 4K, unlimited lives and channels, batch add and more. A licence is checked online from time to time and keeps working offline for 7 days." },
         { "q": "I had Live & VOD Downloader. What changes?", "a": "Only the name and the interface. Aval installs over the previous version and keeps your download list, your settings and your licence." },
         { "q": "Which sites work?", "a": "Video pages from 1000+ sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit and many more), any direct link to a file, and torrents. Sites change often: Aval updates its video engine by itself to keep up." },
         { "q": "Do I need to install anything else?", "a": "No. The video engine, aria2 and FFmpeg are included in the installer." },
@@ -143,11 +145,11 @@
       ],
       "faqTitle": "Questions about Twitch VODs",
       "faq": [
-        { "q": "Can I download a VOD in source quality?", "a": "Yes, up to 1080p at 60 frames per second with a licence. The free trial goes up to 720p." },
+        { "q": "Can I download a VOD in source quality?", "a": "Yes, up to 1080p at 60 frames per second, in the free version too." },
         { "q": "Can I download several VODs at once?", "a": "Yes. Paste a list of links with batch add: they wait in the queue and download one after the other, or several at a time." },
         { "q": "Can I download someone else's VOD?", "a": "Only if you have the right to: your own broadcasts, or those whose author allows it. Respect Twitch's terms and copyright law." }
       ],
-      "cta": { "h2": "Save your VODs before they are gone", "p": "Free trial of 10 downloads. No account needed." }
+      "cta": { "h2": "Save your VODs before they are gone", "p": "14-day Pro trial, then free. No account needed." }
     },
     "live": {
       "slug": "record-live-streams",
@@ -172,11 +174,11 @@
       "faqTitle": "Questions about recording lives",
       "faq": [
         { "q": "Does my computer have to stay on?", "a": "Yes. The recording happens on your PC, so it must be on, connected and not asleep. The Aval window can stay closed." },
-        { "q": "Can Aval record several lives at the same time?", "a": "Yes. The number of simultaneous downloads is a setting, up to 10." },
+        { "q": "Can Aval record several lives at the same time?", "a": "Yes. The number of simultaneous downloads is a setting: 2 in the free version, up to 10 with Aval Pro." },
         { "q": "Can I record subscriber-only lives?", "a": "Yes, if you are subscribed: sign in to the site once inside Aval, with your own account." },
         { "q": "Can I record any channel?", "a": "Only record what you have the right to keep: your own lives, or those whose author allows it." }
       ],
-      "cta": { "h2": "Never miss a live again", "p": "Free trial of 10 downloads. No account needed." }
+      "cta": { "h2": "Never miss a live again", "p": "14-day Pro trial, then free. No account needed." }
     },
     "idm": {
       "slug": "idm-alternative",
@@ -206,17 +208,17 @@
           ["Video sites", "Paste the page link, 1000+ sites", "Through the browser integration"],
           ["Automatic recording of live channels", "Yes", "No"],
           ["Queue and scheduler", "Yes", "Yes"],
-          ["Free trial", "10 downloads", "30 days"]
+          ["Free trial", "14 days, then free with limits", "30 days"]
         ],
         "note": "Comparison based on the public feature lists, checked in December 2026."
       },
       "faqTitle": "Questions about switching",
       "faq": [
-        { "q": "Is Aval free?", "a": "Aval has a free trial of 10 downloads. A licence then unlocks unlimited downloads." },
+        { "q": "Is Aval free?", "a": "Yes: 14 days with everything unlocked, then a free version with limits (1080p, 2 downloads at a time). Aval Pro removes them." },
         { "q": "Does Aval catch downloads from my browser?", "a": "Yes, with its extension for Chrome, Edge and Firefox. It is linked to the app with a one-time code. The store listings are coming soon." },
         { "q": "Can I keep both programs?", "a": "Yes. Aval installs separately. If both browser extensions are active, turn off download capture in one of them so they do not catch the same file." }
       ],
-      "cta": { "h2": "Try Aval on your next download", "p": "Free trial of 10 downloads. No account needed." }
+      "cta": { "h2": "Try Aval on your next download", "p": "14-day Pro trial, then free. No account needed." }
     }
   }
 }

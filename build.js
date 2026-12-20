@@ -135,7 +135,7 @@ function footer(all, content, key) {
       </div>
       <p class="small">${esc(ui.footerLegal)}</p>
       <p class="small">${esc(ui.trademarks)}</p>
-      <p class="small">&copy; ${YEAR} Aval</p>
+      <p class="small">&copy; ${YEAR} Aval · <a href="${up}privacy.html">${esc(ui.privacy)}</a></p>
     </div>
   </footer>
 </body>

@@ -11,10 +11,12 @@
     "home": "Início",
     "breadcrumbLabel": "Trilha de navegação",
     "cta": "Baixar para Windows",
-    "ctaNote": "Teste grátis de 10 downloads · Windows 10 e 11 · Interface em inglês e francês",
+    "ctaNote": "Teste Pro de 14 dias, depois grátis · Windows 10 e 11 · Interface em inglês e francês",
     "moreUses": "Também com o Aval",
     "footerPlatforms": "Windows 10 e 11 · macOS e Linux em breve",
     "footerLegal": "Baixe apenas o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou conteúdo cujo autor permite.",
+
+    "privacy": "Privacidade",
     "trademarks": "Twitch, Kick, YouTube e Internet Download Manager são marcas de seus respectivos proprietários. O Aval não tem vínculo com eles.",
     "shotDownloadsAlt": "A janela do Aval: uma lista com uma gravação de live, vídeos, arquivos e um torrent em andamento, e um painel que mostra as 16 conexões e a curva de velocidade do arquivo selecionado.",
     "shotChannelsAlt": "A tela de canais monitorados do Aval: quatro canais, um deles ao vivo e sendo gravado."
@@ -83,7 +85,7 @@
     },
     "download": {
       "h2": "Baixar o Aval",
-      "intro": "Teste grátis de 10 downloads; depois, uma licença libera tudo.",
+      "intro": "Tudo fica liberado por 14 dias. Depois o Aval continua grátis, com limites, e uma licença libera tudo.",
       "windows": "Windows",
       "windowsSub": "Windows 10 e 11 (64 bits)",
       "button": "Baixar para Windows (.exe)",
@@ -108,7 +110,7 @@
       "h2": "Perguntas frequentes",
       "intro": "Respostas curtas para as dúvidas mais comuns.",
       "items": [
-        { "q": "O Aval é gratuito?", "a": "Você tem um teste grátis de 10 downloads, em até 720p. Uma licença libera downloads ilimitados, 1080p e somente áudio. A licença é verificada online de tempos em tempos e continua funcionando offline por 7 dias." },
+        { "q": "O Aval é gratuito?", "a": "Sim. Tudo fica liberado nos primeiros 14 dias; depois a versão grátis continua funcionando: até 1080p, 2 downloads por vez e 1 live gravada por vez. O Aval Pro adiciona a qualidade original até 4K, lives e canais sem limite, downloads em lote e mais. A licença é verificada online de tempos em tempos e continua funcionando offline por 7 dias." },
         { "q": "Eu usava o Live & VOD Downloader. O que muda?", "a": "Apenas o nome e a interface. O Aval é instalado por cima da versão anterior e mantém sua lista de downloads, suas configurações e sua licença." },
         { "q": "Quais sites funcionam?", "a": "Páginas de vídeo de mais de 1.000 sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit e muitos outros), qualquer link direto para um arquivo e torrents. Os sites mudam com frequência: o Aval atualiza sozinho seu motor de vídeo para acompanhar." },
         { "q": "Preciso instalar mais alguma coisa?", "a": "Não. O motor de vídeo, o aria2 e o FFmpeg já vêm no instalador." },
@@ -143,11 +145,11 @@
       ],
       "faqTitle": "Dúvidas sobre VODs da Twitch",
       "faq": [
-        { "q": "Posso baixar um VOD na qualidade original?", "a": "Sim, em até 1080p a 60 quadros por segundo com uma licença. O teste grátis vai até 720p." },
+        { "q": "Posso baixar um VOD na qualidade original?", "a": "Sim, em até 1080p a 60 quadros por segundo, também na versão grátis." },
         { "q": "Posso baixar vários VODs de uma vez?", "a": "Sim. Cole uma lista de links com a adição em lote: eles aguardam na fila e são baixados um após o outro, ou vários ao mesmo tempo." },
         { "q": "Posso baixar o VOD de outra pessoa?", "a": "Somente se você tiver o direito: suas próprias transmissões ou aquelas cujo autor permite. Respeite os termos da Twitch e a lei de direitos autorais." }
       ],
-      "cta": { "h2": "Salve seus VODs antes que eles sumam", "p": "Teste grátis de 10 downloads. Não precisa de conta." }
+      "cta": { "h2": "Salve seus VODs antes que eles sumam", "p": "Teste Pro de 14 dias, depois grátis. Não precisa de conta." }
     },
     "live": {
       "slug": "gravar-lives",
@@ -172,11 +174,11 @@
       "faqTitle": "Dúvidas sobre a gravação de lives",
       "faq": [
         { "q": "Meu computador precisa ficar ligado?", "a": "Sim. A gravação acontece no seu PC, então ele precisa estar ligado, conectado e fora do modo de suspensão. A janela do Aval pode ficar fechada." },
-        { "q": "O Aval consegue gravar várias lives ao mesmo tempo?", "a": "Sim. O número de downloads simultâneos é uma configuração, de até 10." },
+        { "q": "O Aval consegue gravar várias lives ao mesmo tempo?", "a": "Sim. O número de downloads simultâneos é uma configuração: 2 na versão grátis e até 10 com o Aval Pro." },
         { "q": "Posso gravar lives exclusivas para inscritos?", "a": "Sim, se você for inscrito: faça login no site uma única vez dentro do Aval, com a sua própria conta." },
         { "q": "Posso gravar qualquer canal?", "a": "Grave apenas o que você tem o direito de guardar: suas próprias lives ou aquelas cujo autor permite." }
       ],
-      "cta": { "h2": "Não perca mais nenhuma live", "p": "Teste grátis de 10 downloads. Não precisa de conta." }
+      "cta": { "h2": "Não perca mais nenhuma live", "p": "Teste Pro de 14 dias, depois grátis. Não precisa de conta." }
     },
     "idm": {
       "slug": "alternativa-idm",
@@ -206,17 +208,17 @@
           ["Sites de vídeo", "Cole o link da página, mais de 1.000 sites", "Pela integração com o navegador"],
           ["Gravação automática de canais ao vivo", "Sim", "Não"],
           ["Fila e agendador", "Sim", "Sim"],
-          ["Teste grátis", "10 downloads", "30 dias"]
+          ["Teste grátis", "14 dias, depois grátis com limites", "30 dias"]
         ],
         "note": "Comparação baseada nas listas públicas de recursos, verificadas em dezembro de 2026."
       },
       "faqTitle": "Dúvidas sobre a troca",
       "faq": [
-        { "q": "O Aval é gratuito?", "a": "O Aval tem um teste grátis de 10 downloads. Depois, uma licença libera downloads ilimitados." },
+        { "q": "O Aval é gratuito?", "a": "Sim: 14 dias com tudo liberado e depois uma versão grátis com limites (1080p, 2 downloads por vez). O Aval Pro remove esses limites." },
         { "q": "O Aval captura os downloads do meu navegador?", "a": "Sim, com a extensão para Chrome, Edge e Firefox. Ela é vinculada ao app por um código de uso único. A publicação nas lojas vem em breve." },
         { "q": "Posso manter os dois programas?", "a": "Sim. O Aval é instalado separadamente. Se as duas extensões de navegador estiverem ativas, desative a captura de downloads em uma delas para que não peguem o mesmo arquivo." }
       ],
-      "cta": { "h2": "Experimente o Aval no seu próximo download", "p": "Teste grátis de 10 downloads. Não precisa de conta." }
+      "cta": { "h2": "Experimente o Aval no seu próximo download", "p": "Teste Pro de 14 dias, depois grátis. Não precisa de conta." }
     }
   }
 }

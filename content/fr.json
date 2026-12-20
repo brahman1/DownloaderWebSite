@@ -11,10 +11,12 @@
     "home": "Accueil",
     "breadcrumbLabel": "Fil d'Ariane",
     "cta": "Télécharger pour Windows",
-    "ctaNote": "Essai gratuit de 10 téléchargements · Windows 10 et 11 · Interface en français et en anglais",
+    "ctaNote": "Essai Pro de 14 jours, puis gratuit · Windows 10 et 11 · Interface en français et en anglais",
     "moreUses": "Aussi avec Aval",
     "footerPlatforms": "Windows 10 et 11 · macOS et Linux bientôt",
     "footerLegal": "Ne téléchargez que ce que vous avez le droit de télécharger : vos propres vidéos, des contenus libres, ou des contenus dont l'auteur l'autorise.",
+
+    "privacy": "Confidentialité",
     "trademarks": "Twitch, Kick, YouTube et Internet Download Manager sont des marques de leurs propriétaires respectifs. Aval n'est affilié à aucun d'eux.",
     "shotDownloadsAlt": "La fenêtre d'Aval : une seule liste avec un live en cours d'enregistrement, des vidéos, des fichiers et un torrent, et un volet qui montre les 16 connexions et la courbe de vitesse du fichier sélectionné.",
     "shotChannelsAlt": "L'écran des chaînes surveillées d'Aval : quatre chaînes, dont une en direct et en cours d'enregistrement."
@@ -83,7 +85,7 @@
     },
     "download": {
       "h2": "Télécharger Aval",
-      "intro": "Essai gratuit de 10 téléchargements, puis une licence débloque tout.",
+      "intro": "Tout est débloqué pendant 14 jours. Ensuite Aval reste gratuit, avec des limites, et une licence débloque tout.",
       "windows": "Windows",
       "windowsSub": "Windows 10 et 11 (64 bits)",
       "button": "Télécharger pour Windows (.exe)",
@@ -108,7 +110,7 @@
       "h2": "Questions fréquentes",
       "intro": "Des réponses courtes aux questions les plus posées.",
       "items": [
-        { "q": "Aval est-il gratuit ?", "a": "Vous avez un essai gratuit de 10 téléchargements, jusqu'en 720p. Une licence débloque les téléchargements illimités, le 1080p et l'audio seul. La licence est vérifiée en ligne de temps en temps et continue de fonctionner hors ligne pendant 7 jours." },
+        { "q": "Aval est-il gratuit ?", "a": "Oui. Tout est débloqué pendant les 14 premiers jours, puis la version gratuite continue de fonctionner : jusqu'en 1080p, 2 téléchargements à la fois, 1 live enregistré à la fois. Aval Pro ajoute la qualité d'origine jusqu'en 4K, les lives et les chaînes sans limite, l'ajout en lot et plus encore. Une licence est vérifiée en ligne de temps en temps et continue de fonctionner hors ligne pendant 7 jours." },
         { "q": "J'avais Live & VOD Downloader. Qu'est-ce qui change ?", "a": "Seulement le nom et l'interface. Aval s'installe par-dessus l'ancienne version et conserve votre liste de téléchargements, vos réglages et votre licence." },
         { "q": "Quels sites fonctionnent ?", "a": "Les pages vidéo de plus de 1000 sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit et bien d'autres), n'importe quel lien direct vers un fichier, et les torrents. Les sites changent souvent : Aval met à jour son moteur vidéo tout seul pour suivre." },
         { "q": "Faut-il installer autre chose ?", "a": "Non. Le moteur vidéo, aria2 et FFmpeg sont inclus dans l'installeur." },
@@ -143,11 +145,11 @@
       ],
       "faqTitle": "Questions sur les VOD Twitch",
       "faq": [
-        { "q": "Peut-on télécharger une VOD en qualité source ?", "a": "Oui, jusqu'en 1080p à 60 images par seconde avec une licence. L'essai gratuit va jusqu'en 720p." },
+        { "q": "Peut-on télécharger une VOD en qualité source ?", "a": "Oui, jusqu'en 1080p à 60 images par seconde, y compris dans la version gratuite." },
         { "q": "Peut-on télécharger plusieurs VOD d'un coup ?", "a": "Oui. Collez une liste de liens avec l'ajout en lot : ils attendent dans la file et se téléchargent l'un après l'autre, ou plusieurs à la fois." },
         { "q": "Puis-je télécharger la VOD de quelqu'un d'autre ?", "a": "Seulement si vous en avez le droit : vos propres diffusions, ou celles dont l'auteur l'autorise. Respectez les conditions de Twitch et le droit d'auteur." }
       ],
-      "cta": { "h2": "Sauvegardez vos VOD avant qu'elles ne disparaissent", "p": "Essai gratuit de 10 téléchargements. Aucun compte à créer." }
+      "cta": { "h2": "Sauvegardez vos VOD avant qu'elles ne disparaissent", "p": "Essai Pro de 14 jours, puis gratuit. Aucun compte à créer." }
     },
     "live": {
       "slug": "enregistrer-live-twitch",
@@ -172,11 +174,11 @@
       "faqTitle": "Questions sur l'enregistrement des lives",
       "faq": [
         { "q": "Mon ordinateur doit-il rester allumé ?", "a": "Oui. L'enregistrement se fait sur votre PC : il doit être allumé, connecté et pas en veille. La fenêtre d'Aval peut rester fermée." },
-        { "q": "Aval peut-il enregistrer plusieurs lives en même temps ?", "a": "Oui. Le nombre de téléchargements simultanés se règle, jusqu'à 10." },
+        { "q": "Aval peut-il enregistrer plusieurs lives en même temps ?", "a": "Oui. Le nombre de téléchargements simultanés se règle : 2 dans la version gratuite, jusqu'à 10 avec Aval Pro." },
         { "q": "Peut-on enregistrer un live réservé aux abonnés ?", "a": "Oui, si vous êtes abonné : connectez-vous une fois au site dans Aval, avec votre propre compte." },
         { "q": "Puis-je enregistrer n'importe quelle chaîne ?", "a": "N'enregistrez que ce que vous avez le droit de conserver : vos propres lives, ou ceux dont l'auteur l'autorise." }
       ],
-      "cta": { "h2": "Ne ratez plus aucun live", "p": "Essai gratuit de 10 téléchargements. Aucun compte à créer." }
+      "cta": { "h2": "Ne ratez plus aucun live", "p": "Essai Pro de 14 jours, puis gratuit. Aucun compte à créer." }
     },
     "idm": {
       "slug": "alternative-idm",
@@ -206,17 +208,17 @@
           ["Sites vidéo", "Collez le lien de la page, plus de 1000 sites", "Par l'intégration au navigateur"],
           ["Enregistrement automatique des chaînes en direct", "Oui", "Non"],
           ["File d'attente et planificateur", "Oui", "Oui"],
-          ["Essai gratuit", "10 téléchargements", "30 jours"]
+          ["Essai gratuit", "14 jours, puis gratuit avec des limites", "30 jours"]
         ],
         "note": "Comparaison fondée sur les listes de fonctions publiques, vérifiée en décembre 2026."
       },
       "faqTitle": "Questions sur le changement",
       "faq": [
-        { "q": "Aval est-il gratuit ?", "a": "Aval propose un essai gratuit de 10 téléchargements. Une licence débloque ensuite les téléchargements illimités." },
+        { "q": "Aval est-il gratuit ?", "a": "Oui : 14 jours avec tout débloqué, puis une version gratuite avec des limites (1080p, 2 téléchargements à la fois). Aval Pro les supprime." },
         { "q": "Aval capte-t-il les téléchargements de mon navigateur ?", "a": "Oui, avec son extension pour Chrome, Edge et Firefox. Elle se relie à l'app par un code à usage unique. Elle arrive bientôt dans les stores." },
         { "q": "Puis-je garder les deux logiciels ?", "a": "Oui. Aval s'installe à part. Si les deux extensions navigateur sont actives, désactivez la capture des téléchargements dans l'une des deux pour qu'elles ne prennent pas le même fichier." }
       ],
-      "cta": { "h2": "Essayez Aval sur votre prochain téléchargement", "p": "Essai gratuit de 10 téléchargements. Aucun compte à créer." }
+      "cta": { "h2": "Essayez Aval sur votre prochain téléchargement", "p": "Essai Pro de 14 jours, puis gratuit. Aucun compte à créer." }
     }
   }
 }
