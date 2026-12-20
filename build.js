@@ -1,0 +1,403 @@
+// Builds the static site from content/<lang>.json: one home page and three use-case
+// pages per language, with their SEO tags, the links between languages and the sitemap.
+// Run: node build.js   (then: node check.js)
+// The generated .html files are committed: GitHub Pages serves the repository as it is.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const BASE = 'https://brahman1.github.io/DownloaderWebSite/';
+const RELEASES = 'https://github.com/brahman1/DownloaderWebSite/releases/latest';
+const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
+/** First language is the default one, served at the root. */
+const ORDER = ['en', 'fr', 'de', 'es', 'pt-br'];
+const PAGE_KEYS = ['twitch', 'live', 'idm'];
+/** The app speaks English and French: other languages show the English screenshots. */
+const SHOT_LANG = { fr: 'fr' };
+const YEAR = 2026;
+
+const LOGO_PATH = 'M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5';
+const ICONS = {
+  layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M3 9h12"/>',
+  live: '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>',
+  watch: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  tray: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h18M16 12h2"/>',
+  extension: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  queue: '<path d="M3 6h18M3 12h12M3 18h6"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.47 20 20M8.12 8.12 12 12"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>',
+};
+
+const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const svg = (inner, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const logo = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LOGO_PATH}"/></svg>`;
+const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+function loadContent() {
+  return ORDER.map(code => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${code}.json`), 'utf8')));
+}
+
+/** Folder of a page, relative to the site root ('' for the English home page). */
+function dirOf(content, key) {
+  const prefix = content.lang.code === ORDER[0] ? '' : `${content.lang.code}/`;
+  return key === 'home' ? prefix : `${prefix}${content.pages[key].slug}/`;
+}
+const urlOf = (content, key) => BASE + dirOf(content, key);
+
+function head(all, content, key, page, extra) {
+  const dir = dirOf(content, key);
+  const up = '../'.repeat(dir.split('/').length - 1);
+  const alternates = all.map(other => `  <link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}">`).join('\n');
+  const ogDescription = page.ogDescription || page.description;
+  return `<!DOCTYPE html>
+<html lang="${content.lang.hreflang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(page.title)}</title>
+  <meta name="description" content="${esc(page.description)}">
+  <link rel="canonical" href="${urlOf(content, key)}">
+${alternates}
+  <link rel="alternate" hreflang="x-default" href="${urlOf(all[0], key)}">
+  <meta property="og:site_name" content="Aval">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(page.title)}">
+  <meta property="og:description" content="${esc(ogDescription)}">
+  <meta property="og:url" content="${urlOf(content, key)}">
+  <meta property="og:locale" content="${content.lang.og}">
+  <meta property="og:image" content="${BASE}assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b7a75">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="${up}assets/icon-192.png">
+  <link rel="apple-touch-icon" href="${up}assets/icon-192.png">
+  <link rel="stylesheet" href="${up}style.css">
+${extra.map(item => `  ${item}`).join('\n')}
+</head>`;
+}
+
+function header(all, content, key) {
+  const dir = dirOf(content, key);
+  const up = '../'.repeat(dir.split('/').length - 1);
+  const home = up + dirOf(content, 'home');
+  const homeHref = home || './';
+  const anchor = id => (key === 'home' ? `#${id}` : `${homeHref}#${id}`);
+  const ui = content.ui;
+  const languages = all.map(other => {
+    const current = other === content;
+    return `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}"${current ? ' aria-current="true"' : ''}>${esc(other.lang.name)}</a></li>`;
+  }).join('');
+  return `<body>
+  <a class="skip-link" href="#main">${esc(ui.skip)}</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="${homeHref}">${logo(26)}<span>Aval</span></a>
+      <nav aria-label="${esc(ui.navLabel)}">
+        <a href="${anchor('uses')}">${esc(ui.navUses)}</a>
+        <a href="${anchor('features')}">${esc(ui.navFeatures)}</a>
+        <a href="${anchor('faq')}">${esc(ui.navFaq)}</a>
+      </nav>
+      <details class="lang">
+        <summary aria-label="${esc(ui.langMenu)}">${svg('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>', 16)}<span>${esc(content.lang.name)}</span></summary>
+        <ul>${languages}</ul>
+      </details>
+      <a class="btn btn-primary btn-small" href="${anchor('download')}">${esc(ui.navDownload)}</a>
+    </div>
+  </header>`;
+}
+
+function footer(all, content, key) {
+  const dir = dirOf(content, key);
+  const up = '../'.repeat(dir.split('/').length - 1);
+  const ui = content.ui;
+  const uses = PAGE_KEYS.map(page => `<li><a href="${up}${dirOf(content, page)}">${esc(content.pages[page].cardTitle)}</a></li>`).join('');
+  const languages = all.map(other => `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}">${esc(other.lang.name)}</a></li>`).join('');
+  return `  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand">${logo(22)}<span>Aval</span></p>
+          <p>${esc(ui.footerPlatforms)}</p>
+        </div>
+        <ul>${uses}</ul>
+        <ul class="footer-langs">${languages}</ul>
+      </div>
+      <p class="small">${esc(ui.footerLegal)}</p>
+      <p class="small">${esc(ui.trademarks)}</p>
+      <p class="small">&copy; ${YEAR} Aval</p>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function shot(content, name, up, alt, eager) {
+  const lang = SHOT_LANG[content.lang.code] || 'en';
+  const file = theme => `${up}assets/img/aval-${name}-${lang}-${theme}.png`;
+  return `<picture class="shot">
+        <source media="(prefers-color-scheme: dark)" srcset="${file('dark')}">
+        <img src="${file('light')}" width="1280" height="800" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
+      </picture>`;
+}
+
+function faqBlock(title, intro, items, id) {
+  return `    <section class="section container" ${id ? `id="${id}" ` : ''}aria-labelledby="faq-title">
+      <h2 id="faq-title">${esc(title)}</h2>
+${intro ? `      <p class="intro">${esc(intro)}</p>\n` : ''}      <div class="faq-list">
+${items.map(item => `        <details>
+          <summary>${esc(item.q)}</summary>
+          <p>${esc(item.a)}</p>
+        </details>`).join('\n')}
+      </div>
+    </section>`;
+}
+
+const faqSchema = items => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+});
+
+function homePage(all, content) {
+  const h = content.home;
+  const ui = content.ui;
+  const up = '../'.repeat(dirOf(content, 'home').split('/').length - 1);
+  const software = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Aval',
+    alternateName: 'Live & VOD Downloader',
+    description: h.description,
+    url: urlOf(content, 'home'),
+    image: `${BASE}assets/og.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Windows 10, Windows 11',
+    downloadUrl: DOWNLOAD,
+    inLanguage: ['en', 'fr'],
+  };
+  return `${head(all, content, 'home', h, [jsonLd(software), jsonLd(faqSchema(h.faq.items))])}
+${header(all, content, 'home')}
+  <main id="main">
+    <section class="hero container">
+      <p class="badge">${esc(h.badge)}</p>
+      <h1>${esc(h.h1)}</h1>
+      <p class="lead">${esc(h.lead)}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#download">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(ui.cta)}</a>
+        <a class="btn btn-secondary" href="#features">${esc(h.secondaryCta)}</a>
+      </div>
+      <p class="note">${esc(ui.ctaNote)}</p>
+      ${shot(content, 'downloads', up, ui.shotDownloadsAlt, true)}
+      <p class="rename">${esc(h.rename)}</p>
+      <ul class="chips" aria-label="${esc(h.platformsLabel)}">
+${h.platforms.map(name => `        <li>${esc(name)}</li>`).join('\n')}
+      </ul>
+    </section>
+
+    <section class="section container" aria-labelledby="engines-title">
+      <h2 id="engines-title">${esc(h.engines.h2)}</h2>
+      <p class="intro">${esc(h.engines.intro)}</p>
+      <div class="grid grid-3">
+${h.engines.items.map(item => `        <div class="card">
+          <p class="tag">${esc(item.tag)}</p>
+          <h3>${esc(item.h3)}</h3>
+          <p>${esc(item.p)}</p>
+        </div>`).join('\n')}
+      </div>
+    </section>
+
+    <section class="section container" id="uses" aria-labelledby="uses-title">
+      <h2 id="uses-title">${esc(h.audiences.h2)}</h2>
+      <p class="intro">${esc(h.audiences.intro)}</p>
+      <div class="grid grid-3">
+${h.audiences.items.map((item, index) => `        <article class="card card-use">
+          <h3>${esc(item.h3)}</h3>
+          <p>${esc(item.p)}</p>
+          <ul class="ticks">
+${item.points.map(point => `            <li>${esc(point)}</li>`).join('\n')}
+          </ul>
+          <a class="more" href="${up}${dirOf(content, PAGE_KEYS[index])}">${esc(content.pages[PAGE_KEYS[index]].cardTitle)}<span aria-hidden="true"> →</span></a>
+        </article>`).join('\n')}
+      </div>
+    </section>
+
+    <section class="section container" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">${esc(h.features.h2)}</h2>
+      <p class="intro">${esc(h.features.intro)}</p>
+      <div class="grid grid-3">
+${h.features.items.map(item => `        <article class="card card-feature">
+          <span class="icon">${svg(ICONS[item.icon])}</span>
+          <h3>${esc(item.h3)}</h3>
+          <p>${esc(item.p)}</p>
+        </article>`).join('\n')}
+      </div>
+    </section>
+
+    <section class="section container" id="download" aria-labelledby="download-title">
+      <h2 id="download-title">${esc(h.download.h2)}</h2>
+      <p class="intro">${esc(h.download.intro)}</p>
+      <div class="grid grid-3">
+        <div class="card card-os">
+          <h3>${esc(h.download.windows)}</h3>
+          <p>${esc(h.download.windowsSub)}</p>
+          <a class="btn btn-primary" href="${DOWNLOAD}">${esc(h.download.button)}</a>
+        </div>
+        <div class="card card-os is-soon">
+          <h3>${esc(h.download.mac)}</h3>
+          <p>${esc(h.download.macSub)}</p>
+          <span class="btn btn-disabled">${esc(h.download.soon)}</span>
+        </div>
+        <div class="card card-os is-soon">
+          <h3>${esc(h.download.linux)}</h3>
+          <p>${esc(h.download.linuxSub)}</p>
+          <span class="btn btn-disabled">${esc(h.download.soon)}</span>
+        </div>
+      </div>
+      <p class="note"><a href="${RELEASES}">${esc(h.download.notes)}</a></p>
+
+      <aside class="callout" aria-labelledby="smartscreen-title">
+        <p class="tag">${esc(h.smartscreen.badge)}</p>
+        <h3 id="smartscreen-title">${esc(h.smartscreen.h3)}</h3>
+        <p>${esc(h.smartscreen.p)}</p>
+        <ol class="steps">
+${h.smartscreen.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
+        </ol>
+      </aside>
+    </section>
+
+${faqBlock(h.faq.h2, h.faq.intro, h.faq.items, 'faq')}
+  </main>
+${footer(all, content, 'home')}`;
+}
+
+function usePage(all, content, key) {
+  const page = content.pages[key];
+  const ui = content.ui;
+  const up = '../'.repeat(dirOf(content, key).split('/').length - 1);
+  const homeHref = up + dirOf(content, 'home') || './';
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Aval', item: urlOf(content, 'home') },
+      { '@type': 'ListItem', position: 2, name: page.breadcrumb, item: urlOf(content, key) },
+    ],
+  };
+  const others = PAGE_KEYS.filter(other => other !== key);
+  const table = page.table ? `
+    <section class="section container" aria-labelledby="table-title">
+      <h2 id="table-title">${esc(page.table.caption)}</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-title">
+        <table>
+          <thead><tr>${page.table.head.map((cell, index) => (index === 0 ? '<td></td>' : `<th scope="col">${esc(cell)}</th>`)).join('')}</tr></thead>
+          <tbody>
+${page.table.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">${esc(page.table.note)}</p>
+    </section>
+` : '';
+  return `${head(all, content, key, page, [jsonLd(breadcrumb), jsonLd(faqSchema(page.faq))])}
+${header(all, content, key)}
+  <main id="main">
+    <section class="hero hero-page container">
+      <nav class="breadcrumb" aria-label="${esc(ui.breadcrumbLabel)}">
+        <a href="${homeHref}">${esc(ui.home)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(page.breadcrumb)}</span>
+      </nav>
+      <h1>${esc(page.h1)}</h1>
+      <p class="lead">${esc(page.lead)}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="${DOWNLOAD}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(ui.cta)}</a>
+      </div>
+      <p class="note">${esc(ui.ctaNote)}</p>
+      ${shot(content, key === 'live' ? 'channels' : 'downloads', up, key === 'live' ? ui.shotChannelsAlt : ui.shotDownloadsAlt, true)}
+    </section>
+
+    <section class="section container" aria-labelledby="steps-title">
+      <h2 id="steps-title">${esc(page.stepsTitle)}</h2>
+      <ol class="steps steps-row">
+${page.steps.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
+      </ol>
+    </section>
+
+    <section class="section container prose">
+${page.sections.map(section => `      <div class="block">
+        <h2>${esc(section.h2)}</h2>
+${section.p.map(text => `        <p>${esc(text)}</p>`).join('\n')}${section.list.length ? `
+        <ul class="ticks">
+${section.list.map(text => `          <li>${esc(text)}</li>`).join('\n')}
+        </ul>` : ''}
+      </div>`).join('\n')}
+    </section>
+${table}
+${faqBlock(page.faqTitle, '', page.faq, '')}
+
+    <section class="section container">
+      <div class="cta-band">
+        <h2>${esc(page.cta.h2)}</h2>
+        <p>${esc(page.cta.p)}</p>
+        <a class="btn btn-primary" href="${DOWNLOAD}">${esc(ui.cta)}</a>
+      </div>
+      <h2 class="h-small">${esc(ui.moreUses)}</h2>
+      <ul class="more-list">
+${others.map(other => `        <li><a href="${up}${dirOf(content, other)}">${esc(content.pages[other].cardTitle)}<span aria-hidden="true"> →</span></a></li>`).join('\n')}
+      </ul>
+    </section>
+  </main>
+${footer(all, content, key)}`;
+}
+
+function sitemap(all) {
+  const entries = [];
+  for (const key of ['home', ...PAGE_KEYS]) {
+    for (const content of all) {
+      entries.push(`  <url>
+    <loc>${urlOf(content, key)}</loc>
+${all.map(other => `    <xhtml:link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}"/>`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(all[0], key)}"/>
+  </url>`);
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`;
+}
+
+function build() {
+  const all = loadContent();
+  const written = [];
+  const write = (relative, text) => {
+    const file = path.join(ROOT, relative);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, text);
+    written.push(relative);
+  };
+  for (const content of all) {
+    write(`${dirOf(content, 'home')}index.html`, homePage(all, content));
+    for (const key of PAGE_KEYS) write(`${dirOf(content, key)}index.html`, usePage(all, content, key));
+  }
+  write('sitemap.xml', sitemap(all));
+  return written;
+}
+
+module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, BASE, DOWNLOAD };
+
+if (require.main === module) {
+  const written = build();
+  console.log(`${written.length} files written`);
+}

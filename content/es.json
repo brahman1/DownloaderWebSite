@@ -1,0 +1,222 @@
+{
+  "lang": { "code": "es", "hreflang": "es", "og": "es_ES", "name": "Español" },
+  "ui": {
+    "skip": "Ir al contenido",
+    "navLabel": "Principal",
+    "navFeatures": "Funciones",
+    "navUses": "Casos de uso",
+    "navDownload": "Descargar",
+    "navFaq": "FAQ",
+    "langMenu": "Idioma",
+    "home": "Inicio",
+    "breadcrumbLabel": "Ruta de navegación",
+    "cta": "Descargar para Windows",
+    "ctaNote": "Prueba gratuita de 10 descargas · Windows 10 y 11 · Interfaz en inglés y francés",
+    "moreUses": "También con Aval",
+    "footerPlatforms": "Windows 10 y 11 · macOS y Linux próximamente",
+    "footerLegal": "Descarga solo aquello que tengas derecho a descargar: tus propios vídeos, contenido libre o contenido cuyo autor lo permita.",
+    "trademarks": "Twitch, Kick, YouTube e Internet Download Manager son marcas de sus respectivos propietarios. Aval no tiene ninguna afiliación con ellos.",
+    "shotDownloadsAlt": "La ventana de Aval: una lista con la grabación de un directo, vídeos, archivos y un torrent en curso, y un panel que muestra las 16 conexiones y la curva de velocidad del archivo seleccionado.",
+    "shotChannelsAlt": "La pantalla de canales vigilados de Aval: cuatro canales, uno de ellos en directo y grabándose."
+  },
+  "home": {
+    "title": "Aval: gestor de descargas de vídeos, directos y torrents",
+    "description": "Aval es un gestor de descargas para Windows: vídeos y streams en directo de más de 1000 sitios, archivos con 16 conexiones, torrents y grabación de tus canales.",
+    "ogDescription": "Vídeos, directos, archivos y torrents en un solo gestor de descargas para Windows.",
+    "badge": "Nuevo nombre, nueva interfaz",
+    "h1": "Un gestor de descargas para vídeos, directos, archivos y torrents",
+    "lead": "Pega cualquier enlace. Aval lo envía al motor adecuado: sitios de vídeo, descarga de archivos con varias conexiones o torrents. También graba tus canales favoritos en cuanto empiezan un directo.",
+    "secondaryCta": "Ver las funciones",
+    "rename": "Aval es el nuevo nombre de Live & VOD Downloader. Es la misma aplicación: la actualización conserva tus descargas, tus ajustes y tu licencia.",
+    "platformsLabel": "Plataformas compatibles",
+    "platforms": ["Twitch", "YouTube", "Kick", "TikTok", "X (Twitter)", "Instagram", "Facebook", "Reddit", "y más de 1000 sitios"],
+    "engines": {
+      "h2": "Tres motores: Aval elige el adecuado",
+      "intro": "Aval mira a qué apunta un enlace y lo envía al motor adecuado.",
+      "items": [
+        { "tag": "Vídeos y directos", "h3": "Sitios de vídeo", "p": "Páginas de YouTube, Twitch, Kick, TikTok y más de 1000 sitios, con elección de calidad, solo audio y grabación de directos." },
+        { "tag": "Archivos", "h3": "Descargas con varias conexiones", "p": "Instaladores, archivos comprimidos, imágenes ISO, documentos: repartidos en hasta 16 conexiones y reanudados tras un corte." },
+        { "tag": "P2P", "h3": "Torrents y Metalink", "p": "Enlaces magnet, archivos .torrent y .metalink, con elección de los archivos que quieres conservar." }
+      ]
+    },
+    "audiences": {
+      "h2": "Hecho para tu forma de descargar",
+      "intro": "Tres tipos de personas usan Aval. Puede que encajes en más de uno.",
+      "items": [
+        {
+          "h3": "Streamers y editores de vídeo",
+          "p": "Recupera tus emisiones anteriores antes de que la plataforma las elimine, en un archivo que puedes editar o volver a emitir.",
+          "points": ["VOD, momentos destacados y clips de Twitch, Kick y YouTube", "VOD solo para suscriptores, con tu propia cuenta", "Salida «Ready for Twitch» (lista para Twitch): H.264 y AAC, comprobada de principio a fin"]
+        },
+        {
+          "h3": "Espectadores que no quieren perderse ningún directo",
+          "p": "Añade los canales que sigues. Aval los vigila en segundo plano y graba cada directo desde el primer minuto.",
+          "points": ["La grabación empieza sola cuando un canal inicia un directo", "Se reconecta tras un corte y une las partes en un solo archivo", "Sigue funcionando junto al reloj, con la ventana cerrada"]
+        },
+        {
+          "h3": "Quienes descargan mucho",
+          "p": "Archivos grandes, listas largas de enlaces, torrents: una sola cola, un solo límite de velocidad y una sola programación para todo.",
+          "points": ["Hasta 16 conexiones por archivo, con reanudación", "Torrents, enlaces magnet y Metalink en la misma lista", "Programador, categorías, límite de velocidad y extensión para el navegador"]
+        }
+      ]
+    },
+    "features": {
+      "h2": "Todo en un mismo lugar",
+      "intro": "Lo que normalmente requiere varios programas.",
+      "items": [
+        { "icon": "layout", "h3": "Una lista, un panel de detalle", "p": "Directos, vídeos, archivos y torrents están en una sola lista, en curso o terminados. Selecciona uno para ver sus conexiones, su curva de velocidad y todas las acciones." },
+        { "icon": "live", "h3": "Directos grabados a pesar de los cortes", "p": "Graba directos de Twitch, YouTube, Kick o Facebook. Si el stream o tu conexión se corta, Aval se reconecta y une las partes en un solo archivo." },
+        { "icon": "watch", "h3": "Canales vigilados", "p": "Aval comprueba tus canales en segundo plano, hasta una vez por minuto, y empieza a grabar en cuanto uno inicia un directo." },
+        { "icon": "bolt", "h3": "Archivos más rápidos", "p": "Los archivos se reparten en hasta 16 conexiones. Una vista en tiempo real muestra cómo se llena cada parte, y una descarga interrumpida se reanuda donde se detuvo." },
+        { "icon": "tray", "h3": "Funciona en segundo plano", "p": "Cierra la ventana: Aval se queda junto al reloj y sigue descargando. Puede iniciarse con Windows y muestra su progreso en la barra de tareas." },
+        { "icon": "extension", "h3": "Extensión para el navegador", "p": "Para Chrome, Edge y Firefox (próximamente en las tiendas de extensiones). Envía a Aval las descargas y los vídeos que se reproducen en una página, y enumera todos los archivos de una página." },
+        { "icon": "queue", "h3": "Una cola que controlas tú", "p": "Categorías automáticas con una carpeta cada una, reordenación, número de descargas simultáneas y un límite de velocidad global." },
+        { "icon": "clock", "h3": "Programador", "p": "Descarga solo en las horas que elijas y, cuando todo termine, suspende o apaga el equipo, con 60 segundos para cancelar." },
+        { "icon": "clipboard", "h3": "Añadir por lotes y portapapeles", "p": "Pega decenas de enlaces a la vez o importa una lista .txt. Copia un enlace en cualquier parte y Aval te propone descargarlo." },
+        { "icon": "search", "h3": "Capturador de sitios", "p": "Indícale una página: explora el sitio hasta la profundidad que elijas y enumera todos los archivos descargables que encuentra." },
+        { "icon": "shield", "h3": "Sumas de verificación y reglas por sitio", "p": "Compara el SHA-256 de un archivo con el que indica quien lo publica. Define reglas por sitio: carpeta, número de conexiones, cookies que se usan." },
+        { "icon": "scissors", "h3": "Cortador de vídeo integrado", "p": "Corta un directo largo o un vídeo dentro de la aplicación. El modo rápido corta sin recodificar: tarda unos segundos." },
+        { "icon": "lock", "h3": "Vídeos solo para suscriptores y solo para miembros", "p": "Inicia sesión en Twitch o YouTube una sola vez, en la propia página del sitio dentro de la aplicación. Aval nunca ve tu contraseña y la sesión se queda en tu PC." },
+        { "icon": "check", "h3": "Ready for Twitch (listo para Twitch)", "p": "¿Vas a volver a emitir un VOD que es tuyo? Consíguelo en H.264 y AAC sin recodificar la imagen. Aval comprueba el archivo entero y te dice si está listo o por qué no." },
+        { "icon": "theme", "h3": "Temas claro y oscuro", "p": "La interfaz sigue el tema de Windows o el que tú elijas. La ventana también se adapta a pantallas pequeñas." }
+      ]
+    },
+    "download": {
+      "h2": "Descargar Aval",
+      "intro": "Prueba gratuita de 10 descargas; después, una licencia lo desbloquea todo.",
+      "windows": "Windows",
+      "windowsSub": "Windows 10 y 11 (64 bits)",
+      "button": "Descargar para Windows (.exe)",
+      "mac": "macOS",
+      "macSub": "Apple Silicon e Intel",
+      "linux": "Linux",
+      "linuxSub": "Ubuntu, Debian, Fedora, Arch",
+      "soon": "Próximamente",
+      "notes": "Notas de la versión y SHA-256"
+    },
+    "smartscreen": {
+      "badge": "Primera instalación en Windows",
+      "h3": "¿Ves el mensaje «Windows protegió su PC»?",
+      "p": "Aval es una aplicación independiente que Windows SmartScreen todavía no conoce bien, por eso Windows muestra un aviso azul la primera vez que ejecutas el instalador. Es habitual con el software independiente nuevo.",
+      "steps": [
+        { "t": "Haz clic en «Más información»", "d": "El enlace que está justo debajo del texto de la ventana azul." },
+        { "t": "Haz clic en «Ejecutar de todas formas»", "d": "El botón aparece abajo a la derecha e inicia la instalación." },
+        { "t": "Descarga solo desde aquí", "d": "Usa los enlaces de esta página: llevan a las versiones oficiales en GitHub." }
+      ]
+    },
+    "faq": {
+      "h2": "Preguntas frecuentes",
+      "intro": "Respuestas breves a las preguntas más habituales.",
+      "items": [
+        { "q": "¿Aval es gratis?", "a": "Tienes una prueba gratuita de 10 descargas, hasta 720p. Una licencia desbloquea las descargas ilimitadas, el 1080p y el modo solo audio. La licencia se comprueba en línea de vez en cuando y sigue funcionando sin conexión durante 7 días." },
+        { "q": "Tenía Live & VOD Downloader. ¿Qué cambia?", "a": "Solo el nombre y la interfaz. Aval se instala sobre la versión anterior y conserva tu lista de descargas, tus ajustes y tu licencia." },
+        { "q": "¿Con qué sitios funciona?", "a": "Páginas de vídeo de más de 1000 sitios (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit y muchos más), cualquier enlace directo a un archivo y torrents. Los sitios cambian a menudo: Aval actualiza por sí solo su motor de vídeo para adaptarse." },
+        { "q": "¿Tengo que instalar algo más?", "a": "No. El motor de vídeo, aria2 y FFmpeg vienen incluidos en el instalador." },
+        { "q": "¿En qué idiomas está la aplicación?", "a": "La interfaz está disponible en inglés y francés. El idioma se elige en los ajustes." },
+        { "q": "¿Hay versión para Mac o Linux?", "a": "Todavía no: Aval está disponible para Windows 10 y 11. Las versiones para macOS y Linux están en preparación." },
+        { "q": "¿Qué pasa con mis datos?", "a": "Las descargas, el historial y las cookies se quedan en tu equipo. La aplicación solo se conecta para descargar, para comprobar tu licencia y para buscar actualizaciones. Este sitio web no usa cookies ni rastreadores." },
+        { "q": "¿Puedo descargar cualquier cosa?", "a": "Descarga solo aquello que tengas derecho a descargar: tus propios vídeos, contenido libre o contenido cuyo autor lo permita. Respeta las condiciones de cada sitio y la legislación sobre derechos de autor." },
+        { "q": "¿Por qué el nombre Aval?", "a": "«Aval» significa «aguas abajo» en francés: el lugar adonde va a parar todo lo que descargas." }
+      ]
+    }
+  },
+  "pages": {
+    "twitch": {
+      "slug": "descargar-vod-twitch",
+      "title": "Descargar VOD de Twitch en Windows | Aval",
+      "description": "Descarga vídeos de Twitch en tu PC: VOD, momentos destacados y clips, incluidos los VOD solo para suscriptores con tu cuenta. Prueba gratuita, Windows 10 y 11.",
+      "breadcrumb": "Descargar VOD de Twitch",
+      "cardTitle": "Descargar VOD de Twitch",
+      "h1": "Descargar VOD, momentos destacados y clips de Twitch",
+      "lead": "Twitch elimina las emisiones anteriores al cabo de 7 a 60 días, según el canal. Aval las guarda en tu PC en unos pocos clics, con la calidad que elijas.",
+      "stepsTitle": "Cómo descargar un VOD de Twitch",
+      "steps": [
+        { "t": "Copia el enlace del VOD", "d": "En Twitch, abre el vídeo, el momento destacado o el clip y copia su dirección." },
+        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V en cualquier parte de la ventana. Aval comprueba el enlace y muestra el título, la duración y las calidades disponibles." },
+        { "t": "Elige la calidad y descarga", "d": "El archivo llega a tu carpeta. Los VOD largos se pueden pausar y reanudar." }
+      ],
+      "sections": [
+        { "h2": "VOD solo para suscriptores, con tu propia cuenta", "p": ["Algunos canales reservan sus VOD a los suscriptores. Si estás suscrito, inicia sesión en Twitch una sola vez dentro de Aval, en la propia página de Twitch. Aval nunca ve tu contraseña y la sesión se queda en tu PC."], "list": [] },
+        { "h2": "Listo para volver a emitir", "p": ["¿Vuelves a emitir tus propios VOD? El formato «Ready for Twitch» (listo para Twitch) te da vídeo H.264 hasta 1080p60 y audio AAC a 48 kHz, sin recodificar la imagen. Después, Aval comprueba el archivo de principio a fin y te dice si está listo o qué falla."], "list": [] },
+        { "h2": "Quédate solo con la parte buena", "p": ["¿Un VOD de seis horas para un momento de diez minutos? El cortador integrado extrae un fragmento en unos segundos, sin recodificar."], "list": [] },
+        { "h2": "También Kick y YouTube", "p": ["Los mismos pasos sirven para los VOD y clips de Kick, las repeticiones de directos de YouTube y los vídeos de más de 1000 sitios más."], "list": [] }
+      ],
+      "faqTitle": "Preguntas sobre los VOD de Twitch",
+      "faq": [
+        { "q": "¿Puedo descargar un VOD en calidad original?", "a": "Sí, hasta 1080p a 60 fotogramas por segundo con una licencia. La prueba gratuita llega hasta 720p." },
+        { "q": "¿Puedo descargar varios VOD a la vez?", "a": "Sí. Pega una lista de enlaces con la función de añadir por lotes: esperan en la cola y se descargan uno tras otro, o varios a la vez." },
+        { "q": "¿Puedo descargar el VOD de otra persona?", "a": "Solo si tienes derecho a hacerlo: tus propias emisiones o aquellas cuyo autor lo permita. Respeta las condiciones de Twitch y la legislación sobre derechos de autor." }
+      ],
+      "cta": { "h2": "Guarda tus VOD antes de que desaparezcan", "p": "Prueba gratuita de 10 descargas. Sin necesidad de cuenta." }
+    },
+    "live": {
+      "slug": "grabar-directos",
+      "title": "Grabar directos de Twitch, Kick y YouTube | Aval",
+      "description": "Graba streams automáticamente: Aval vigila tus canales y graba cada directo de Twitch, Kick y YouTube desde el primer minuto, aunque no estés. Windows 10 y 11.",
+      "breadcrumb": "Grabar directos",
+      "cardTitle": "Grabar directos automáticamente",
+      "h1": "Graba streams en directo automáticamente, aunque no estés",
+      "lead": "Añade los canales que sigues. Aval los comprueba en segundo plano y empieza a grabar en cuanto uno de ellos inicia un directo en Twitch, Kick o YouTube.",
+      "stepsTitle": "Cómo grabar los directos de un canal",
+      "steps": [
+        { "t": "Añade el canal", "d": "Pega el enlace del canal o importa de una sola vez los canales que sigues en Twitch." },
+        { "t": "Activa «Record its lives» (grabar sus directos)", "d": "Elige cada cuánto comprueba Aval, desde una vez por minuto." },
+        { "t": "Deja Aval en marcha", "d": "Cierra la ventana si quieres: Aval se queda junto al reloj y graba en cuanto empieza un directo." }
+      ],
+      "sections": [
+        { "h2": "Una grabación que resiste los cortes", "p": ["Los streams se cortan, y las conexiones domésticas también. Aval se reconecta solo y une las partes en un único archivo cuando termina el directo."], "list": [] },
+        { "h2": "Funciona cuando no estás", "p": ["Aval puede iniciarse con Windows, se queda en el área de notificación y muestra su progreso en la barra de tareas. Tu PC solo tiene que estar encendido y conectado."], "list": [] },
+        { "h2": "Varios canales, varios sitios", "p": ["Sigue canales de Twitch, Kick y YouTube en la misma lista. Cada uno indica si está en directo y si se está grabando."], "list": [] },
+        { "h2": "Después, corta y conserva lo que importa", "p": ["Cuando el directo termina, el cortador integrado extrae los fragmentos que quieras sin recodificar."], "list": [] }
+      ],
+      "faqTitle": "Preguntas sobre la grabación de directos",
+      "faq": [
+        { "q": "¿Mi equipo tiene que estar encendido?", "a": "Sí. La grabación se hace en tu PC, así que debe estar encendido, conectado y sin suspender. La ventana de Aval puede estar cerrada." },
+        { "q": "¿Puede Aval grabar varios directos al mismo tiempo?", "a": "Sí. El número de descargas simultáneas es un ajuste, hasta 10." },
+        { "q": "¿Puedo grabar directos solo para suscriptores?", "a": "Sí, si estás suscrito: inicia sesión en el sitio una sola vez dentro de Aval, con tu propia cuenta." },
+        { "q": "¿Puedo grabar cualquier canal?", "a": "Graba solo aquello que tengas derecho a conservar: tus propios directos o aquellos cuyo autor lo permita." }
+      ],
+      "cta": { "h2": "No vuelvas a perderte un directo", "p": "Prueba gratuita de 10 descargas. Sin necesidad de cuenta." }
+    },
+    "idm": {
+      "slug": "alternativa-idm",
+      "title": "Alternativa a IDM: archivos, vídeos y torrents | Aval",
+      "description": "¿Buscas una alternativa a Internet Download Manager? Aval descarga archivos con 16 conexiones y añade torrents, sitios de vídeo y grabación de directos.",
+      "breadcrumb": "Alternativa a IDM",
+      "cardTitle": "Una alternativa a IDM",
+      "h1": "Una alternativa a Internet Download Manager que también gestiona directos y torrents",
+      "lead": "Aval acelera las descargas de archivos como un gestor de descargas clásico y añade lo que normalmente requiere otros programas: torrents, sitios de vídeo y grabación automática de canales en directo.",
+      "stepsTitle": "Cómo descargar un archivo más rápido",
+      "steps": [
+        { "t": "Pega el enlace", "d": "O deja que la extensión del navegador envíe la descarga a Aval." },
+        { "t": "Aval divide el archivo", "d": "Hasta 16 conexiones descargan las partes en paralelo. Una vista en tiempo real muestra cómo se llena cada una." },
+        { "t": "Se reanuda tras un corte", "d": "Conexión perdida, PC reiniciado: la descarga continúa donde se detuvo." }
+      ],
+      "sections": [
+        { "h2": "Donde Aval va más lejos", "p": [], "list": ["Torrents, enlaces magnet y Metalink en la misma lista que tus archivos", "Páginas de vídeo de más de 1000 sitios: pega el enlace de la página y elige la calidad", "Canales vigilados en segundo plano, directos grabados en cuanto empiezan", "Un cortador de vídeo y un formato de salida «Ready for Twitch» (listo para Twitch)"] },
+        { "h2": "Donde IDM lleva ventaja", "p": ["Para ser justos: Internet Download Manager usa hasta 32 conexiones por descarga, mientras que Aval usa hasta 16, y su integración con el navegador tiene más de veinte años de recorrido. Si solo descargas archivos desde el navegador, sigue siendo una opción sólida."], "list": [] },
+        { "h2": "Lo que ya conoces está aquí", "p": [], "list": ["Una cola que puedes reordenar, con un límite de descargas simultáneas", "Un programador, con suspensión o apagado cuando todo termina", "Categorías automáticas, cada una con su carpeta", "Un límite de velocidad global y verificación SHA-256"] }
+      ],
+      "table": {
+        "caption": "Aval e Internet Download Manager, lado a lado",
+        "head": ["", "Aval", "Internet Download Manager"],
+        "rows": [
+          ["Conexiones por archivo", "Hasta 16", "Hasta 32"],
+          ["Torrents y enlaces magnet", "Sí", "No"],
+          ["Sitios de vídeo", "Pega el enlace de la página, más de 1000 sitios", "Mediante la integración con el navegador"],
+          ["Grabación automática de canales en directo", "Sí", "No"],
+          ["Cola y programador", "Sí", "Sí"],
+          ["Prueba gratuita", "10 descargas", "30 días"]
+        ],
+        "note": "Comparación basada en las listas públicas de funciones, comprobadas en diciembre de 2026."
+      },
+      "faqTitle": "Preguntas sobre el cambio",
+      "faq": [
+        { "q": "¿Aval es gratis?", "a": "Aval tiene una prueba gratuita de 10 descargas. Después, una licencia desbloquea las descargas ilimitadas." },
+        { "q": "¿Aval captura las descargas de mi navegador?", "a": "Sí, con su extensión para Chrome, Edge y Firefox. Se vincula a la aplicación con un código de un solo uso. Próximamente estará en las tiendas de extensiones." },
+        { "q": "¿Puedo conservar los dos programas?", "a": "Sí. Aval se instala por separado. Si las dos extensiones del navegador están activas, desactiva la captura de descargas en una de ellas para que no capturen el mismo archivo." }
+      ],
+      "cta": { "h2": "Prueba Aval en tu próxima descarga", "p": "Prueba gratuita de 10 descargas. Sin necesidad de cuenta." }
+    }
+  }
+}

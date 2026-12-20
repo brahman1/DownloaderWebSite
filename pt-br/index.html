@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aval: gerenciador de downloads de vídeos, lives e torrents</title>
+  <meta name="description" content="Aval é um gerenciador de downloads para Windows: vídeos e lives de mais de 1.000 sites, arquivos em 16 conexões, torrents e gravação automática de seus canais.">
+  <link rel="canonical" href="https://brahman1.github.io/DownloaderWebSite/pt-br/">
+  <link rel="alternate" hreflang="en" href="https://brahman1.github.io/DownloaderWebSite/">
+  <link rel="alternate" hreflang="fr" href="https://brahman1.github.io/DownloaderWebSite/fr/">
+  <link rel="alternate" hreflang="de" href="https://brahman1.github.io/DownloaderWebSite/de/">
+  <link rel="alternate" hreflang="es" href="https://brahman1.github.io/DownloaderWebSite/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://brahman1.github.io/DownloaderWebSite/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://brahman1.github.io/DownloaderWebSite/">
+  <meta property="og:site_name" content="Aval">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aval: gerenciador de downloads de vídeos, lives e torrents">
+  <meta property="og:description" content="Vídeos, lives, arquivos e torrents em um único gerenciador de downloads para Windows.">
+  <meta property="og:url" content="https://brahman1.github.io/DownloaderWebSite/pt-br/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://brahman1.github.io/DownloaderWebSite/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b7a75">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aval","alternateName":"Live & VOD Downloader","description":"Aval é um gerenciador de downloads para Windows: vídeos e lives de mais de 1.000 sites, arquivos em 16 conexões, torrents e gravação automática de seus canais.","url":"https://brahman1.github.io/DownloaderWebSite/pt-br/","image":"https://brahman1.github.io/DownloaderWebSite/assets/og.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","downloadUrl":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe","inLanguage":["en","fr"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O Aval é gratuito?","acceptedAnswer":{"@type":"Answer","text":"Você tem um teste grátis de 10 downloads, em até 720p. Uma licença libera downloads ilimitados, 1080p e somente áudio. A licença é verificada online de tempos em tempos e continua funcionando offline por 7 dias."}},{"@type":"Question","name":"Eu usava o Live & VOD Downloader. O que muda?","acceptedAnswer":{"@type":"Answer","text":"Apenas o nome e a interface. O Aval é instalado por cima da versão anterior e mantém sua lista de downloads, suas configurações e sua licença."}},{"@type":"Question","name":"Quais sites funcionam?","acceptedAnswer":{"@type":"Answer","text":"Páginas de vídeo de mais de 1.000 sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit e muitos outros), qualquer link direto para um arquivo e torrents. Os sites mudam com frequência: o Aval atualiza sozinho seu motor de vídeo para acompanhar."}},{"@type":"Question","name":"Preciso instalar mais alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. O motor de vídeo, o aria2 e o FFmpeg já vêm no instalador."}},{"@type":"Question","name":"Em quais idiomas o app está disponível?","acceptedAnswer":{"@type":"Answer","text":"A interface está disponível em inglês e francês. Você escolhe o idioma nas configurações."}},{"@type":"Question","name":"Existe versão para Mac ou Linux?","acceptedAnswer":{"@type":"Answer","text":"Ainda não: o Aval está disponível para Windows 10 e 11. As versões para macOS e Linux estão em preparação."}},{"@type":"Question","name":"O que acontece com os meus dados?","acceptedAnswer":{"@type":"Answer","text":"Downloads, histórico e cookies ficam no seu computador. O app só se conecta para baixar, verificar sua licença e procurar atualizações. Este site não usa cookies nem rastreadores."}},{"@type":"Question","name":"Posso baixar qualquer coisa?","acceptedAnswer":{"@type":"Answer","text":"Baixe apenas o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou conteúdo cujo autor permite. Respeite os termos de cada site e a lei de direitos autorais."}},{"@type":"Question","name":"Por que o nome Aval?","acceptedAnswer":{"@type":"Answer","text":"Aval é a palavra francesa para “rio abaixo”: o lugar aonde vai parar tudo o que você baixa."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="../pt-br/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
+      <nav aria-label="Principal">
+        <a href="#uses">Casos de uso</a>
+        <a href="#features">Recursos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <details class="lang">
+        <summary aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Português (Brasil)</span></summary>
+        <ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)</a></li></ul>
+      </details>
+      <a class="btn btn-primary btn-small" href="#download">Baixar</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container">
+      <p class="badge">Novo nome, nova interface</p>
+      <h1>Um gerenciador de downloads para vídeos, lives, arquivos e torrents</h1>
+      <p class="lead">Cole qualquer link. O Aval o envia para o motor certo: sites de vídeo, download de arquivos em várias conexões ou torrents. Ele também grava seus canais favoritos assim que entram ao vivo.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Baixar para Windows</a>
+        <a class="btn btn-secondary" href="#features">Ver os recursos</a>
+      </div>
+      <p class="note">Teste grátis de 10 downloads · Windows 10 e 11 · Interface em inglês e francês</p>
+      <picture class="shot">
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/img/aval-downloads-en-dark.png">
+        <img src="../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="A janela do Aval: uma lista com uma gravação de live, vídeos, arquivos e um torrent em andamento, e um painel que mostra as 16 conexões e a curva de velocidade do arquivo selecionado." fetchpriority="high" decoding="async">
+      </picture>
+      <p class="rename">Aval é o novo nome do Live &amp; VOD Downloader. É o mesmo app: a atualização mantém seus downloads, suas configurações e sua licença.</p>
+      <ul class="chips" aria-label="Plataformas compatíveis">
+        <li>Twitch</li>
+        <li>YouTube</li>
+        <li>Kick</li>
+        <li>TikTok</li>
+        <li>X (Twitter)</li>
+        <li>Instagram</li>
+        <li>Facebook</li>
+        <li>Reddit</li>
+        <li>Mais de 1.000 outros sites</li>
+      </ul>
+    </section>
+
+    <section class="section container" aria-labelledby="engines-title">
+      <h2 id="engines-title">Três motores, escolhidos para você</h2>
+      <p class="intro">O Aval identifica para onde o link aponta e o envia para o motor certo.</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <p class="tag">Vídeos e lives</p>
+          <h3>Sites de vídeo</h3>
+          <p>Páginas do YouTube, da Twitch, da Kick, do TikTok e de mais de 1.000 sites, com escolha de qualidade, somente áudio e gravação de lives.</p>
+        </div>
+        <div class="card">
+          <p class="tag">Arquivos</p>
+          <h3>Downloads em várias conexões</h3>
+          <p>Instaladores, arquivos compactados, imagens ISO, documentos: divididos em até 16 conexões e retomados após uma interrupção.</p>
+        </div>
+        <div class="card">
+          <p class="tag">Peer-to-peer</p>
+          <h3>Torrents e Metalink</h3>
+          <p>Links magnet, arquivos .torrent e .metalink, com escolha dos arquivos que você quer manter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="uses" aria-labelledby="uses-title">
+      <h2 id="uses-title">Feito para o seu jeito de baixar</h2>
+      <p class="intro">Três perfis de pessoas usam o Aval. Você pode se encaixar em mais de um.</p>
+      <div class="grid grid-3">
+        <article class="card card-use">
+          <h3>Streamers e editores de vídeo</h3>
+          <p>Recupere suas transmissões anteriores antes que a plataforma as apague, em um arquivo que você pode editar ou transmitir de novo.</p>
+          <ul class="ticks">
+            <li>VODs, destaques e clipes da Twitch, da Kick e do YouTube</li>
+            <li>VODs exclusivos para inscritos, com a sua própria conta</li>
+            <li>Saída “Ready for Twitch” (Pronto para a Twitch): H.264 e AAC, verificada do início ao fim</li>
+          </ul>
+          <a class="more" href="../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch<span aria-hidden="true"> →</span></a>
+        </article>
+        <article class="card card-use">
+          <h3>Espectadores que não querem perder nenhuma live</h3>
+          <p>Adicione os canais que você acompanha. O Aval os monitora em segundo plano e grava cada live desde o primeiro minuto.</p>
+          <ul class="ticks">
+            <li>A gravação começa sozinha quando um canal entra ao vivo</li>
+            <li>Reconecta após uma queda e junta as partes em um único arquivo</li>
+            <li>Continua rodando ao lado do relógio, com a janela fechada</li>
+          </ul>
+          <a class="more" href="../pt-br/gravar-lives/">Gravar lives automaticamente<span aria-hidden="true"> →</span></a>
+        </article>
+        <article class="card card-use">
+          <h3>Quem baixa muito</h3>
+          <p>Arquivos grandes, longas listas de links, torrents: uma fila, um limite de velocidade e um agendamento para tudo.</p>
+          <ul class="ticks">
+            <li>Até 16 conexões por arquivo, com retomada</li>
+            <li>Torrents, links magnet e Metalink na mesma lista</li>
+            <li>Agendador, categorias, limite de velocidade e extensão para o navegador</li>
+          </ul>
+          <a class="more" href="../pt-br/alternativa-idm/">Uma alternativa ao IDM<span aria-hidden="true"> →</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Tudo em um só lugar</h2>
+      <p class="intro">O que normalmente exige vários programas.</p>
+      <div class="grid grid-3">
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M3 9h12"/></svg></span>
+          <h3>Uma lista, um painel de detalhes</h3>
+          <p>Lives, vídeos, arquivos e torrents ficam em uma única lista, em andamento ou concluídos. Selecione um item para ver suas conexões, sua curva de velocidade e todas as ações.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></span>
+          <h3>Lives gravadas mesmo com quedas</h3>
+          <p>Grave lives da Twitch, do YouTube, da Kick ou do Facebook. Se a transmissão ou a sua conexão cair, o Aval reconecta e junta as partes em um único arquivo.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>Canais monitorados</h3>
+          <p>O Aval verifica seus canais em segundo plano, até uma vez por minuto, e começa a gravar assim que um deles entra ao vivo.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+          <h3>Arquivos mais rápidos</h3>
+          <p>Os arquivos são divididos em até 16 conexões. Uma visualização em tempo real mostra cada parte sendo preenchida, e um download interrompido é retomado de onde parou.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h18M16 12h2"/></svg></span>
+          <h3>Roda em segundo plano</h3>
+          <p>Feche a janela: o Aval fica ao lado do relógio e continua baixando. Ele pode iniciar com o Windows e mostra o progresso na barra de tarefas.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <h3>Extensão para o navegador</h3>
+          <p>Para Chrome, Edge e Firefox (publicação nas lojas em breve). Ela envia ao Aval os downloads e os vídeos em reprodução em uma página, e lista todos os arquivos de uma página.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h6"/></svg></span>
+          <h3>Uma fila que você controla</h3>
+          <p>Categorias automáticas, cada uma com sua pasta, reordenação, número de downloads simultâneos e um limite de velocidade global.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <h3>Agendador</h3>
+          <p>Baixe apenas nos horários escolhidos e depois suspenda ou desligue o computador quando tudo terminar, com 60 segundos para cancelar.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span>
+          <h3>Adição em lote e área de transferência</h3>
+          <p>Cole dezenas de links de uma vez ou importe uma lista .txt. Copie um link em qualquer lugar e o Aval oferece para baixá-lo.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <h3>Captura de sites</h3>
+          <p>Informe uma página: ele explora o site até a profundidade que você escolher e lista todos os arquivos que podem ser baixados.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Somas de verificação e regras por site</h3>
+          <p>Compare o SHA-256 de um arquivo com o informado por quem o publicou. Defina regras por site: pasta, número de conexões, cookies a usar.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.47 20 20M8.12 8.12 12 12"/></svg></span>
+          <h3>Cortador de vídeo integrado</h3>
+          <p>Corte uma live longa ou um vídeo dentro do app. O modo rápido corta sem recodificar: leva alguns segundos.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <h3>Vídeos exclusivos para inscritos e para membros</h3>
+          <p>Faça login na Twitch ou no YouTube uma única vez, na página do próprio site, dentro do app. O Aval nunca vê a sua senha, e a sessão fica no seu PC.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+          <h3>Formato “Ready for Twitch”</h3>
+          <p>Vai transmitir de novo um VOD que é seu? Obtenha o arquivo em H.264 e AAC sem recodificar a imagem. O Aval verifica o arquivo inteiro e informa se ele está pronto, ou por que não está.</p>
+        </article>
+        <article class="card card-feature">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></span>
+          <h3>Temas claro e escuro</h3>
+          <p>A interface segue o tema do Windows ou o que você escolher. A janela também se adapta a telas pequenas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="download" aria-labelledby="download-title">
+      <h2 id="download-title">Baixar o Aval</h2>
+      <p class="intro">Teste grátis de 10 downloads; depois, uma licença libera tudo.</p>
+      <div class="grid grid-3">
+        <div class="card card-os">
+          <h3>Windows</h3>
+          <p>Windows 10 e 11 (64 bits)</p>
+          <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe">Baixar para Windows (.exe)</a>
+        </div>
+        <div class="card card-os is-soon">
+          <h3>macOS</h3>
+          <p>Apple Silicon e Intel</p>
+          <span class="btn btn-disabled">Em breve</span>
+        </div>
+        <div class="card card-os is-soon">
+          <h3>Linux</h3>
+          <p>Ubuntu, Debian, Fedora, Arch</p>
+          <span class="btn btn-disabled">Em breve</span>
+        </div>
+      </div>
+      <p class="note"><a href="https://github.com/brahman1/DownloaderWebSite/releases/latest">Notas de versão e SHA-256</a></p>
+
+      <aside class="callout" aria-labelledby="smartscreen-title">
+        <p class="tag">Primeira instalação no Windows</p>
+        <h3 id="smartscreen-title">Apareceu “O Windows protegeu o computador”?</h3>
+        <p>O Aval é um app independente que o Windows SmartScreen ainda não conhece bem, por isso o Windows mostra um aviso azul na primeira vez que você executa o instalador. Isso é comum com softwares independentes novos.</p>
+        <ol class="steps">
+          <li><strong>Clique em “Mais informações”</strong><span>O link logo abaixo do texto da janela azul.</span></li>
+          <li><strong>Clique em “Executar assim mesmo”</strong><span>O botão aparece no canto inferior direito e inicia a instalação.</span></li>
+          <li><strong>Baixe somente por aqui</strong><span>Use os links desta página: eles levam às versões oficiais no GitHub.</span></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="section container" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Perguntas frequentes</h2>
+      <p class="intro">Respostas curtas para as dúvidas mais comuns.</p>
+      <div class="faq-list">
+        <details>
+          <summary>O Aval é gratuito?</summary>
+          <p>Você tem um teste grátis de 10 downloads, em até 720p. Uma licença libera downloads ilimitados, 1080p e somente áudio. A licença é verificada online de tempos em tempos e continua funcionando offline por 7 dias.</p>
+        </details>
+        <details>
+          <summary>Eu usava o Live &amp; VOD Downloader. O que muda?</summary>
+          <p>Apenas o nome e a interface. O Aval é instalado por cima da versão anterior e mantém sua lista de downloads, suas configurações e sua licença.</p>
+        </details>
+        <details>
+          <summary>Quais sites funcionam?</summary>
+          <p>Páginas de vídeo de mais de 1.000 sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit e muitos outros), qualquer link direto para um arquivo e torrents. Os sites mudam com frequência: o Aval atualiza sozinho seu motor de vídeo para acompanhar.</p>
+        </details>
+        <details>
+          <summary>Preciso instalar mais alguma coisa?</summary>
+          <p>Não. O motor de vídeo, o aria2 e o FFmpeg já vêm no instalador.</p>
+        </details>
+        <details>
+          <summary>Em quais idiomas o app está disponível?</summary>
+          <p>A interface está disponível em inglês e francês. Você escolhe o idioma nas configurações.</p>
+        </details>
+        <details>
+          <summary>Existe versão para Mac ou Linux?</summary>
+          <p>Ainda não: o Aval está disponível para Windows 10 e 11. As versões para macOS e Linux estão em preparação.</p>
+        </details>
+        <details>
+          <summary>O que acontece com os meus dados?</summary>
+          <p>Downloads, histórico e cookies ficam no seu computador. O app só se conecta para baixar, verificar sua licença e procurar atualizações. Este site não usa cookies nem rastreadores.</p>
+        </details>
+        <details>
+          <summary>Posso baixar qualquer coisa?</summary>
+          <p>Baixe apenas o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou conteúdo cujo autor permite. Respeite os termos de cada site e a lei de direitos autorais.</p>
+        </details>
+        <details>
+          <summary>Por que o nome Aval?</summary>
+          <p>Aval é a palavra francesa para “rio abaixo”: o lugar aonde vai parar tudo o que você baixa.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
+          <p>Windows 10 e 11 · macOS e Linux em breve</p>
+        </div>
+        <ul><li><a href="../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch</a></li><li><a href="../pt-br/gravar-lives/">Gravar lives automaticamente</a></li><li><a href="../pt-br/alternativa-idm/">Uma alternativa ao IDM</a></li></ul>
+        <ul class="footer-langs"><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
+      </div>
+      <p class="small">Baixe apenas o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou conteúdo cujo autor permite.</p>
+      <p class="small">Twitch, Kick, YouTube e Internet Download Manager são marcas de seus respectivos proprietários. O Aval não tem vínculo com eles.</p>
+      <p class="small">&copy; 2026 Aval</p>
+    </div>
+  </footer>
+</body>
+</html>
