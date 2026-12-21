@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const BASE = 'https://brahman1.github.io/DownloaderWebSite/';
+const BASE = 'https://avaldownloader.com/';
 const RELEASES = 'https://github.com/brahman1/DownloaderWebSite/releases/latest';
 const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
 /** First language is the default one, served at the root. */
