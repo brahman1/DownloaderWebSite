@@ -28,9 +28,9 @@
       </div>
       <div class="block">
         <h2>The browser extension</h2>
-        <p>The extension talks to one place only: the Aval app on your own computer (address 127.0.0.1), after you paired them with a one-time code.</p>
-        <p>It sends the app what you ask it to download: the address and title of the page, the links and media addresses found on it and, only when you choose "Use my session on this site" or hand a download over, the cookies of that one site, so the app can download content you are signed in to.</p>
-        <p>None of this is sent to us or to any third party. The extension keeps its pairing token and your choices (sites where the button is hidden) in the browser's local storage.</p>
+        <p>The extension talks to one place only: the Aval app on your own computer, through the browser's channel for local apps (native messaging) and the address 127.0.0.1. It links to the app by itself; a one-time code shown in the app remains possible.</p>
+        <p>It sends the app what you ask it to download: the address and title of the page, the links and media addresses found on it and the cookies of one site, so the app can download content you are signed in to: only when a link needs an account and you agree in the extension's window (this time, or always for that site), or when you choose "Use my session on this site". Sites allowed for good are listed in the extension's window, where you can remove them. The app keeps these cookies only while it runs and deletes them when it closes.</p>
+        <p>None of this is sent to us or to any third party. The extension keeps the app's token and your choices (sites where the button is hidden, sites whose sign-in may be shared) in the browser's local storage.</p>
       </div>
       <div class="block">
         <h2>The app</h2>
@@ -61,9 +61,9 @@
       </div>
       <div class="block">
         <h2>L'extension navigateur</h2>
-        <p>L'extension ne parle qu'à un seul endroit : l'app Aval sur votre propre ordinateur (adresse 127.0.0.1), après association par un code à usage unique.</p>
-        <p>Elle envoie à l'app ce que vous lui demandez de télécharger : l'adresse et le titre de la page, les liens et les adresses des médias qui s'y trouvent et, seulement quand vous choisissez « Utiliser ma session sur ce site » ou que vous confiez un téléchargement à l'app, les cookies de ce seul site, pour télécharger un contenu auquel vous êtes connecté.</p>
-        <p>Rien de tout cela n'est envoyé à nous ni à un tiers. L'extension garde son jeton d'association et vos choix (sites où le bouton est masqué) dans le stockage local du navigateur.</p>
+        <p>L'extension ne parle qu'à un seul endroit : l'app Aval sur votre propre ordinateur, par le canal du navigateur réservé aux applications locales (native messaging) et l'adresse 127.0.0.1. Elle se relie à l'app toute seule ; un code à usage unique affiché dans l'app reste possible.</p>
+        <p>Elle envoie à l'app ce que vous lui demandez de télécharger : l'adresse et le titre de la page, les liens et les adresses des médias qui s'y trouvent et les cookies d'un seul site, pour télécharger un contenu auquel vous êtes connecté : seulement quand un lien demande un compte et que vous acceptez dans la fenêtre de l'extension (cette fois, ou toujours pour ce site), ou quand vous choisissez « Utiliser ma session sur ce site ». Les sites autorisés pour de bon sont listés dans la fenêtre de l'extension, où vous pouvez les retirer. L'app ne garde ces cookies que pendant qu'elle tourne et les supprime à sa fermeture.</p>
+        <p>Rien de tout cela n'est envoyé à nous ni à un tiers. L'extension garde le jeton de l'app et vos choix (sites où le bouton est masqué, sites dont la connexion peut être partagée) dans le stockage local du navigateur.</p>
       </div>
       <div class="block">
         <h2>L'app</h2>
