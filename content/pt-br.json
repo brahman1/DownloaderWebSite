@@ -15,17 +15,20 @@
     "moreUses": "Também com o Aval",
     "footerPlatforms": "Windows 10 e 11 · macOS e Linux em breve",
     "footerLegal": "Baixe apenas o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou conteúdo cujo autor permite.",
-
     "privacy": "Privacidade",
     "trademarks": "Twitch, Kick, YouTube e Internet Download Manager são marcas de seus respectivos proprietários. O Aval não tem vínculo com eles.",
     "shotDownloadsAlt": "A janela do Aval: uma lista com uma gravação de live, vídeos, arquivos e um torrent em andamento, e um painel que mostra as 16 conexões e a curva de velocidade do arquivo selecionado.",
-    "shotChannelsAlt": "A tela de canais monitorados do Aval: quatro canais, um deles ao vivo e sendo gravado."
+    "shotChannelsAlt": "A tela de canais monitorados do Aval: quatro canais, um deles ao vivo e sendo gravado.",
+    "navPricing": "Preços",
+    "changelog": "Novidades",
+    "downloadLink": "Baixar",
+    "sitesTitle": "Guias por site"
   },
   "home": {
     "title": "Aval: gerenciador de downloads de vídeos, lives e torrents",
     "description": "Aval é um gerenciador de downloads para Windows: vídeos e lives de mais de 1.000 sites, arquivos em 16 conexões, torrents e gravação automática de seus canais.",
     "ogDescription": "Vídeos, lives, arquivos e torrents em um único gerenciador de downloads para Windows.",
-    "badge": "Novo nome, nova interface",
+    "badge": "Novo na 1.7: a extensão se conecta sozinha ao app",
     "h1": "Um gerenciador de downloads para vídeos, lives, arquivos e torrents",
     "lead": "Cole qualquer link. O Aval o envia para o motor certo: sites de vídeo, download de arquivos em várias conexões ou torrents. Ele também grava seus canais favoritos assim que entram ao vivo.",
     "secondaryCta": "Ver os recursos",
@@ -71,7 +74,7 @@
         { "icon": "watch", "h3": "Canais monitorados", "p": "O Aval verifica seus canais em segundo plano, até uma vez por minuto, e começa a gravar assim que um deles entra ao vivo." },
         { "icon": "bolt", "h3": "Arquivos mais rápidos", "p": "Os arquivos são divididos em até 16 conexões. Uma visualização em tempo real mostra cada parte sendo preenchida, e um download interrompido é retomado de onde parou." },
         { "icon": "tray", "h3": "Roda em segundo plano", "p": "Feche a janela: o Aval fica ao lado do relógio e continua baixando. Ele pode iniciar com o Windows e mostra o progresso na barra de tarefas." },
-        { "icon": "extension", "h3": "Extensão para o navegador", "p": "Para Chrome, Edge e Firefox (publicação nas lojas em breve). Ela envia ao Aval os downloads e os vídeos em reprodução em uma página, e lista todos os arquivos de uma página." },
+        { "icon": "extension", "h3": "Extensão para o navegador", "p": "Para Chrome, Edge e Brave. Um botão de download em vídeos e imagens, os downloads do navegador enviados ao Aval e o seu login em um site compartilhado com a sua permissão quando um link exige uma conta. Ela se conecta sozinha ao app." },
         { "icon": "queue", "h3": "Uma fila que você controla", "p": "Categorias automáticas, cada uma com sua pasta, reordenação, número de downloads simultâneos e um limite de velocidade global." },
         { "icon": "clock", "h3": "Agendador", "p": "Baixe apenas nos horários escolhidos e depois suspenda ou desligue o computador quando tudo terminar, com 60 segundos para cancelar." },
         { "icon": "clipboard", "h3": "Adição em lote e área de transferência", "p": "Cole dezenas de links de uma vez ou importe uma lista .txt. Copie um link em qualquer lugar e o Aval oferece para baixá-lo." },
@@ -82,6 +85,21 @@
         { "icon": "check", "h3": "Formato “Ready for Twitch”", "p": "Vai transmitir de novo um VOD que é seu? Obtenha o arquivo em H.264 e AAC sem recodificar a imagem. O Aval verifica o arquivo inteiro e informa se ele está pronto, ou por que não está." },
         { "icon": "theme", "h3": "Temas claro e escuro", "p": "A interface segue o tema do Windows ou o que você escolher. A janela também se adapta a telas pequenas." }
       ]
+    },
+    "pricing": {
+      "h2": "Grátis, ou Pro quando você precisar de mais",
+      "intro": "Todos os recursos ficam liberados nos primeiros 14 dias. Depois o Aval continua grátis, com os limites abaixo, e uma licença libera tudo. Não precisa de conta.",
+      "head": ["", "Grátis", "Aval Pro"],
+      "rows": [
+        ["Qualidade de vídeo", "Até 1080p", "Qualidade original, 4K e mais"],
+        ["Downloads ao mesmo tempo", "2", "Até 10"],
+        ["Lives gravadas ao mesmo tempo", "1", "Sem limite"],
+        ["Canais gravados automaticamente", "1", "Até 50"],
+        ["Arquivos em 16 conexões, torrents, extensão", "Sim", "Sim"],
+        ["Adição em lote, captura de sites, horários agendados", "Não", "Sim"],
+        ["Formato “Ready for Twitch”", "Não", "Sim"]
+      ],
+      "note": "O Aval Pro é comprado no app, na janela “Licence” (Licença). A licença é verificada on-line de vez em quando e continua funcionando off-line por 7 dias."
     },
     "download": {
       "h2": "Baixar o Aval",
@@ -94,7 +112,7 @@
       "linux": "Linux",
       "linuxSub": "Ubuntu, Debian, Fedora, Arch",
       "soon": "Em breve",
-      "notes": "Notas de versão e SHA-256"
+      "notes": "Novidades, versão e SHA-256"
     },
     "smartscreen": {
       "badge": "Primeira instalação no Windows",
@@ -103,7 +121,7 @@
       "steps": [
         { "t": "Clique em “Mais informações”", "d": "O link logo abaixo do texto da janela azul." },
         { "t": "Clique em “Executar assim mesmo”", "d": "O botão aparece no canto inferior direito e inicia a instalação." },
-        { "t": "Baixe somente por aqui", "d": "Use os links desta página: eles levam às versões oficiais no GitHub." }
+        { "t": "Baixe somente por aqui", "d": "Use os links deste site: eles levam ao instalador oficial, com o SHA-256 publicado na página “Novidades”." }
       ]
     },
     "extension": {
@@ -129,6 +147,8 @@
         { "q": "Existe versão para Mac ou Linux?", "a": "Ainda não: o Aval está disponível para Windows 10 e 11. As versões para macOS e Linux estão em preparação." },
         { "q": "O que acontece com os meus dados?", "a": "Downloads, histórico e cookies ficam no seu computador. O app só se conecta para baixar, verificar sua licença e procurar atualizações. Este site não usa cookies nem rastreadores." },
         { "q": "Posso baixar qualquer coisa?", "a": "Baixe apenas o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou conteúdo cujo autor permite. Respeite os termos de cada site e a lei de direitos autorais." },
+        { "q": "O Aval é seguro?", "a": "O Aval não tem publicidade, rastreadores nem software adicional. O SHA-256 de cada instalador é publicado na página “Novidades”, para você conferir se o arquivo é o oficial. O Windows pode mostrar um aviso do SmartScreen na primeira vez, porque o app é novo e independente." },
+        { "q": "Preciso da extensão do navegador?", "a": "Não. Você pode colar os links no app. A extensão adiciona um botão de download em vídeos e imagens, envia ao Aval os downloads do seu navegador e pode compartilhar o seu login em um site, depois de pedir a sua permissão." },
         { "q": "Por que o nome Aval?", "a": "Aval é a palavra francesa para “rio abaixo”: o lugar aonde vai parar tudo o que você baixa." }
       ]
     }
@@ -226,10 +246,121 @@
       "faqTitle": "Dúvidas sobre a troca",
       "faq": [
         { "q": "O Aval é gratuito?", "a": "Sim: 14 dias com tudo liberado e depois uma versão grátis com limites (1080p, 2 downloads por vez). O Aval Pro remove esses limites." },
-        { "q": "O Aval captura os downloads do meu navegador?", "a": "Sim, com a extensão para Chrome, Edge e Firefox. Ela é vinculada ao app por um código de uso único. A publicação nas lojas vem em breve." },
+        { "q": "O Aval captura os downloads do meu navegador?", "a": "Sim, com a extensão para Chrome, Edge e Brave. Ela se conecta sozinha ao app, sem código. Enquanto não chega às lojas, ela é instalada manualmente em um minuto." },
         { "q": "Posso manter os dois programas?", "a": "Sim. O Aval é instalado separadamente. Se as duas extensões de navegador estiverem ativas, desative a captura de downloads em uma delas para que não peguem o mesmo arquivo." }
       ],
       "cta": { "h2": "Experimente o Aval no seu próximo download", "p": "Teste Pro de 14 dias, depois grátis. Não precisa de conta." }
+    },
+    "youtube": {
+      "slug": "baixar-video-youtube",
+      "title": "Baixar vídeos do YouTube no PC com Windows | Aval",
+      "description": "Baixe vídeos, Shorts e lives do YouTube no seu PC na qualidade que você escolher, ou só o áudio. Vídeos para membros com a sua conta. Windows 10 e 11.",
+      "breadcrumb": "Baixar vídeos do YouTube",
+      "cardTitle": "Baixar vídeos do YouTube",
+      "h1": "Baixar vídeos, Shorts e lives do YouTube no seu PC",
+      "lead": "Cole o link de um vídeo. O Aval mostra o título, a duração e as qualidades, e salva no seu PC, como vídeo ou só como áudio.",
+      "stepsTitle": "Como baixar um vídeo do YouTube",
+      "steps": [
+        { "t": "Copie o link do vídeo", "d": "Na barra de endereço, ou com o botão Compartilhar abaixo do vídeo." },
+        { "t": "Cole no Aval", "d": "Pressione Ctrl+V em qualquer lugar da janela. O Aval verifica o link e lista as qualidades disponíveis." },
+        { "t": "Escolha e baixe", "d": "Escolha uma qualidade ou só o áudio. O arquivo vai para a sua pasta, e um vídeo longo pode ser pausado e retomado." }
+      ],
+      "sections": [
+        { "h2": "A qualidade que você escolher", "p": ["Até 1080p na versão grátis. O Aval Pro mantém a qualidade original, 4K e mais quando o vídeo tem. O Aval junta sozinho a melhor imagem e o melhor som em um único arquivo."], "list": [] },
+        { "h2": "Lives e replays", "p": ["Uma live do YouTube pode ser gravada enquanto está no ar, e o replay pode ser baixado quando ela termina. Se a transmissão cair, o Aval reconecta e junta as partes."], "list": [] },
+        { "h2": "Vídeos para membros, com a sua conta", "p": ["Se você é membro de um canal, faça login no YouTube uma única vez dentro do Aval, na página do próprio YouTube, ou deixe a extensão compartilhar o login do seu navegador depois de pedir a sua permissão. O Aval nunca vê a sua senha."], "list": [] },
+        { "h2": "Um botão direto na página", "p": ["Com a extensão do navegador, um botão de download aparece no player e nas miniaturas dos vídeos: um clique envia o vídeo ao Aval."], "list": [] }
+      ],
+      "faqTitle": "Dúvidas sobre vídeos do YouTube",
+      "faq": [
+        { "q": "Posso baixar só o áudio?", "a": "Sim. Escolha “Audio only” (Somente áudio) antes de baixar: o Aval mantém a melhor faixa de áudio do vídeo." },
+        { "q": "Funciona com Shorts?", "a": "Sim. Cole o link do Short como o de qualquer outro vídeo." },
+        { "q": "Posso baixar qualquer vídeo do YouTube?", "a": "Somente o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou vídeos cujo autor permite. Respeite os termos do YouTube e a lei de direitos autorais." }
+      ],
+      "cta": { "h2": "Guarde seus vídeos no seu PC", "p": "Teste Pro de 14 dias, depois grátis. Não precisa de conta." }
+    },
+    "kick": {
+      "slug": "baixar-vod-kick",
+      "title": "Baixar VOD e clipes da Kick no Windows | Aval",
+      "description": "Baixe VODs e clipes da Kick no seu PC e grave as lives da Kick automaticamente desde o primeiro minuto. Teste grátis, depois versão gratuita. Windows 10 e 11.",
+      "breadcrumb": "Baixar VOD da Kick",
+      "cardTitle": "Baixar VODs da Kick",
+      "h1": "Baixar VODs e clipes da Kick, e gravar lives da Kick",
+      "lead": "Guarde suas transmissões e clipes da Kick no seu PC, e deixe o Aval gravar os canais que você segue assim que eles entram ao vivo.",
+      "stepsTitle": "Como baixar um VOD da Kick",
+      "steps": [
+        { "t": "Copie o link", "d": "Abra o VOD ou o clipe na Kick e copie o endereço." },
+        { "t": "Cole no Aval", "d": "Pressione Ctrl+V na janela. O Aval mostra o título, a duração e as qualidades." },
+        { "t": "Baixe", "d": "Escolha a qualidade. VODs longos podem ser pausados e retomados depois." }
+      ],
+      "sections": [
+        { "h2": "Lives gravadas sozinhas", "p": ["Adicione um canal da Kick aos seus canais monitorados. O Aval o verifica em segundo plano e começa a gravar assim que ele entra ao vivo, mesmo com a janela fechada."], "list": [] },
+        { "h2": "Mesmo com quedas", "p": ["Se a transmissão ou a sua conexão cair, o Aval reconecta e junta as partes em um único arquivo quando a live termina."], "list": [] },
+        { "h2": "Pronto para editar ou transmitir de novo", "p": ["O cortador integrado extrai um trecho em poucos segundos, sem recodificar. O formato “Ready for Twitch” gera um arquivo que você pode enviar para outra plataforma."], "list": [] }
+      ],
+      "faqTitle": "Dúvidas sobre a Kick",
+      "faq": [
+        { "q": "Posso gravar uma live da Kick que já começou?", "a": "Sim. Cole o link do canal enquanto ele está ao vivo: o Aval grava a partir desse momento." },
+        { "q": "Posso gravar vários canais da Kick?", "a": "Sim. A versão grátis grava um canal automaticamente, e o Aval Pro até 50." },
+        { "q": "Posso baixar qualquer VOD da Kick?", "a": "Somente o que você tem o direito de guardar: suas próprias transmissões ou aquelas cujo autor permite." }
+      ],
+      "cta": { "h2": "Guarde suas transmissões da Kick", "p": "Teste Pro de 14 dias, depois grátis. Não precisa de conta." }
+    },
+    "social": {
+      "slug": "baixar-video-tiktok-instagram-x",
+      "title": "Baixar vídeos do TikTok, Instagram, X e Facebook | Aval",
+      "description": "Salve vídeos e fotos do TikTok, Instagram, X (Twitter) e Facebook no seu PC com Windows. Posts que exigem uma conta funcionam com o seu próprio login.",
+      "breadcrumb": "Vídeos do TikTok, Instagram e X",
+      "cardTitle": "Baixar vídeos de redes sociais",
+      "h1": "Baixar vídeos do TikTok, Instagram, X e Facebook no seu PC",
+      "lead": "Copie o link de um post e cole no Aval. O vídeo, ou as fotos do post, são salvos no seu PC.",
+      "stepsTitle": "Como baixar o vídeo de um post",
+      "steps": [
+        { "t": "Copie o link do post", "d": "Use o botão Compartilhar ou Copiar link do app ou do site." },
+        { "t": "Cole no Aval", "d": "Pressione Ctrl+V. O Aval encontra o vídeo ou as fotos do post." },
+        { "t": "Baixe", "d": "Os arquivos vão para a sua pasta, com o nome do post." }
+      ],
+      "sections": [
+        { "h2": "Posts que exigem uma conta", "p": ["Alguns posts só aparecem para quem fez login. Com a extensão do navegador, o Aval pode usar o seu login nesse site: uma janela pede a sua permissão antes, e só os cookies desse site são compartilhados com o app."], "list": [] },
+        { "h2": "Vídeos e fotos", "p": ["Posts de fotos do TikTok, imagens no X e vídeos nos feeds também funcionam. Com a extensão, um botão aparece no vídeo ou na imagem em que você passa o mouse."], "list": [] },
+        { "h2": "Muitos links de uma vez", "p": ["O Aval Pro traz a adição em lote: cole dezenas de links, eles aguardam na fila e são baixados um após o outro."], "list": [] }
+      ],
+      "faqTitle": "Dúvidas sobre vídeos de redes sociais",
+      "faq": [
+        { "q": "Quais sites funcionam?", "a": "TikTok, Instagram, X (Twitter), Facebook, Reddit e mais de 1.000 outros sites. Os sites mudam com frequência: o Aval atualiza sozinho o seu motor de vídeo para acompanhar." },
+        { "q": "Preciso dar minha senha ao Aval?", "a": "Não. Você faz login na página do próprio site, no Aval ou no seu navegador. O Aval nunca vê a sua senha, e a sessão fica no seu PC." },
+        { "q": "Posso baixar os vídeos de qualquer pessoa?", "a": "Somente o que você tem o direito de baixar: seus próprios posts ou conteúdo cujo autor permite. Respeite os termos de cada site e a lei de direitos autorais." }
+      ],
+      "cta": { "h2": "Guarde os posts que importam para você", "p": "Teste Pro de 14 dias, depois grátis. Não precisa de conta." }
     }
-  }
+  },
+  "download": {
+    "slug": "baixar",
+    "title": "Baixar o Aval para Windows",
+    "description": "Baixe o Aval, o gerenciador de downloads para vídeos, lives, arquivos e torrents. Windows 10 e 11, 64 bits. Passos de instalação e soma de verificação.",
+    "h1": "Seu download está começando",
+    "lead": "O Aval_Setup.exe está sendo baixado. Abra o arquivo quando terminar.",
+    "mobile": "O Aval funciona em PCs com Windows. Abra esta página no seu computador para baixá-lo.",
+    "manual": "O download não começou? Clique aqui.",
+    "version": "Versão",
+    "size": "Tamanho",
+    "stepsTitle": "Instale o Aval em três passos",
+    "steps": [
+      { "t": "Abra o Aval_Setup.exe", "d": "Na barra de downloads do seu navegador ou na sua pasta Downloads." },
+      { "t": "Se o Windows mostrar uma janela azul", "d": "Clique em “Mais informações” e depois em “Executar assim mesmo”. O Aval é novo e independente, por isso o SmartScreen ainda não o conhece bem." },
+      { "t": "Cole seu primeiro link", "d": "O Aval abre com todos os recursos liberados por 14 dias. Copie um link e pressione Ctrl+V na janela." }
+    ]
+  },
+  "changelog": {
+    "slug": "novidades",
+    "title": "Novidades do Aval: versões e somas de verificação",
+    "description": "Todas as versões do Aval, o gerenciador de downloads para Windows: novos recursos, correções e o SHA-256 de cada instalador para verificar o seu download.",
+    "h1": "Novidades do Aval",
+    "lead": "O Aval se atualiza sozinho: ele avisa quando sai uma nova versão. Veja o que cada versão trouxe.",
+    "latest": "Versão mais recente",
+    "checksum": "SHA-256 do Aval_Setup.exe",
+    "checkHow": "Para verificar o seu arquivo, abra o PowerShell na sua pasta Downloads e digite: Get-FileHash Aval_Setup.exe",
+    "notesLanguage": "As notas de versão abaixo estão em inglês."
+  },
+  "notFound": { "title": "Página não encontrada | Aval", "h1": "Esta página não existe", "p": "O link pode estar desatualizado ou digitado errado. Veja para onde ir a partir daqui:", "home": "Página inicial" }
 }

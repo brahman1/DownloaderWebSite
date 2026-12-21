@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, BASE, build } = require('./build.js');
+const { loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, build } = require('./build.js');
 
 const ROOT = __dirname;
 const problems = [];
@@ -36,7 +36,7 @@ all.forEach((content, index) => {
   compare(reference, content, 'content', code);
 
   // 2. Titles and descriptions fit what a search result shows.
-  const pages = [['home', content.home], ...PAGE_KEYS.map(key => [key, content.pages[key]])];
+  const pages = [['home', content.home], ...PAGE_KEYS.map(key => [key, content.pages[key]]), ...EXTRA_KEYS.map(key => [key, content[key]])];
   const titles = new Set();
   for (const [key, page] of pages) {
     const title = [...page.title].length;
@@ -46,7 +46,7 @@ all.forEach((content, index) => {
     if (titles.has(page.title)) fail(`${code}: ${key}.title is used twice`);
     titles.add(page.title);
   }
-  const slugs = PAGE_KEYS.map(key => content.pages[key].slug);
+  const slugs = [...PAGE_KEYS.map(key => content.pages[key].slug), ...EXTRA_KEYS.map(key => content[key].slug)];
   if (new Set(slugs).size !== slugs.length) fail(`${code}: two pages share a slug`);
   for (const slug of slugs) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(`${code}: slug "${slug}" must be lowercase words joined by hyphens`);
   if (JSON.stringify(content.pages.idm.table.head.slice(1)) !== JSON.stringify(['Aval', 'Internet Download Manager'])) fail(`${code}: the comparison table header changed`);
@@ -55,7 +55,7 @@ all.forEach((content, index) => {
 // 3. The pages on disk are the ones the content produces, and their links resolve.
 const before = new Map();
 const files = [];
-for (const content of all) for (const key of ['home', ...PAGE_KEYS]) files.push([content, key, `${dirOf(content, key)}index.html`]);
+for (const content of all) for (const key of ['home', ...PAGE_KEYS, ...EXTRA_KEYS]) files.push([content, key, `${dirOf(content, key)}index.html`]);
 for (const [, , file] of files) before.set(file, fs.existsSync(path.join(ROOT, file)) ? fs.readFileSync(path.join(ROOT, file), 'utf8') : null);
 build();
 
@@ -74,6 +74,7 @@ for (const [content, key, file] of files) {
   // Local links and images exist; anchors point to an id of the target page.
   for (const match of html.matchAll(/ (?:href|src|srcset)="([^"]+)"/g)) {
     const target = match[1];
+    if (/^https?:\/\/(www\.)?github\.com\//.test(target) && !/\/releases\/latest\/download\/[\w.-]+$/.test(target)) fail(`${file}: links to GitHub (${target}); only installer downloads may`);
     if (/^(https?:|mailto:)/.test(target)) {
       if (target.startsWith(BASE) && !/assets\//.test(target)) {
         const local = path.join(ROOT, target.slice(BASE.length), 'index.html');
@@ -90,7 +91,11 @@ for (const [content, key, file] of files) {
 }
 
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-if ((sitemap.match(/<loc>/g) || []).length !== files.length) fail('sitemap.xml: one entry per page expected');
+const indexed = files.filter(([, key]) => key !== 'download');
+if ((sitemap.match(/<loc>/g) || []).length !== indexed.length) fail('sitemap.xml: one entry per indexed page expected');
+for (const [content] of files.filter(([, key]) => key === 'download')) if (sitemap.includes(urlOf(content, 'download'))) fail('sitemap.xml: the download pages are not indexed');
+if (!fs.existsSync(path.join(ROOT, '404.html'))) fail('404.html is missing');
+for (const extra of ['privacy.html', '404.html']) if (/github\.com\/brahman1\/DownloaderWebSite\/(issues|tree|blob)/.test(fs.readFileSync(path.join(ROOT, extra), 'utf8'))) fail(`${extra}: links to the GitHub repository`);
 
 if (problems.length) {
   console.error(problems.join('\n'));

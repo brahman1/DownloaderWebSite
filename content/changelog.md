@@ -1,0 +1,356 @@
+# Changelog
+
+## 1.7.0
+
+### New
+- **The browser extension links to the app by itself**: no pairing code to type any more. The app declares itself to Chrome, Edge, Brave and Firefox (for your Windows account only, no administrator rights), and the extension finds it.
+- **Your browser's sign-in, with your OK**: when a link needs an account, Aval asks the extension for your sign-in on that site. A small window in the browser asks you first: this time, always for this site, or refuse. Only that site's cookies are given to the app, which deletes them when it closes. No cookies.txt, no signing in again in the app.
+- The extension window lists the sites whose sign-in you share, with a button to remove each one.
+
+### Fixed
+- "Up to date" stayed on screen and the "Check for updates" button stayed disabled until the app restarted. The message now goes away after a few seconds.
+
+### Security
+- The app and the extension's relay prove to each other that they share a secret, without ever sending it, and only Aval's own extensions are accepted.
+
+Extension 3.4.0: update it in your browser (reload it from the folder shown in the app, or from the store once published). It asks for one new permission, to talk to the Aval app.
+
+---
+
+## 1.7.0 (français)
+
+### Nouveau
+- **L'extension du navigateur se relie toute seule à l'app** : plus de code d'association à saisir. L'app se déclare à Chrome, Edge, Brave et Firefox (pour votre compte Windows uniquement, sans droits administrateur), et l'extension la trouve.
+- **La connexion de votre navigateur, avec votre accord** : quand un lien demande un compte, Aval demande à l'extension votre connexion à ce site. Une petite fenêtre dans le navigateur vous demande d'abord : cette fois, toujours pour ce site, ou refuser. Seuls les cookies de ce site sont donnés à l'app, qui les supprime à sa fermeture. Plus de cookies.txt, plus besoin de se reconnecter dans l'app.
+- La fenêtre de l'extension liste les sites dont vous partagez la connexion, avec un bouton pour retirer chacun.
+
+### Corrigé
+- « À jour » restait affiché et le bouton « Vérifier les mises à jour » restait désactivé jusqu'au redémarrage de l'app. Le message disparaît maintenant au bout de quelques secondes.
+
+### Sécurité
+- L'app et le relais de l'extension se prouvent mutuellement qu'ils partagent un secret, sans jamais l'envoyer, et seules les extensions d'Aval sont acceptées.
+
+Extension 3.4.0 : mettez-la à jour dans votre navigateur (rechargez-la depuis le dossier indiqué dans l'app, ou depuis la boutique une fois publiée). Elle demande une nouvelle autorisation, pour parler à l'app Aval.
+
+---
+
+## 1.6.5
+
+### New
+- **The browser extension (3.3.0) offers a download on what you point at**: a video thumbnail (YouTube home and channel pages) sends that video, a video in a feed (X, Instagram, Facebook) sends its post, without opening it first.
+- **Images**: a "Download image" button on large images, and the right-click menu works on images too. On X, the image is taken in its original size.
+- **Import Twitch follows with the Twitch account signed in to the app**: no cookies.txt to export any more.
+- **Updates are announced on their own**: the app looks for a new version at startup and every 6 hours while it runs, shows the banner, and sends a Windows notification when it sits in the tray. No need to click "Check for updates".
+
+### Changed
+- The extension speaks the app's language (English or French).
+- The licence window says which plan you are on. With an active licence, it shows "Aval Pro is active on this PC" instead of asking for a key.
+- cookies.txt files are now under "Other methods (advanced)" where the app offers its own sign-in.
+
+To get the new extension, update it in your browser: reload it from the folder shown in the app, or wait for the Chrome Web Store update.
+
+---
+
+## 1.6.5 (français)
+
+### Nouveau
+- **L'extension du navigateur (3.3.0) propose le téléchargement de ce que vous survolez** : une miniature de vidéo (accueil et pages de chaînes YouTube) envoie cette vidéo, une vidéo dans un fil (X, Instagram, Facebook) envoie son post, sans avoir à l'ouvrir.
+- **Images** : un bouton « Télécharger l'image » sur les grandes images, et le menu du clic droit fonctionne aussi sur les images. Sur X, l'image est prise en taille d'origine.
+- **Import des suivis Twitch avec le compte Twitch connecté dans l'app** : plus de fichier cookies.txt à exporter.
+- **Les mises à jour sont signalées toutes seules** : l'app cherche une nouvelle version au démarrage puis toutes les 6 heures tant qu'elle tourne, affiche le bandeau, et envoie une notification Windows quand elle est dans la zone de notification. Plus besoin de cliquer sur « Rechercher les mises à jour ».
+
+### Modifié
+- L'extension parle la langue de l'app (anglais ou français).
+- La fenêtre de licence indique votre plan. Avec une licence active, elle affiche « Aval Pro est active sur ce PC » au lieu de demander une clé.
+- Les fichiers cookies.txt sont rangés sous « Autres méthodes (avancé) » là où l'app propose sa propre connexion.
+
+Pour avoir la nouvelle extension, mettez-la à jour dans votre navigateur : rechargez-la depuis le dossier indiqué dans l'app, ou attendez la mise à jour du Chrome Web Store.
+
+---
+
+## 1.6.4
+
+### New
+- **Sign in from the app to Kick, Instagram, Facebook, TikTok and X (Twitter)**, besides Twitch and YouTube (Settings > Accounts, or from the error shown under a link). You sign in on the site's own page; the app never sees your password.
+- **YouTube works without installing anything else**: YouTube now asks for JavaScript to be run to get every format. The app provides it itself.
+
+### Changed
+- When a link needs an account, the error offers to sign in from the app, then Firefox if it is installed, then a cookies.txt file. Chrome, Edge and Brave are no longer offered: they no longer let other apps read their cookies.
+
+---
+
+## 1.6.4 (français)
+
+### Nouveau
+- **Connexion depuis l'app à Kick, Instagram, Facebook, TikTok et X (Twitter)**, en plus de Twitch et YouTube (Paramètres > Comptes, ou depuis l'erreur affichée sous un lien). Vous vous connectez sur la page du site lui-même ; l'app ne voit jamais votre mot de passe.
+- **YouTube fonctionne sans rien installer de plus** : YouTube demande désormais d'exécuter du JavaScript pour obtenir tous les formats. L'app le fournit elle-même.
+
+### Modifié
+- Quand un lien demande un compte, l'erreur propose de se connecter depuis l'app, puis Firefox s'il est installé, puis un fichier cookies.txt. Chrome, Edge et Brave ne sont plus proposés : ils ne laissent plus les autres applications lire leurs cookies.
+
+---
+
+## 1.6.3
+
+### Fixed
+- **"Restart & install" crashed** with an error window (spawn EACCES) instead of starting the update. The installer is now started with the Windows administrator prompt. If it still cannot start, the app says so and opens the installer's folder.
+
+Versions up to 1.6.2 have this bug: to move to 1.6.3, download the installer from the website and run it once. It replaces the installed version and keeps the list, the settings and the licence.
+
+---
+
+## 1.6.3 (français)
+
+### Corrigé
+- **« Redémarrer et installer » plantait** avec une fenêtre d'erreur (spawn EACCES) au lieu de lancer la mise à jour. L'installeur est maintenant lancé avec la demande d'autorisation administrateur de Windows. S'il ne peut toujours pas démarrer, l'app l'indique et ouvre le dossier de l'installeur.
+
+Les versions jusqu'à la 1.6.2 ont ce bug : pour passer en 1.6.3, téléchargez l'installeur depuis le site et lancez-le une fois. Il remplace la version installée et conserve la liste, les réglages et la licence.
+
+---
+
+## 1.6.2
+
+### Fixed
+- **A public video was refused with "The browser's cookies could not be read"** once a browser had been chosen for cookies: the choice stayed for every later link. The link is now checked again without cookies, and the choice is dropped when that works.
+- The advice to turn on Chrome/Firefox cookies, shown under every YouTube, TikTok and Facebook video, is removed: it led to that error. Cookies are only needed for content reserved for a signed-in account.
+
+### Changed
+- The bundled browser extension (3.2.1) has its icon, and its name and description in five languages.
+
+---
+
+## 1.6.2 (français)
+
+### Corrigé
+- **Une vidéo publique était refusée avec « Impossible de lire les cookies du navigateur »** dès qu'un navigateur avait été choisi pour les cookies : ce choix restait pour tous les liens suivants. Le lien est maintenant revérifié sans cookies, et le choix est abandonné quand cela fonctionne.
+- Le conseil d'activer les cookies de Chrome/Firefox, affiché sous chaque vidéo YouTube, TikTok et Facebook, est supprimé : il menait à cette erreur. Les cookies ne servent que pour un contenu réservé à un compte connecté.
+
+### Modifié
+- L'extension navigateur fournie (3.2.1) a son icône, et son nom et sa description en cinq langues.
+
+---
+
+## 1.6.1
+
+### New
+- **14-day Pro trial**: everything is unlocked for the first 14 days, with no key and no account.
+- **Free version without a download count**: the limit of 10 downloads is gone, and free live recordings are no longer cut after 30 minutes. After the trial the free version keeps working with these limits: up to 1080p, 2 downloads at a time, 1 live recording at a time, 1 channel recorded automatically. MP3 extraction and video without sound are now free.
+- **Aval Pro**: original quality with a new "Max" choice (4K and beyond), 10 downloads at a time, unlimited lives and channels, Twitch-ready mode, batch add, site grabber and scheduled hours. One paid version only; Elite keys keep working.
+- **A licence is tied to your PCs**: a key works on the number of PCs it was sold for, and "Remove the licence from this PC" (click the version, bottom left) frees a place to move it to another computer.
+- **The browser extension comes with the app**: Settings > Browser extension shows how to add it to Chrome, Edge or Brave in a minute. It updates with the app.
+
+### Security
+- A text that is not a link is refused before it reaches the download engines.
+- The window only runs the app's own code, loads nothing from the network but thumbnails, and cannot be led to another page.
+- The update installer is checked again right before it is run.
+- Electron 45 (the previous version no longer received security fixes); two unused components removed.
+
+---
+
+## 1.6.1 (français)
+
+### Nouveau
+- **Essai Pro de 14 jours** : tout est débloqué pendant les 14 premiers jours, sans clé ni compte.
+- **Version gratuite sans compteur** : la limite de 10 téléchargements disparaît, et les lives gratuits ne sont plus coupés au bout de 30 minutes. Après l'essai, la version gratuite continue de fonctionner avec ces limites : jusqu'en 1080p, 2 téléchargements à la fois, 1 live enregistré à la fois, 1 chaîne enregistrée automatiquement. L'extraction MP3 et la vidéo sans son deviennent gratuites.
+- **Aval Pro** : qualité d'origine avec un nouveau choix « Max » (4K et plus), 10 téléchargements à la fois, lives et chaînes sans limite, mode Prêt pour Twitch, ajout en lot, aspirateur de site et plage horaire. Une seule version payante ; les clés Elite continuent de fonctionner.
+- **Une licence est liée à vos PC** : une clé fonctionne sur le nombre de PC pour lequel elle a été vendue, et « Retirer la licence de ce PC » (clic sur la version, en bas à gauche) libère une place pour la déplacer sur un autre ordinateur.
+- **L'extension navigateur est fournie avec l'app** : Paramètres > Extension navigateur montre comment l'ajouter à Chrome, Edge ou Brave en une minute. Elle se met à jour avec l'app.
+
+### Sécurité
+- Un texte qui n'est pas un lien est refusé avant d'atteindre les moteurs de téléchargement.
+- La fenêtre n'exécute que le code de l'app, ne charge rien du réseau à part les miniatures, et ne peut pas être conduite vers une autre page.
+- L'installeur de mise à jour est revérifié juste avant son lancement.
+- Electron 45 (la version précédente ne recevait plus de correctifs de sécurité) ; deux composants inutilisés retirés.
+
+---
+
+## 1.6.0
+
+### New
+- **The app is now called Aval**, with a new icon. The update replaces Live & VOD Downloader and keeps the download list, the settings and the licence. The installer is named `Aval_Setup.exe`; the browser extension (3.2.0) carries the new name too.
+- **New interface**: one list for everything (lives, videos, files, torrents, running or finished) instead of three screens. A panel on the right shows the selected download: connections, speed curve, Twitch control, checksum and every action.
+- **Link bar always in view**: paste a link, a magnet or drop a .torrent file anywhere in the window. Ctrl+V works even when the bar is not focused.
+- **Light and dark themes**, following Windows by default (Settings > General > Appearance).
+- **Sidebar**: filters by state and by category, and the watched channels with their live status.
+- **Status bar**: total speed, downloads in progress and waiting, speed limit, schedule, logs and free disk space.
+- **Thumbnails** of videos in the list.
+- The window now fits small screens (from 960 x 600).
+- Settings, Channels and Tools screens redrawn; the site grabber moved to Tools and batch add to the "+" button of the link bar.
+- **The app keeps running when its window is closed**: an icon next to the clock opens it again, and its right-click menu quits. Downloads, the watchlist and the schedule go on meanwhile. Can be turned off in the settings.
+- **Start with Windows** (off by default): the app starts next to the clock, without opening its window.
+- **Progress on the taskbar button**, and the number of downloads in progress on the icon.
+
+### Fixed
+- Opening the app a second time shows the one already running, instead of starting a second copy on the same download list.
+- A recording started by a watched channel is listed under the channel's name instead of its link.
+- Escape closes every dialog.
+
+---
+
+## 1.6.0 (français)
+
+### Nouveau
+- **L'app s'appelle désormais Aval**, avec une nouvelle icône. La mise à jour remplace Live & VOD Downloader et conserve la liste des téléchargements, les réglages et la licence. L'installeur se nomme `Aval_Setup.exe` ; l'extension navigateur (3.2.0) porte aussi le nouveau nom.
+- **Nouvelle interface** : une seule liste pour tout (lives, vidéos, fichiers, torrents, en cours ou terminés) au lieu de trois écrans. Un volet à droite montre le téléchargement sélectionné : connexions, courbe de vitesse, contrôle Twitch, somme de contrôle et toutes les actions.
+- **Barre de lien toujours visible** : collez un lien, un magnet ou déposez un fichier .torrent n'importe où dans la fenêtre. Ctrl+V fonctionne même si la barre n'a pas le focus.
+- **Thèmes clair et sombre**, selon Windows par défaut (Paramètres > Général > Apparence).
+- **Barre latérale** : filtres par état et par catégorie, et les chaînes surveillées avec leur état en direct.
+- **Barre d'état** : vitesse totale, téléchargements en cours et en attente, limite de vitesse, planification, journal et espace disque libre.
+- **Miniatures** des vidéos dans la liste.
+- La fenêtre tient désormais sur les petits écrans (à partir de 960 x 600).
+- Écrans Paramètres, Chaînes et Outils redessinés ; l'aspirateur de site passe dans Outils et l'ajout en lot sur le bouton « + » de la barre de lien.
+- **L'app continue quand sa fenêtre est fermée** : une icône près de l'horloge la rouvre, et son menu (clic droit) permet de quitter. Les téléchargements, la surveillance de chaînes et la planification continuent pendant ce temps. Désactivable dans les réglages.
+- **Démarrage avec Windows** (désactivé par défaut) : l'app démarre près de l'horloge, sans ouvrir sa fenêtre.
+- **Progression sur le bouton de la barre des tâches**, et nombre de téléchargements en cours sur l'icône.
+
+### Corrigé
+- Ouvrir l'app une seconde fois affiche celle déjà lancée, au lieu de démarrer une seconde copie sur la même liste de téléchargements.
+- Un enregistrement lancé par une chaîne surveillée s'affiche sous le nom de la chaîne au lieu de son lien.
+- Échap ferme tous les dialogues.
+
+---
+
+## 1.5.3
+
+### New
+- **"Ready for Twitch" output format**, when adding a video or as the default in the settings: H.264 up to 1080p60 and AAC 48 kHz stereo, without re-encoding the picture. The finished file is checked from start to end (codecs, bitrate, lengths, keyframes, broadcast test) and marked Ready, To check or Not compatible, with the reason.
+- Re-encoding on request only, with the graphics card when it works, time left and cancel.
+
+### Fixed
+- **Two videos of the same channel published on the same day shared one file name**: the second was shown as finished, but opened the first. File names now carry the video id and the picture height.
+- A password written in the proxy address no longer appears in the logs.
+
+---
+
+## 1.5.3 (français)
+
+### Nouveau
+- **Format de sortie « Prêt pour Twitch »**, à l'ajout d'une vidéo ou par défaut dans les réglages : H.264 jusqu'à 1080p60 et AAC 48 kHz stéréo, sans réencoder l'image. Le fichier fini est contrôlé du début à la fin (codecs, débit, durées, images-clés, test de diffusion) et marqué Prêt, À vérifier ou Non compatible, avec la raison.
+- Réencodage seulement à la demande, avec la carte graphique si elle fonctionne, temps restant et annulation.
+
+### Corrigé
+- **Deux vidéos d'une même chaîne publiées le même jour recevaient le même nom de fichier** : la seconde était annoncée terminée, mais ouvrait la première. Le nom contient maintenant l'identifiant de la vidéo et la hauteur de l'image.
+- Un mot de passe écrit dans l'adresse du proxy n'apparaît plus dans les journaux.
+
+---
+
+## 1.5.2
+
+### New
+- **Pick the files of a torrent before it starts**: a torrent or magnet with several files opens a list (filter by name, "only videos / subtitles…", total size). Nothing is downloaded before you choose, and bits of the files left out are removed at the end.
+- **A small download button on videos** (browser extension), instead of the large panel.
+
+### Fixed
+- YouTube downloads failing with "Requested format is not available", and videos sent by the extension saved without sound.
+- The browser extension did not find the app in recent Chrome versions.
+- Some sites (w3.org…) refused file downloads: the app announced itself as an outdated browser.
+- A torrent whose files were already in the folder failed instead of being checked and completed.
+- The trash button of the history deleted the downloaded file. It now only removes the line.
+- **A live recording cut by a drop ended in several files**, and the final video only had what came after the last drop. The parts are now joined into one MP4.
+- The browser extension let GitHub downloads (and other links that redirect to a signed address) go to the browser instead of the app.
+- Importing Twitch follows stopped at 100 without saying so. Twitch does not let apps read further; the app now tells you how many were left out.
+- The site grabber also announced itself as an outdated browser.
+
+---
+
+## 1.5.2 (français)
+
+### Nouveau
+- **Choisir les fichiers d'un torrent avant qu'il démarre** : un torrent ou un magnet avec plusieurs fichiers ouvre une liste (filtre par nom, « seulement les vidéos / sous-titres… », taille totale). Rien n'est téléchargé avant votre choix, et les morceaux des fichiers écartés sont retirés à la fin.
+- **Un petit bouton de téléchargement sur les vidéos** (extension navigateur), à la place du grand panneau.
+
+### Corrigé
+- Les téléchargements YouTube qui échouaient avec « Requested format is not available », et les vidéos envoyées par l'extension enregistrées sans le son.
+- L'extension ne trouvait pas l'app dans les versions récentes de Chrome.
+- Certains sites (w3.org…) refusaient les téléchargements de fichiers : l'app se présentait comme un navigateur périmé.
+- Un torrent dont les fichiers étaient déjà dans le dossier échouait au lieu d'être vérifié et terminé.
+- Le bouton corbeille de l'historique supprimait le fichier téléchargé. Il retire maintenant seulement la ligne.
+- **Un enregistrement de live coupé par une déconnexion finissait en plusieurs fichiers**, et la vidéo finale ne contenait que ce qui suivait la dernière coupure. Les morceaux sont maintenant assemblés en un seul MP4.
+- L'extension laissait au navigateur les téléchargements GitHub (et les autres liens qui redirigent vers une adresse signée) au lieu de les envoyer à l'app.
+- L'import des chaînes suivies sur Twitch s'arrêtait à 100 sans le dire. Twitch ne laisse pas les applications lire plus loin ; l'app indique maintenant combien ont été laissées de côté.
+- L'aspirateur de site se présentait lui aussi comme un navigateur périmé.
+
+---
+
+## 1.5.1
+
+### Fixed
+- **Video downloads stayed at "Connecting to platform... 0%"** until they finished: progress, speed and time left show again.
+- The size of fragmented streams (Twitch VODs) shows correctly.
+
+### New
+- **Sign in to Twitch and YouTube from the app** (Settings › Accounts, or from the error): sub-only VODs, members-only and age-restricted videos download whatever your browser. You sign in on the site's own page; the app never sees your password.
+- **Clear link-check errors**: "This content needs an account", "The stream is offline", "Not available in your country"… with what to do, instead of yt-dlp's raw text. When cookies can help, the error offers to try again with them.
+- Edge and Brave added to the cookie choices.
+
+---
+
+## 1.5.1 (français)
+
+### Corrigé
+- **Les téléchargements de vidéos restaient sur « Connexion à la plateforme… 0 % »** jusqu'à la fin : la progression, la vitesse et le temps restant s'affichent de nouveau.
+- La taille des flux fragmentés (VOD Twitch) s'affiche correctement.
+
+### Nouveau
+- **Connexion à Twitch et YouTube depuis l'app** (Paramètres › Comptes, ou depuis l'erreur) : les VOD réservées aux abonnés, les vidéos pour membres et celles soumises à une limite d'âge se téléchargent, quel que soit votre navigateur. Vous vous connectez sur la page du site lui-même ; l'app ne voit jamais votre mot de passe.
+- **Erreurs claires à la vérification d'un lien** : « Ce contenu demande un compte », « Le live est hors ligne », « Indisponible dans votre pays »… avec la marche à suivre, au lieu du texte brut de yt-dlp. Quand des cookies peuvent aider, l'erreur propose de réessayer avec.
+- Edge et Brave ajoutés au choix des cookies.
+
+---
+
+## 1.5.0
+
+The app becomes a full download manager: regular files, torrents and a browser extension join videos and lives.
+
+### New
+- **Multi-connection file downloads** (aria2): up to 16 connections per file, live segment view, resume after a cut, global speed limit.
+- **Torrents, magnets and Metalink**, with the choice of which files to keep.
+- **Persistent queue**: downloads survive a restart and come back paused; history is kept.
+- **Queue control**: concurrent downloads (1–10), move up/down, automatic categories with a folder each.
+- **Scheduler**: download only during set hours; sleep or shut down when everything is done (60-second warning).
+- **Batch add** (paste many links or import a .txt) and **clipboard detection**.
+- **Browser extension** for Chrome, Edge and Firefox, paired with a one-time code: catches downloads, right-click menu, lists every file on a page, spots video streams.
+- **Site grabber**: lists every downloadable file a site links to, up to a chosen depth.
+- **Checksums**: SHA-256 check of a finished file, or during the download with aria2.
+- **Site rules**: folder, connections and cookies per site.
+- **Video cutter** and **channel watchlist** (records lives automatically) are back in the Tools tab.
+- Real settings: proxy, speed limit, language saved.
+
+### Fixed
+- Paused downloads no longer block the queue; resume goes back through the queue.
+- Live recordings started by the watchlist now count against the free quota like any other download.
+- The app update is only installed after its SHA-256 matches the published one, and a Mac or Linux PC is never offered the Windows installer.
+
+### Under the hood
+- Renderer runs sandboxed; main process and download manager split into modules; dead code removed; all text translated (English and French).
+
+### Platforms
+- This release ships for **Windows 10/11 (64-bit)**. macOS and Linux builds will follow.
+
+---
+
+## 1.5.0 (français)
+
+L'app devient un vrai gestionnaire de téléchargement : fichiers classiques, torrents et extension navigateur rejoignent les vidéos et les lives.
+
+### Nouveau
+- **Fichiers en multi-connexion** (aria2) : jusqu'à 16 connexions par fichier, vue des segments en direct, reprise après coupure, limite de vitesse globale.
+- **Torrents, magnets et Metalink**, avec le choix des fichiers à garder.
+- **File persistante** : les téléchargements survivent à un redémarrage et reviennent en pause ; l'historique est conservé.
+- **Contrôle de la file** : téléchargements simultanés (1 à 10), réordonnancement, catégories automatiques avec un dossier chacune.
+- **Planificateur** : téléchargement aux heures choisies ; veille ou extinction quand tout est fini (60 secondes pour annuler).
+- **Ajout en lot** (coller plusieurs liens ou importer un .txt) et **détection du presse-papiers**.
+- **Extension navigateur** pour Chrome, Edge et Firefox, reliée par un code à usage unique : capte les téléchargements, menu clic droit, liste tous les fichiers d'une page, repère les flux vidéo.
+- **Aspirateur de site** : liste tous les fichiers téléchargeables d'un site, jusqu'à la profondeur choisie.
+- **Checksums** : vérification SHA-256 d'un fichier terminé, ou pendant le téléchargement avec aria2.
+- **Règles par site** : dossier, connexions et cookies par site.
+- Le **découpeur vidéo** et la **liste de chaînes surveillées** (enregistrement automatique des lives) reviennent dans l'onglet Outils.
+- Vrais réglages : proxy, limite de vitesse, langue enregistrée.
+
+### Corrigé
+- Une pause ne bloque plus la file ; la reprise repasse par la file.
+- Les lives lancés par la liste de chaînes comptent désormais dans le quota gratuit comme les autres téléchargements.
+- La mise à jour de l'app n'est installée qu'après vérification de son SHA-256, et un Mac ou un PC Linux ne se voit plus proposer l'installeur Windows.
+
+### Plateformes
+- Cette version est disponible pour **Windows 10/11 (64 bits)**. Les versions macOS et Linux suivront.

@@ -1,5 +1,8 @@
-// Builds the static site from content/<lang>.json: one home page and three use-case
-// pages per language, with their SEO tags, the links between languages and the sitemap.
+// Builds the static site from content/<lang>.json: per language a home page, the use-case
+// pages, a download page and a "what's new" page, with their SEO tags, the links between
+// languages and the sitemap; plus a 404 page.
+// content/changelog.md is a copy of the app's CHANGELOG.md, content/releases.json lists the
+// published versions (the first one is the latest, with the SHA-256 of its installer).
 // Run: node build.js   (then: node check.js)
 // The generated .html files are committed: GitHub Pages serves the repository as it is.
 'use strict';
@@ -14,7 +17,13 @@ const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
 const EXTENSION = `${RELEASES}/download/Aval_Extension.zip`;
 /** First language is the default one, served at the root. */
 const ORDER = ['en', 'fr', 'de', 'es', 'pt-br'];
-const PAGE_KEYS = ['twitch', 'live', 'idm'];
+const PAGE_KEYS = ['twitch', 'live', 'idm', 'youtube', 'kick', 'social'];
+/** Pages that are not use-case pages; download is not indexed (it starts the download). */
+const EXTRA_KEYS = ['download', 'changelog'];
+/** Use-case page of each home "platforms" chip, in the same order (null: no page). */
+const CHIP_PAGES = ['twitch', 'youtube', 'kick', 'social', 'social', 'social', 'social', 'social', null];
+const RELEASES_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'releases.json'), 'utf8'));
+const LATEST = RELEASES_DATA[0];
 /** The app speaks English and French: other languages show the English screenshots. */
 const SHOT_LANG = { fr: 'fr' };
 const YEAR = 2026;
@@ -50,11 +59,12 @@ function loadContent() {
 /** Folder of a page, relative to the site root ('' for the English home page). */
 function dirOf(content, key) {
   const prefix = content.lang.code === ORDER[0] ? '' : `${content.lang.code}/`;
-  return key === 'home' ? prefix : `${prefix}${content.pages[key].slug}/`;
+  if (key === 'home') return prefix;
+  return `${prefix}${(content.pages[key] || content[key]).slug}/`;
 }
 const urlOf = (content, key) => BASE + dirOf(content, key);
 
-function head(all, content, key, page, extra) {
+function head(all, content, key, page, extra, noindex = false) {
   const dir = dirOf(content, key);
   const up = '../'.repeat(dir.split('/').length - 1);
   const alternates = all.map(other => `  <link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}">`).join('\n');
@@ -66,7 +76,7 @@ function head(all, content, key, page, extra) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(page.title)}</title>
   <meta name="description" content="${esc(page.description)}">
-  <link rel="canonical" href="${urlOf(content, key)}">
+${noindex ? '  <meta name="robots" content="noindex">\n' : ''}  <link rel="canonical" href="${urlOf(content, key)}">
 ${alternates}
   <link rel="alternate" hreflang="x-default" href="${urlOf(all[0], key)}">
   <meta property="og:site_name" content="Aval">
@@ -108,6 +118,7 @@ function header(all, content, key) {
       <nav aria-label="${esc(ui.navLabel)}">
         <a href="${anchor('uses')}">${esc(ui.navUses)}</a>
         <a href="${anchor('features')}">${esc(ui.navFeatures)}</a>
+        <a href="${anchor('pricing')}">${esc(ui.navPricing)}</a>
         <a href="${anchor('faq')}">${esc(ui.navFaq)}</a>
       </nav>
       <details class="lang">
@@ -124,6 +135,7 @@ function footer(all, content, key) {
   const up = '../'.repeat(dir.split('/').length - 1);
   const ui = content.ui;
   const uses = PAGE_KEYS.map(page => `<li><a href="${up}${dirOf(content, page)}">${esc(content.pages[page].cardTitle)}</a></li>`).join('');
+  const product = [['download', ui.downloadLink], ['changelog', ui.changelog]].map(([page, label]) => `<li><a href="${up}${dirOf(content, page)}">${esc(label)}</a></li>`).join('');
   const languages = all.map(other => `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}">${esc(other.lang.name)}</a></li>`).join('');
   return `  <footer class="site-footer">
     <div class="container">
@@ -132,12 +144,13 @@ function footer(all, content, key) {
           <p class="brand">${logo(22)}<span>Aval</span></p>
           <p>${esc(ui.footerPlatforms)}</p>
         </div>
-        <ul>${uses}</ul>
+        <nav aria-label="${esc(ui.sitesTitle)}"><ul>${uses}</ul></nav>
+        <ul>${product}<li><a href="${up}privacy.html">${esc(ui.privacy)}</a></li></ul>
         <ul class="footer-langs">${languages}</ul>
       </div>
       <p class="small">${esc(ui.footerLegal)}</p>
       <p class="small">${esc(ui.trademarks)}</p>
-      <p class="small">&copy; ${YEAR} Aval · <a href="${up}privacy.html">${esc(ui.privacy)}</a></p>
+      <p class="small">&copy; ${YEAR} Aval</p>
     </div>
   </footer>
 </body>
@@ -147,9 +160,11 @@ function footer(all, content, key) {
 
 function shot(content, name, up, alt, eager) {
   const lang = SHOT_LANG[content.lang.code] || 'en';
-  const file = theme => `${up}assets/img/aval-${name}-${lang}-${theme}.png`;
+  const file = (theme, ext = 'png') => `${up}assets/img/aval-${name}-${lang}-${theme}.${ext}`;
   return `<picture class="shot">
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="${file('dark', 'webp')}">
         <source media="(prefers-color-scheme: dark)" srcset="${file('dark')}">
+        <source type="image/webp" srcset="${file('light', 'webp')}">
         <img src="${file('light')}" width="1280" height="800" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
       </picture>`;
 }
@@ -186,10 +201,16 @@ function homePage(all, content) {
     image: `${BASE}assets/og.png`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Windows 10, Windows 11',
-    downloadUrl: DOWNLOAD,
+    softwareVersion: LATEST.version,
+    fileSize: `${Math.round(LATEST.size / 1048576)} MB`,
+    downloadUrl: urlOf(content, 'download'),
+    releaseNotes: urlOf(content, 'changelog'),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     inLanguage: ['en', 'fr'],
   };
-  return `${head(all, content, 'home', h, [jsonLd(software), jsonLd(faqSchema(h.faq.items))])}
+  const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Aval', url: BASE, inLanguage: content.lang.hreflang };
+  const downloadPage = up + dirOf(content, 'download');
+  return `${head(all, content, 'home', h, [jsonLd(software), jsonLd(website), jsonLd(faqSchema(h.faq.items))])}
 ${header(all, content, 'home')}
   <main id="main">
     <section class="hero container">
@@ -204,7 +225,9 @@ ${header(all, content, 'home')}
       ${shot(content, 'downloads', up, ui.shotDownloadsAlt, true)}
       <p class="rename">${esc(h.rename)}</p>
       <ul class="chips" aria-label="${esc(h.platformsLabel)}">
-${h.platforms.map(name => `        <li>${esc(name)}</li>`).join('\n')}
+${h.platforms.map((name, index) => (CHIP_PAGES[index]
+    ? `        <li><a href="${up}${dirOf(content, CHIP_PAGES[index])}">${esc(name)}</a></li>`
+    : `        <li>${esc(name)}</li>`)).join('\n')}
       </ul>
     </section>
 
@@ -247,6 +270,20 @@ ${h.features.items.map(item => `        <article class="card card-feature">
       </div>
     </section>
 
+    <section class="section container" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">${esc(h.pricing.h2)}</h2>
+      <p class="intro">${esc(h.pricing.intro)}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pricing-title">
+        <table class="pricing">
+          <thead><tr>${h.pricing.head.map((cell, index) => (index === 0 ? '<td></td>' : `<th scope="col">${esc(cell)}</th>`)).join('')}</tr></thead>
+          <tbody>
+${h.pricing.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">${esc(h.pricing.note)}</p>
+    </section>
+
     <section class="section container" id="download" aria-labelledby="download-title">
       <h2 id="download-title">${esc(h.download.h2)}</h2>
       <p class="intro">${esc(h.download.intro)}</p>
@@ -254,7 +291,7 @@ ${h.features.items.map(item => `        <article class="card card-feature">
         <div class="card card-os">
           <h3>${esc(h.download.windows)}</h3>
           <p>${esc(h.download.windowsSub)}</p>
-          <a class="btn btn-primary" href="${DOWNLOAD}">${esc(h.download.button)}</a>
+          <a class="btn btn-primary" href="${downloadPage}">${esc(h.download.button)}</a>
         </div>
         <div class="card card-os is-soon">
           <h3>${esc(h.download.mac)}</h3>
@@ -267,7 +304,7 @@ ${h.features.items.map(item => `        <article class="card card-feature">
           <span class="btn btn-disabled">${esc(h.download.soon)}</span>
         </div>
       </div>
-      <p class="note"><a href="${RELEASES}">${esc(h.download.notes)}</a></p>
+      <p class="note"><a href="${up}${dirOf(content, 'changelog')}">${esc(h.download.notes)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)}</p>
 
       <aside class="callout" aria-labelledby="smartscreen-title">
         <p class="tag">${esc(h.smartscreen.badge)}</p>
@@ -332,7 +369,7 @@ ${header(all, content, key)}
       <h1>${esc(page.h1)}</h1>
       <p class="lead">${esc(page.lead)}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="${DOWNLOAD}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(ui.cta)}</a>
+        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(ui.cta)}</a>
       </div>
       <p class="note">${esc(ui.ctaNote)}</p>
       ${shot(content, key === 'live' ? 'channels' : 'downloads', up, key === 'live' ? ui.shotChannelsAlt : ui.shotDownloadsAlt, true)}
@@ -361,7 +398,7 @@ ${faqBlock(page.faqTitle, '', page.faq, '')}
       <div class="cta-band">
         <h2>${esc(page.cta.h2)}</h2>
         <p>${esc(page.cta.p)}</p>
-        <a class="btn btn-primary" href="${DOWNLOAD}">${esc(ui.cta)}</a>
+        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${esc(ui.cta)}</a>
       </div>
       <h2 class="h-small">${esc(ui.moreUses)}</h2>
       <ul class="more-list">
@@ -372,9 +409,154 @@ ${others.map(other => `        <li><a href="${up}${dirOf(content, other)}">${esc
 ${footer(all, content, key)}`;
 }
 
+/** Download page: starts the installer download and shows how to install it. Not indexed. */
+function downloadPage(all, content) {
+  const page = content.download;
+  const home = content.home;
+  const ui = content.ui;
+  const up = '../'.repeat(dirOf(content, 'download').split('/').length - 1);
+  const sizeMb = Math.round(LATEST.size / 1048576);
+  // Starts the installer on a computer only: on a phone it would be a useless 180 MB file.
+  const start = `<script>if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) setTimeout(function () { location.href = ${JSON.stringify(DOWNLOAD)}; }, 800); else document.documentElement.classList.add('is-mobile');</script>`;
+  return `${head(all, content, 'download', page, [start], true)}
+${header(all, content, 'download')}
+  <main id="main">
+    <section class="hero hero-page container">
+      <h1>${esc(page.h1)}</h1>
+      <p class="lead">${esc(page.lead)}</p>
+      <p class="lead mobile-only">${esc(page.mobile)}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="${DOWNLOAD}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(page.manual)}</a>
+      </div>
+      <p class="note">${esc(page.version)} ${esc(LATEST.version)} · ${esc(page.size)} ${sizeMb} MB · Windows 10 / 11 (64-bit) · <a href="${up}${dirOf(content, 'changelog')}">${esc(home.download.notes)}</a></p>
+    </section>
+
+    <section class="section container" aria-labelledby="steps-title">
+      <h2 id="steps-title">${esc(page.stepsTitle)}</h2>
+      <ol class="steps steps-row">
+${page.steps.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
+      </ol>
+    </section>
+
+    <section class="section container">
+      <aside class="callout" id="extension" aria-labelledby="extension-title">
+        <p class="tag">${esc(home.extension.badge)}</p>
+        <h2 id="extension-title" class="h3">${esc(home.extension.h3)}</h2>
+        <p>${esc(home.extension.p)}</p>
+        <p class="callout-action"><a class="btn btn-secondary" href="${EXTENSION}">${esc(home.extension.button)}</a></p>
+        <ol class="steps">
+${home.extension.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
+        </ol>
+      </aside>
+      <p class="note">${esc(ui.footerLegal)}</p>
+    </section>
+  </main>
+${footer(all, content, 'download')}`;
+}
+
+/** Minimal Markdown for the changelog: ### headings, "- " lists, paragraphs, **bold**, `code`. */
+function markdown(text) {
+  const inline = line => esc(line).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  const out = [];
+  let list = false;
+  for (const raw of text.split('\n')) {
+    const line = raw.trimEnd();
+    if (/^- /.test(line)) {
+      if (!list) { out.push('<ul class="ticks">'); list = true; }
+      out.push(`<li>${inline(line.slice(2))}</li>`);
+      continue;
+    }
+    if (list) { out.push('</ul>'); list = false; }
+    if (!line.trim() || line === '---') continue;
+    if (/^### /.test(line)) out.push(`<h3>${inline(line.slice(4))}</h3>`);
+    else out.push(`<p>${inline(line)}</p>`);
+  }
+  if (list) out.push('</ul>');
+  return out.join('\n          ');
+}
+
+/** Release notes of one version in English or French, from content/changelog.md. */
+function notesOf(version, french) {
+  const text = fs.readFileSync(path.join(ROOT, 'content', 'changelog.md'), 'utf8').replace(/\r\n/g, '\n');
+  const title = `## ${version}${french ? ' (français)' : ''}\n`;
+  const start = text.indexOf(title);
+  if (start < 0) return null;
+  const rest = text.slice(start + title.length);
+  const end = rest.search(/^## /m);
+  return (end < 0 ? rest : rest.slice(0, end)).trim();
+}
+
+const CHANGELOG_VERSIONS = 10;
+
+/** "What's new" page: the latest versions, with the checksum of the current installer. */
+function changelogPage(all, content) {
+  const page = content.changelog;
+  const french = content.lang.code === 'fr';
+  const notesLang = french ? 'fr' : 'en';
+  const dateFormat = new Intl.DateTimeFormat(content.lang.hreflang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const versions = RELEASES_DATA.slice(0, CHANGELOG_VERSIONS)
+    .map(release => ({ ...release, notes: notesOf(release.version, french) || notesOf(release.version, false) }))
+    .filter(release => release.notes);
+  return `${head(all, content, 'changelog', page, [])}
+${header(all, content, 'changelog')}
+  <main id="main">
+    <section class="hero hero-page container">
+      <h1>${esc(page.h1)}</h1>
+      <p class="lead">${esc(page.lead)}</p>
+      <div class="callout checksum">
+        <p class="tag">${esc(page.latest)} · ${esc(LATEST.version)}</p>
+        <p><strong>${esc(page.checksum)}</strong></p>
+        <p><code class="hash">${esc(LATEST.sha256)}</code></p>
+        <p class="small">${esc(page.checkHow)}</p>
+        <p class="callout-action"><a class="btn btn-primary" href="${'../'.repeat(dirOf(content, 'changelog').split('/').length - 1)}${dirOf(content, 'download')}">${esc(content.ui.cta)}</a></p>
+      </div>
+    </section>
+
+    <section class="section container prose changelog"${notesLang !== content.lang.hreflang ? ` lang="${notesLang}"` : ''}>
+${page.notesLanguage ? `      <p class="note" lang="${content.lang.hreflang}">${esc(page.notesLanguage)}</p>\n` : ''}${versions.map(release => `      <article class="block" id="v${release.version.replace(/\./g, '-')}">
+        <h2>${esc(release.version)} <span class="date">${esc(dateFormat.format(new Date(`${release.date}T00:00:00Z`)))}</span></h2>
+        <div class="notes">
+          ${markdown(release.notes)}
+        </div>
+      </article>`).join('\n')}
+    </section>
+  </main>
+${footer(all, content, 'changelog')}`;
+}
+
+/** 404 page served by GitHub Pages for any missing address: absolute links only. */
+function notFoundPage(all) {
+  const content = all[0];
+  const items = all.map(other => `<li lang="${other.lang.hreflang}"><a href="${urlOf(other, 'home')}">${esc(other.notFound.home)} · ${esc(other.lang.name)}</a></li>`).join('\n          ');
+  return `<!DOCTYPE html>
+<html lang="${content.lang.hreflang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(content.notFound.title)}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b7a75">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="${BASE}assets/favicon.svg">
+  <link rel="stylesheet" href="${BASE}style.css">
+</head>
+<body>
+  <main id="main" class="container notfound">
+    <p class="brand">${logo(26)}<span>Aval</span></p>
+    <h1>${esc(content.notFound.h1)}</h1>
+${all.slice(0, 2).map(other => `    <p lang="${other.lang.hreflang}">${esc(other.notFound.p)}</p>`).join('\n')}
+    <ul class="more-list">
+          ${items}
+    </ul>
+  </main>
+</body>
+</html>
+`;
+}
+
 function sitemap(all) {
   const entries = [];
-  for (const key of ['home', ...PAGE_KEYS]) {
+  for (const key of ['home', ...PAGE_KEYS, 'changelog']) {
     for (const content of all) {
       entries.push(`  <url>
     <loc>${urlOf(content, key)}</loc>
@@ -402,12 +584,15 @@ function build() {
   for (const content of all) {
     write(`${dirOf(content, 'home')}index.html`, homePage(all, content));
     for (const key of PAGE_KEYS) write(`${dirOf(content, key)}index.html`, usePage(all, content, key));
+    write(`${dirOf(content, 'download')}index.html`, downloadPage(all, content));
+    write(`${dirOf(content, 'changelog')}index.html`, changelogPage(all, content));
   }
+  write('404.html', notFoundPage(all));
   write('sitemap.xml', sitemap(all));
   return written;
 }
 
-module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, BASE, DOWNLOAD };
+module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, DOWNLOAD };
 
 if (require.main === module) {
   const written = build();
