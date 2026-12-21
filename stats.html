@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Téléchargements | Aval</title>
+  <!-- Private page: not linked from the site, not in the sitemap, not indexed. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .stats-total { font-size: clamp(56px, 10vw, 96px); font-weight: 800; letter-spacing: -2px; line-height: 1; margin: 8px 0 4px; }
+    .stats-delta { color: var(--accent); font-weight: 600; min-height: 1.4em; }
+    .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 32px 0; }
+    .stats-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .stats-card b { display: block; font-size: 32px; font-weight: 750; margin-top: 4px; }
+    .stats-card span { color: var(--muted, inherit); opacity: .8; font-size: 15px; }
+    .stats-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .stats-table th, .stats-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+    .stats-table th:first-child, .stats-table td:first-child, #versions th:nth-child(2), #versions td:nth-child(2) { text-align: left; }
+    .stats-table th { font-size: 14px; opacity: .75; font-weight: 600; }
+    .stats-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+    .stats-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    #days { min-width: 0; }
+    .stats-note { font-size: 15px; opacity: .8; margin-top: 28px; }
+    .stats-error { color: #d14343; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="./"><span>Aval</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section container">
+      <div class="stats-bar">
+        <h1 style="margin:0">Téléchargements</h1>
+        <button class="btn" id="refresh" type="button">Actualiser</button>
+        <span id="updated" class="stats-note" style="margin:0"></span>
+      </div>
+      <div class="stats-total" id="total" aria-live="polite">…</div>
+      <div class="stats-delta" id="delta"></div>
+      <p id="error" class="stats-error" hidden></p>
+
+      <div class="stats-cards">
+        <div class="stats-card"><span>Windows</span><b id="c-win">…</b></div>
+        <div class="stats-card"><span>Mac Apple Silicon</span><b id="c-arm">…</b></div>
+        <div class="stats-card"><span>Mac Intel</span><b id="c-x64">…</b></div>
+        <div class="stats-card"><span>Extension (zip)</span><b id="c-ext">…</b></div>
+      </div>
+
+      <h2>Par version</h2>
+      <div class="stats-scroll">
+        <table class="stats-table" id="versions">
+          <thead><tr><th>Version</th><th>Publiée le</th><th>Windows</th><th>Mac</th><th>Extension</th><th>Total</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="6">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:40px">Tes relevés</h2>
+      <p class="stats-note" style="margin-top:0">Chaque visite enregistre le total dans ce navigateur, pour voir l'évolution jour après jour.</p>
+      <div class="stats-scroll">
+        <table class="stats-table" id="days">
+          <thead><tr><th>Jour</th><th>Nouveaux</th><th>Total</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+
+      <p class="stats-note">Les chiffres viennent de GitHub, qui compte chaque téléchargement d'un fichier de release : ceux du site, mais aussi les mises à jour faites depuis l'app, tes propres tests et certains robots. Ce sont donc des téléchargements, pas des personnes.</p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const API = 'https://api.github.com/repos/brahman1/DownloaderWebSite/releases?per_page=100';
+      const KEY = 'aval-stats-history';
+      const fmt = n => n.toLocaleString('fr-FR');
+      const $ = id => document.getElementById(id);
+      const kind = name => /\.(sha256|blockmap|yml)$/i.test(name) ? null
+        : /arm64\.dmg$/i.test(name) ? 'arm' : /x64\.dmg$/i.test(name) ? 'x64'
+        : /\.exe$/i.test(name) ? 'win' : /extension.*\.zip$/i.test(name) ? 'ext' : 'other';
+      const today = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD, local time
+
+      function readHistory() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+
+      function render(releases) {
+        const sum = { win: 0, arm: 0, x64: 0, ext: 0, other: 0 };
+        const rows = releases.map(release => {
+          const own = { win: 0, arm: 0, x64: 0, ext: 0, other: 0 };
+          for (const asset of release.assets) { const k = kind(asset.name); if (k) { own[k] += asset.download_count; sum[k] += asset.download_count; } }
+          const total = own.win + own.arm + own.x64 + own.ext + own.other;
+          const date = new Date(release.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+          return `<tr><td><b>${release.tag_name}</b></td><td>${date}</td><td>${fmt(own.win)}</td><td>${fmt(own.arm + own.x64)}</td><td>${fmt(own.ext)}</td><td><b>${fmt(total)}</b></td></tr>`;
+        });
+        const total = sum.win + sum.arm + sum.x64 + sum.ext + sum.other;
+        $('total').textContent = fmt(total);
+        $('c-win').textContent = fmt(sum.win);
+        $('c-arm').textContent = fmt(sum.arm);
+        $('c-x64').textContent = fmt(sum.x64);
+        $('c-ext').textContent = fmt(sum.ext);
+        $('rows').innerHTML = rows.join('') || '<tr><td colspan="6">Aucune version publiée.</td></tr>';
+
+        // Progress since the last visit, then today's figure replaces any earlier one of the same day.
+        const history = readHistory();
+        const previous = [...history].reverse().find(entry => entry.day !== today());
+        const longDay = day => new Date(day + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+        $('delta').textContent = previous ? `+${fmt(Math.max(0, total - previous.total))} depuis le ${longDay(previous.day)}` : 'Premier relevé dans ce navigateur.';
+        const last = history[history.length - 1];
+        if (last && last.day === today()) last.total = total; else history.push({ day: today(), total });
+        localStorage.setItem(KEY, JSON.stringify(history.slice(-120)));
+        $('history').innerHTML = history.map((entry, i) => {
+          const added = i ? entry.total - history[i - 1].total : null;
+          const day = new Date(entry.day + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+          return `<tr><td>${day}</td><td>${added == null ? '—' : '+' + fmt(Math.max(0, added))}</td><td>${fmt(entry.total)}</td></tr>`;
+        }).reverse().join('');
+        $('updated').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      async function load() {
+        $('error').hidden = true;
+        $('refresh').disabled = true;
+        try {
+          const response = await fetch(API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+          if (response.status === 403 || response.status === 429) throw new Error('GitHub limite les consultations à 60 par heure : réessaie dans quelques minutes.');
+          if (!response.ok) throw new Error(`GitHub a répondu ${response.status}.`);
+          render(await response.json());
+        } catch (error) {
+          $('error').textContent = error instanceof TypeError ? 'Impossible de joindre GitHub. Vérifie ta connexion.' : error.message;
+          $('error').hidden = false;
+        } finally {
+          $('refresh').disabled = false;
+        }
+      }
+
+      $('refresh').addEventListener('click', load);
+      load();
+    })();
+  </script>
+</body>
+</html>

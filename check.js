@@ -95,6 +95,9 @@ const indexed = files.filter(([, key]) => key !== 'download');
 if ((sitemap.match(/<loc>/g) || []).length !== indexed.length) fail('sitemap.xml: one entry per indexed page expected');
 for (const [content] of files.filter(([, key]) => key === 'download')) if (sitemap.includes(urlOf(content, 'download'))) fail('sitemap.xml: the download pages are not indexed');
 if (!fs.existsSync(path.join(ROOT, '404.html'))) fail('404.html is missing');
+// The private download counter must stay out of search engines.
+if (!/<meta name="robots" content="noindex, nofollow">/.test(fs.readFileSync(path.join(ROOT, 'stats.html'), 'utf8'))) fail('stats.html: must not be indexed');
+if (sitemap.includes('stats.html')) fail('sitemap.xml: stats.html is private');
 for (const extra of ['privacy.html', '404.html']) if (/github\.com\/brahman1\/DownloaderWebSite\/(issues|tree|blob)/.test(fs.readFileSync(path.join(ROOT, extra), 'utf8'))) fail(`${extra}: links to the GitHub repository`);
 
 if (problems.length) {
