@@ -54,21 +54,21 @@
       <h1>Les nouveautés d'Aval</h1>
       <p class="lead">Aval se met à jour tout seul : il vous prévient quand une nouvelle version sort. Voici ce que chaque version a apporté.</p>
       <div class="callout checksum">
-        <p class="tag">Dernière version · 1.7.2</p>
+        <p class="tag">Dernière version · 1.7.3</p>
         <p><strong>SHA-256 de Aval_Setup.exe</strong></p>
-        <p><code class="hash">cdd57bf4ede9cca7a936fd21b0fc6fd2824aac63b0b9ab530ed75e565e5f644d</code></p>
+        <p><code class="hash">88298f0f574573b94c3c92b4556bfdbc0bf4a976dffe22cb5020341c05a3df77</code></p>
         <p class="small">Pour vérifier votre fichier, ouvrez PowerShell dans votre dossier Téléchargements et tapez : Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 des images disque Mac</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">4ba0b2b685f601f2e37fd349f8fa8a2e08fefb006039775fc7ac428c2602eadd</code></p>
+        <p><code class="hash">04c2d29e023ffdd8ffb67e753949b72ff9e214840cdf522562e27aa310df1ae5</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">3ea761520ede751f2c5492935cd87ad0177dbaba58611fd1f92acd324b0f46c0</code></p>
+        <p><code class="hash">6845e5a63f684a2a8bacaf3cc4c824996e157fb8097a8b44a8e3d5f6599c3b0c</code></p>
         <p class="small">Sur Mac, ouvrez le Terminal dans votre dossier Téléchargements et tapez : shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 des paquets Linux</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">ab642fcd4e8b24ac1ed0569a73795155bcdd0eb2198ac5df6024fda0b9da0fea</code></p>
+        <p><code class="hash">8f2a6380ed26131cca0be85aa307cddbd6e7ef1e2159e3c218e740b09fd59f5b</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">fd065db0ae2871accab0b9c8eccde5c19f6c8b9f1ea5d46b3143057659a43718</code></p>
+        <p><code class="hash">57e48c5e8ca010b360b8a9fe9fb622fa9139605209c06f8a9177582daab3dd67</code></p>
         <p class="small">Dans un terminal, dans votre dossier Téléchargements : sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a></p>
@@ -76,6 +76,15 @@
     </section>
 
     <section class="section container prose changelog">
+      <article class="block" id="v1-7-3">
+        <h2>1.7.3 <span class="date">21 décembre 2026</span></h2>
+        <div class="notes">
+          <h3>Corrigé</h3>
+          <ul class="ticks">
+          <li>« Acheter Aval Pro » menait à une page qui n'existe plus. Le bouton ouvre maintenant avaldownloader.com/buy, qui mène à la page d'Aval Pro.</li>
+          </ul>
+        </div>
+      </article>
       <article class="block" id="v1-7-2">
         <h2>1.7.2 <span class="date">21 décembre 2026</span></h2>
         <div class="notes">
@@ -229,21 +238,6 @@
           <li>Ouvrir l'app une seconde fois affiche celle déjà lancée, au lieu de démarrer une seconde copie sur la même liste de téléchargements.</li>
           <li>Un enregistrement lancé par une chaîne surveillée s'affiche sous le nom de la chaîne au lieu de son lien.</li>
           <li>Échap ferme tous les dialogues.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-5-3">
-        <h2>1.5.3 <span class="date">19 décembre 2026</span></h2>
-        <div class="notes">
-          <h3>Nouveau</h3>
-          <ul class="ticks">
-          <li><strong>Format de sortie « Prêt pour Twitch »</strong>, à l'ajout d'une vidéo ou par défaut dans les réglages : H.264 jusqu'à 1080p60 et AAC 48 kHz stéréo, sans réencoder l'image. Le fichier fini est contrôlé du début à la fin (codecs, débit, durées, images-clés, test de diffusion) et marqué Prêt, À vérifier ou Non compatible, avec la raison.</li>
-          <li>Réencodage seulement à la demande, avec la carte graphique si elle fonctionne, temps restant et annulation.</li>
-          </ul>
-          <h3>Corrigé</h3>
-          <ul class="ticks">
-          <li><strong>Deux vidéos d'une même chaîne publiées le même jour recevaient le même nom de fichier</strong> : la seconde était annoncée terminée, mais ouvrait la première. Le nom contient maintenant l'identifiant de la vidéo et la hauteur de l'image.</li>
-          <li>Un mot de passe écrit dans l'adresse du proxy n'apparaît plus dans les journaux.</li>
           </ul>
         </div>
       </article>
