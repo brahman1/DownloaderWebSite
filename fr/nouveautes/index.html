@@ -54,22 +54,44 @@
       <h1>Les nouveautés d'Aval</h1>
       <p class="lead">Aval se met à jour tout seul : il vous prévient quand une nouvelle version sort. Voici ce que chaque version a apporté.</p>
       <div class="callout checksum">
-        <p class="tag">Dernière version · 1.7.0</p>
+        <p class="tag">Dernière version · 1.7.1</p>
         <p><strong>SHA-256 de Aval_Setup.exe</strong></p>
-        <p><code class="hash">46a971c8f7b5d074f72f6803a432484a87bee8c2d165f60b50d7847d2e640b02</code></p>
+        <p><code class="hash">16c2d17b5f80a2e8e9e0b4f3cd95d3e8bb1c2e8419437172a6cb983ed63e220e</code></p>
         <p class="small">Pour vérifier votre fichier, ouvrez PowerShell dans votre dossier Téléchargements et tapez : Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 des images disque Mac</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">a30bf4235ae19a1b3d2bf37520eeb771f4b5ddec96cd26de43e96f8a899fdc52</code></p>
+        <p><code class="hash">691590ed46f318ca68328a43b4d8e7b4a94e099994796c7f45516ef4bde5579a</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">964051bf04bed88167c4df1059cd35adb4dfa7856eceb6a3b1acc6684102062a</code></p>
+        <p><code class="hash">f33e7ac0fd10885fac441a2f007045d96a0aea2f0b21b7ecf9d0905ab61f1713</code></p>
         <p class="small">Sur Mac, ouvrez le Terminal dans votre dossier Téléchargements et tapez : shasum -a 256 Aval_macOS_arm64.dmg</p>
+        <p><strong>SHA-256 des paquets Linux</strong></p>
+        <p class="small">Aval_Linux_x86_64.AppImage</p>
+        <p><code class="hash">84522489234918765e4acfb6d708a834e994e2bac814d9f41000153e0d770f0e</code></p>
+        <p class="small">Aval_Linux_amd64.deb</p>
+        <p><code class="hash">3f7d89d9669a0ea4f3ffee380e43c874cac8eacfe271363a1b8dfcceb13e4e80</code></p>
+        <p class="small">Dans un terminal, dans votre dossier Téléchargements : sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a></p>
       </div>
     </section>
 
     <section class="section container prose changelog">
+      <article class="block" id="v1-7-1">
+        <h2>1.7.1 <span class="date">21 décembre 2026</span></h2>
+        <div class="notes">
+          <h3>Nouveau</h3>
+          <ul class="ticks">
+          <li><strong>Aval pour Linux</strong> (64 bits) : une AppImage qui fonctionne sur toutes les distributions et se met à jour seule, et un .deb pour Ubuntu, Debian et Mint. Tout est inclus (ffmpeg, aria2, yt-dlp) : rien d'autre à installer. Aval peut se lancer avec votre session, reste dans la zone de notification, et l'extension du navigateur s'y relie toute seule, comme sous Windows et Mac.</li>
+          </ul>
+          <h3>Corrigé</h3>
+          <ul class="ticks">
+          <li><strong>Aval pouvait remplir votre disque.</strong> yt-dlp se décompresse dans un dossier temporaire à chaque lancement (quelques dizaines de Mo), et le laisse derrière lui quand il est arrêté avant la fin : pause ou arrêt d'un téléchargement, ou vérification de chaîne trop longue. Avec beaucoup de chaînes surveillées, ces dossiers s'accumulaient par milliers. Aval vérifie maintenant au plus quatre chaînes à la fois, et supprime les dossiers laissés par yt-dlp au démarrage puis toutes les heures, sans toucher à ceux des téléchargements en cours. Déjà touché ? Il suffit de mettre à jour : la place se libère dans les minutes qui suivent le premier lancement.</li>
+          <li>Sur certains sites qui fournissent l'image et le son ensemble, la résolution choisie était ignorée et Aval téléchargeait la meilleure (du 1080p au lieu de 360p, par exemple). Votre choix s'applique maintenant partout.</li>
+          <li>L'extension installée depuis le Chrome Web Store se relie elle aussi toute seule à l'app, comme la copie installée à la main.</li>
+          <li>Les liens de l'app mènent à la nouvelle adresse du site, avaldownloader.com.</li>
+          </ul>
+        </div>
+      </article>
       <article class="block" id="v1-7-0">
         <h2>1.7.0 <span class="date">21 décembre 2026</span></h2>
         <div class="notes">
@@ -227,22 +249,6 @@
           <li>L'extension laissait au navigateur les téléchargements GitHub (et les autres liens qui redirigent vers une adresse signée) au lieu de les envoyer à l'app.</li>
           <li>L'import des chaînes suivies sur Twitch s'arrêtait à 100 sans le dire. Twitch ne laisse pas les applications lire plus loin ; l'app indique maintenant combien ont été laissées de côté.</li>
           <li>L'aspirateur de site se présentait lui aussi comme un navigateur périmé.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-5-1">
-        <h2>1.5.1 <span class="date">18 décembre 2026</span></h2>
-        <div class="notes">
-          <h3>Corrigé</h3>
-          <ul class="ticks">
-          <li><strong>Les téléchargements de vidéos restaient sur « Connexion à la plateforme… 0 % »</strong> jusqu'à la fin : la progression, la vitesse et le temps restant s'affichent de nouveau.</li>
-          <li>La taille des flux fragmentés (VOD Twitch) s'affiche correctement.</li>
-          </ul>
-          <h3>Nouveau</h3>
-          <ul class="ticks">
-          <li><strong>Connexion à Twitch et YouTube depuis l'app</strong> (Paramètres › Comptes, ou depuis l'erreur) : les VOD réservées aux abonnés, les vidéos pour membres et celles soumises à une limite d'âge se téléchargent, quel que soit votre navigateur. Vous vous connectez sur la page du site lui-même ; l'app ne voit jamais votre mot de passe.</li>
-          <li><strong>Erreurs claires à la vérification d'un lien</strong> : « Ce contenu demande un compte », « Le live est hors ligne », « Indisponible dans votre pays »… avec la marche à suivre, au lieu du texte brut de yt-dlp. Quand des cookies peuvent aider, l'erreur propose de réessayer avec.</li>
-          <li>Edge et Brave ajoutés au choix des cookies.</li>
           </ul>
         </div>
       </article>

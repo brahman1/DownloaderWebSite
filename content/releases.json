@@ -1,4 +1,7 @@
 [
+ { "version": "1.7.1", "date": "2026-12-21", "size": 187296370, "sha256": "16c2d17b5f80a2e8e9e0b4f3cd95d3e8bb1c2e8419437172a6cb983ed63e220e",
+   "linux": { "Aval_Linux_x86_64.AppImage": "84522489234918765e4acfb6d708a834e994e2bac814d9f41000153e0d770f0e", "Aval_Linux_amd64.deb": "3f7d89d9669a0ea4f3ffee380e43c874cac8eacfe271363a1b8dfcceb13e4e80" },
+   "mac": { "arm64": "691590ed46f318ca68328a43b4d8e7b4a94e099994796c7f45516ef4bde5579a", "x64": "f33e7ac0fd10885fac441a2f007045d96a0aea2f0b21b7ecf9d0905ab61f1713" } },
  { "version": "1.7.0", "date": "2026-12-21", "size": 187282112, "sha256": "46a971c8f7b5d074f72f6803a432484a87bee8c2d165f60b50d7847d2e640b02",
    "mac": { "arm64": "a30bf4235ae19a1b3d2bf37520eeb771f4b5ddec96cd26de43e96f8a899fdc52", "x64": "964051bf04bed88167c4df1059cd35adb4dfa7856eceb6a3b1acc6684102062a" } },
  { "version": "1.6.5", "date": "2026-12-21", "size": 187273328 },
