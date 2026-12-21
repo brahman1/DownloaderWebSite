@@ -492,6 +492,10 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .changelog .notes h3 { margin-top: 18px; font-size: 1.0625rem; }
 .changelog .notes p { margin-top: 10px; }
 
+/* Windows or Mac: the is-mac class is set in <head> on a Mac (and by the download page's #mac-* links) */
+html:not(.is-mac) .only-mac, .is-mac .only-win { display: none !important; }
+.card-os .btn + .btn { margin-top: 8px; }
+
 /* Download page on a phone */
 .mobile-only { display: none; }
 .is-mobile .mobile-only { display: block; font-weight: 600; color: var(--ink); }

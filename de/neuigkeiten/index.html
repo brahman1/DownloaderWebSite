@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neuigkeiten in Aval: Versionen und Prüfsummen</title>
-  <meta name="description" content="Alle Versionen von Aval, dem Download-Manager für Windows: neue Funktionen, Fehlerbehebungen und der SHA-256 jedes Installationsprogramms zur Prüfung.">
+  <meta name="description" content="Alle Versionen von Aval, dem Download-Manager für Windows und Mac: neue Funktionen, Fehlerbehebungen und der SHA-256 jedes Installationsprogramms.">
   <link rel="canonical" href="https://avaldownloader.com/de/neuigkeiten/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/changelog/">
   <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/nouveautes/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Neuigkeiten in Aval: Versionen und Prüfsummen">
-  <meta property="og:description" content="Alle Versionen von Aval, dem Download-Manager für Windows: neue Funktionen, Fehlerbehebungen und der SHA-256 jedes Installationsprogramms zur Prüfung.">
+  <meta property="og:description" content="Alle Versionen von Aval, dem Download-Manager für Windows und Mac: neue Funktionen, Fehlerbehebungen und der SHA-256 jedes Installationsprogramms.">
   <meta property="og:url" content="https://avaldownloader.com/de/neuigkeiten/">
   <meta property="og:locale" content="de_DE">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -27,6 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
+  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
   <link rel="stylesheet" href="../../style.css">
 
 </head>
@@ -57,7 +58,8 @@
         <p><strong>SHA-256 von Aval_Setup.exe</strong></p>
         <p><code class="hash">46a971c8f7b5d074f72f6803a432484a87bee8c2d165f60b50d7847d2e640b02</code></p>
         <p class="small">Um deine Datei zu prüfen, öffne PowerShell in deinem Ordner „Downloads“ und gib ein: Get-FileHash Aval_Setup.exe</p>
-        <p class="callout-action"><a class="btn btn-primary" href="../../de/herunterladen/">Für Windows herunterladen</a></p>
+
+        <p class="callout-action"><a class="btn btn-primary" href="../../de/herunterladen/"><span class="only-win">Für Windows herunterladen</span><span class="only-mac">Für Mac herunterladen</span></a></p>
       </div>
     </section>
 
@@ -246,7 +248,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 und 11 · macOS und Linux demnächst</p>
+          <p>Windows 10 und 11 · macOS 12 oder neuer · Linux demnächst</p>
         </div>
         <nav aria-label="Anleitungen nach Website"><ul><li><a href="../../de/twitch-vod-herunterladen/">Twitch-VODs herunterladen</a></li><li><a href="../../de/livestreams-aufnehmen/">Livestreams automatisch aufnehmen</a></li><li><a href="../../de/idm-alternative/">Eine Alternative zu IDM</a></li><li><a href="../../de/youtube-video-herunterladen/">YouTube-Videos herunterladen</a></li><li><a href="../../de/kick-vod-herunterladen/">Kick-VODs herunterladen</a></li><li><a href="../../de/tiktok-instagram-x-video-herunterladen/">Videos aus sozialen Netzwerken herunterladen</a></li></ul></nav>
         <ul><li><a href="../../de/herunterladen/">Download</a></li><li><a href="../../de/neuigkeiten/">Neuigkeiten</a></li><li><a href="../../privacy.html">Datenschutz</a></li></ul>

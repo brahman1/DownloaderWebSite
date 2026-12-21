@@ -15,6 +15,8 @@ const RELEASES = 'https://github.com/brahman1/DownloaderWebSite/releases/latest'
 const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
 /** Manual install of the browser extension, until it is listed on the stores. */
 const EXTENSION = `${RELEASES}/download/Aval_Extension.zip`;
+/** Mac disk images, signed and notarized; the app's updater looks for these exact names. */
+const MAC = { arm64: `${RELEASES}/download/Aval_macOS_arm64.dmg`, x64: `${RELEASES}/download/Aval_macOS_x64.dmg` };
 /** First language is the default one, served at the root. */
 const ORDER = ['en', 'fr', 'de', 'es', 'pt-br'];
 const PAGE_KEYS = ['twitch', 'live', 'idm', 'youtube', 'kick', 'social'];
@@ -50,6 +52,8 @@ const ICONS = {
 const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const svg = (inner, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const logo = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LOGO_PATH}"/></svg>`;
+/** The download button's label: Windows by default, Mac on a Mac (see the is-mac class). */
+const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span>`;
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
 function loadContent() {
@@ -94,6 +98,7 @@ ${alternates}
   <link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="${up}assets/icon-192.png">
   <link rel="apple-touch-icon" href="${up}assets/icon-192.png">
+  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
   <link rel="stylesheet" href="${up}style.css">
 ${extra.map(item => `  ${item}`).join('\n')}
 </head>`;
@@ -200,7 +205,7 @@ function homePage(all, content) {
     url: urlOf(content, 'home'),
     image: `${BASE}assets/og.png`,
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Windows 10, Windows 11',
+    operatingSystem: 'Windows 10, Windows 11, macOS 12',
     softwareVersion: LATEST.version,
     fileSize: `${Math.round(LATEST.size / 1048576)} MB`,
     downloadUrl: urlOf(content, 'download'),
@@ -218,7 +223,7 @@ ${header(all, content, 'home')}
       <h1>${esc(h.h1)}</h1>
       <p class="lead">${esc(h.lead)}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#download">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(ui.cta)}</a>
+        <a class="btn btn-primary" href="#download">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${ctaLabel(ui)}</a>
         <a class="btn btn-secondary" href="#features">${esc(h.secondaryCta)}</a>
       </div>
       <p class="note">${esc(ui.ctaNote)}</p>
@@ -291,12 +296,14 @@ ${h.pricing.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th>
         <div class="card card-os">
           <h3>${esc(h.download.windows)}</h3>
           <p>${esc(h.download.windowsSub)}</p>
-          <a class="btn btn-primary" href="${downloadPage}">${esc(h.download.button)}</a>
+          <a class="btn btn-primary" href="${downloadPage}#windows">${esc(h.download.button)}</a>
         </div>
-        <div class="card card-os is-soon">
+        <div class="card card-os">
           <h3>${esc(h.download.mac)}</h3>
           <p>${esc(h.download.macSub)}</p>
-          <span class="btn btn-disabled">${esc(h.download.soon)}</span>
+          <a class="btn btn-primary" href="${downloadPage}#mac-arm64">${esc(h.download.macArm)}</a>
+          <a class="btn btn-secondary" href="${downloadPage}#mac-x64">${esc(h.download.macIntel)}</a>
+          <p class="small">${esc(h.download.macHelp)}</p>
         </div>
         <div class="card card-os is-soon">
           <h3>${esc(h.download.linux)}</h3>
@@ -369,7 +376,7 @@ ${header(all, content, key)}
       <h1>${esc(page.h1)}</h1>
       <p class="lead">${esc(page.lead)}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(ui.cta)}</a>
+        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${ctaLabel(ui)}</a>
       </div>
       <p class="note">${esc(ui.ctaNote)}</p>
       ${shot(content, key === 'live' ? 'channels' : 'downloads', up, key === 'live' ? ui.shotChannelsAlt : ui.shotDownloadsAlt, true)}
@@ -398,7 +405,7 @@ ${faqBlock(page.faqTitle, '', page.faq, '')}
       <div class="cta-band">
         <h2>${esc(page.cta.h2)}</h2>
         <p>${esc(page.cta.p)}</p>
-        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${esc(ui.cta)}</a>
+        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${ctaLabel(ui)}</a>
       </div>
       <h2 class="h-small">${esc(ui.moreUses)}</h2>
       <ul class="more-list">
@@ -416,25 +423,45 @@ function downloadPage(all, content) {
   const ui = content.ui;
   const up = '../'.repeat(dirOf(content, 'download').split('/').length - 1);
   const sizeMb = Math.round(LATEST.size / 1048576);
-  // Starts the installer on a computer only: on a phone it would be a useless 180 MB file.
-  const start = `<script>if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) setTimeout(function () { location.href = ${JSON.stringify(DOWNLOAD)}; }, 800); else document.documentElement.classList.add('is-mobile');</script>`;
+  const down = svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18);
+  // On a phone nothing starts (a useless 180 MB file). #windows, #mac-arm64 and #mac-x64 come from
+  // the home page's buttons; without one, the visitor's system decides, and a Mac chooses its chip.
+  const start = `<script>(function () {
+    var files = ${JSON.stringify({ windows: DOWNLOAD, 'mac-arm64': MAC.arm64, 'mac-x64': MAC.x64 })};
+    var d = document.documentElement, ua = navigator.userAgent, wanted = location.hash.slice(1);
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { d.classList.add('is-mobile'); return; }
+    if (wanted === 'windows') d.classList.remove('is-mac');
+    else if (wanted.indexOf('mac') === 0) d.classList.add('is-mac');
+    var file = files[wanted] || (d.classList.contains('is-mac') ? null : files.windows);
+    if (file) setTimeout(function () { location.href = file; }, 800);
+  })();</script>`;
+  const steps = list => list.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n');
   return `${head(all, content, 'download', page, [start], true)}
 ${header(all, content, 'download')}
   <main id="main">
     <section class="hero hero-page container">
-      <h1>${esc(page.h1)}</h1>
-      <p class="lead">${esc(page.lead)}</p>
+      <h1><span class="only-win">${esc(page.h1)}</span><span class="only-mac">${esc(page.macH1)}</span></h1>
+      <p class="lead only-win">${esc(page.lead)}</p>
+      <p class="lead only-mac">${esc(page.macLead)}</p>
       <p class="lead mobile-only">${esc(page.mobile)}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="${DOWNLOAD}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${esc(page.manual)}</a>
+      <div class="actions only-win">
+        <a class="btn btn-primary" id="windows" href="${DOWNLOAD}">${down}${esc(page.manual)}</a>
       </div>
-      <p class="note">${esc(page.version)} ${esc(LATEST.version)} · ${esc(page.size)} ${sizeMb} MB · Windows 10 / 11 (64-bit) · <a href="${up}${dirOf(content, 'changelog')}">${esc(home.download.notes)}</a></p>
+      <div class="actions only-mac">
+        <a class="btn btn-primary" id="mac-arm64" href="${MAC.arm64}">${down}${esc(home.download.macArm)}</a>
+        <a class="btn btn-secondary" id="mac-x64" href="${MAC.x64}">${esc(home.download.macIntel)}</a>
+      </div>
+      <p class="note only-mac">${esc(home.download.macHelp)}</p>
+      <p class="note">${esc(page.version)} ${esc(LATEST.version)} · <span class="only-win">${esc(page.size)} ${sizeMb} MB · Windows 10 / 11 (64-bit)</span><span class="only-mac">${esc(home.download.macSub)}</span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(home.download.notes)}</a></p>
     </section>
 
     <section class="section container" aria-labelledby="steps-title">
       <h2 id="steps-title">${esc(page.stepsTitle)}</h2>
-      <ol class="steps steps-row">
-${page.steps.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
+      <ol class="steps steps-row only-win">
+${steps(page.steps)}
+      </ol>
+      <ol class="steps steps-row only-mac">
+${steps(page.macSteps)}
       </ol>
     </section>
 
@@ -443,6 +470,7 @@ ${page.steps.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc
         <p class="tag">${esc(home.extension.badge)}</p>
         <h2 id="extension-title" class="h3">${esc(home.extension.h3)}</h2>
         <p>${esc(home.extension.p)}</p>
+        <p class="only-mac"><strong>${esc(home.extension.safari)}</strong></p>
         <p class="callout-action"><a class="btn btn-secondary" href="${EXTENSION}">${esc(home.extension.button)}</a></p>
         <ol class="steps">
 ${home.extension.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
@@ -508,7 +536,12 @@ ${header(all, content, 'changelog')}
         <p><strong>${esc(page.checksum)}</strong></p>
         <p><code class="hash">${esc(LATEST.sha256)}</code></p>
         <p class="small">${esc(page.checkHow)}</p>
-        <p class="callout-action"><a class="btn btn-primary" href="${'../'.repeat(dirOf(content, 'changelog').split('/').length - 1)}${dirOf(content, 'download')}">${esc(content.ui.cta)}</a></p>
+${LATEST.mac ? `        <p><strong>${esc(page.checksumMac)}</strong></p>
+${Object.entries(LATEST.mac).map(([arch, hash]) => `        <p class="small">Aval_macOS_${esc(arch)}.dmg</p>
+        <p><code class="hash">${esc(hash)}</code></p>`).join('\n')}
+        <p class="small">${esc(page.checkHowMac)}</p>
+` : ''}
+        <p class="callout-action"><a class="btn btn-primary" href="${'../'.repeat(dirOf(content, 'changelog').split('/').length - 1)}${dirOf(content, 'download')}">${ctaLabel(content.ui)}</a></p>
       </div>
     </section>
 
@@ -592,7 +625,7 @@ function build() {
   return written;
 }
 
-module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, DOWNLOAD };
+module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, DOWNLOAD, MAC };
 
 if (require.main === module) {
   const written = build();

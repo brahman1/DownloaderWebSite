@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Aval for Windows</title>
-  <meta name="description" content="Download Aval, the download manager for videos, lives, files and torrents. Windows 10 and 11, 64-bit. Installation steps and checksum.">
+  <title>Download Aval for Windows and Mac</title>
+  <meta name="description" content="Download Aval, the download manager for videos, lives, files and torrents. Windows 10 and 11, macOS 12 or later. Installation steps and checksum.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://avaldownloader.com/download/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/download/">
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/download/">
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Download Aval for Windows">
-  <meta property="og:description" content="Download Aval, the download manager for videos, lives, files and torrents. Windows 10 and 11, 64-bit. Installation steps and checksum.">
+  <meta property="og:title" content="Download Aval for Windows and Mac">
+  <meta property="og:description" content="Download Aval, the download manager for videos, lives, files and torrents. Windows 10 and 11, macOS 12 or later. Installation steps and checksum.">
   <meta property="og:url" content="https://avaldownloader.com/download/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -28,8 +28,17 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
   <link rel="stylesheet" href="../style.css">
-  <script>if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) setTimeout(function () { location.href = "https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"; }, 800); else document.documentElement.classList.add('is-mobile');</script>
+  <script>(function () {
+    var files = {"windows":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe","mac-arm64":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg","mac-x64":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg"};
+    var d = document.documentElement, ua = navigator.userAgent, wanted = location.hash.slice(1);
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { d.classList.add('is-mobile'); return; }
+    if (wanted === 'windows') d.classList.remove('is-mac');
+    else if (wanted.indexOf('mac') === 0) d.classList.add('is-mac');
+    var file = files[wanted] || (d.classList.contains('is-mac') ? null : files.windows);
+    if (file) setTimeout(function () { location.href = file; }, 800);
+  })();</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,21 +60,32 @@
   </header>
   <main id="main">
     <section class="hero hero-page container">
-      <h1>Your download is starting</h1>
-      <p class="lead">Aval_Setup.exe is downloading. Open it when it is done.</p>
-      <p class="lead mobile-only">Aval is for Windows PCs. Open this page on your computer to download it.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download not starting? Click here.</a>
+      <h1><span class="only-win">Your download is starting</span><span class="only-mac">Download Aval for Mac</span></h1>
+      <p class="lead only-win">Aval_Setup.exe is downloading. Open it when it is done.</p>
+      <p class="lead only-mac">Choose the version for your Mac. The download starts right away.</p>
+      <p class="lead mobile-only">Aval is for Windows PCs and Macs. Open this page on your computer to download it.</p>
+      <div class="actions only-win">
+        <a class="btn btn-primary" id="windows" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download not starting? Click here.</a>
       </div>
-      <p class="note">Version 1.7.0 · Size 179 MB · Windows 10 / 11 (64-bit) · <a href="../changelog/">What's new, version and SHA-256</a></p>
+      <div class="actions only-mac">
+        <a class="btn btn-primary" id="mac-arm64" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Apple Silicon (M1 and later)</a>
+        <a class="btn btn-secondary" id="mac-x64" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg">Intel Mac</a>
+      </div>
+      <p class="note only-mac">Not sure? Apple menu &gt; About This Mac: &quot;Chip Apple M…&quot; is Apple Silicon, &quot;Processor Intel&quot; is Intel.</p>
+      <p class="note">Version 1.7.0 · <span class="only-win">Size 179 MB · Windows 10 / 11 (64-bit)</span><span class="only-mac">macOS 12 or later</span> · <a href="../changelog/">What's new, version and SHA-256</a></p>
     </section>
 
     <section class="section container" aria-labelledby="steps-title">
       <h2 id="steps-title">Install Aval in three steps</h2>
-      <ol class="steps steps-row">
+      <ol class="steps steps-row only-win">
         <li><strong>Open Aval_Setup.exe</strong><span>From the downloads bar of your browser, or from your Downloads folder.</span></li>
         <li><strong>If Windows shows a blue window</strong><span>Click &quot;More info&quot;, then &quot;Run anyway&quot;. Aval is new and independent, so SmartScreen does not know it well yet.</span></li>
         <li><strong>Paste your first link</strong><span>Aval opens with every feature unlocked for 14 days. Copy a link and press Ctrl+V in the window.</span></li>
+      </ol>
+      <ol class="steps steps-row only-mac">
+        <li><strong>Open the .dmg file</strong><span>From your browser's downloads or your Downloads folder.</span></li>
+        <li><strong>Drag Aval to Applications</strong><span>Then open Aval from Applications or Launchpad.</span></li>
+        <li><strong>Turn on the Safari extension</strong><span>Optional: Safari &gt; Settings &gt; Extensions, tick Aval. It sends links to the app and shares a site's sign-in with your OK.</span></li>
       </ol>
     </section>
 
@@ -74,6 +94,7 @@
         <p class="tag">Browser extension</p>
         <h2 id="extension-title" class="h3">Add the Aval button to Chrome, Edge or Brave</h2>
         <p>The extension adds a download button on videos and images and sends your browser downloads to Aval. It links to the app by itself, no code to type. Until it is listed on the Chrome Web Store, you can install it by hand in one minute.</p>
+        <p class="only-mac"><strong>On a Mac, the Safari extension comes with Aval: turn it on in Safari &gt; Settings &gt; Extensions.</strong></p>
         <p class="callout-action"><a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Extension.zip">Download the extension (.zip)</a></p>
         <ol class="steps">
           <li><strong>Unzip the file</strong><span>Keep the &quot;Aval-extension&quot; folder somewhere it will stay, for example in Documents: the browser loads it from there.</span></li>
@@ -89,7 +110,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 and 11 · macOS and Linux coming soon</p>
+          <p>Windows 10 and 11 · macOS 12 or later · Linux coming soon</p>
         </div>
         <nav aria-label="Guides by site"><ul><li><a href="../twitch-vod-downloader/">Download Twitch VODs</a></li><li><a href="../record-live-streams/">Record lives automatically</a></li><li><a href="../idm-alternative/">An alternative to IDM</a></li><li><a href="../youtube-video-downloader/">Download YouTube videos</a></li><li><a href="../kick-vod-downloader/">Download Kick VODs</a></li><li><a href="../tiktok-instagram-x-video-downloader/">Download social media videos</a></li></ul></nav>
         <ul><li><a href="../download/">Download</a></li><li><a href="../changelog/">What's new</a></li><li><a href="../privacy.html">Privacy</a></li></ul>

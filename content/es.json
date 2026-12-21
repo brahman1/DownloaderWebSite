@@ -11,9 +11,10 @@
     "home": "Inicio",
     "breadcrumbLabel": "Ruta de navegación",
     "cta": "Descargar para Windows",
-    "ctaNote": "Prueba Pro de 14 días, luego gratis · Windows 10 y 11 · Interfaz en inglés y francés",
+    "ctaMac": "Descargar para Mac",
+    "ctaNote": "Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+ · Interfaz en inglés y francés",
     "moreUses": "También con Aval",
-    "footerPlatforms": "Windows 10 y 11 · macOS y Linux próximamente",
+    "footerPlatforms": "Windows 10 y 11 · macOS 12 o posterior · Linux próximamente",
     "footerLegal": "Descarga solo aquello que tengas derecho a descargar: tus propios vídeos, contenido libre o contenido cuyo autor lo permita.",
     "privacy": "Privacidad",
     "trademarks": "Twitch, Kick, YouTube e Internet Download Manager son marcas de sus respectivos propietarios. Aval no tiene ninguna afiliación con ellos.",
@@ -26,8 +27,8 @@
   },
   "home": {
     "title": "Aval: gestor de descargas de vídeos, directos y torrents",
-    "description": "Aval es un gestor de descargas para Windows: vídeos y streams en directo de más de 1000 sitios, archivos con 16 conexiones, torrents y grabación de tus canales.",
-    "ogDescription": "Vídeos, directos, archivos y torrents en un solo gestor de descargas para Windows.",
+    "description": "Aval es un gestor de descargas para Windows y Mac: vídeos y directos de más de 1000 sitios, archivos con 16 conexiones, torrents y grabación de tus canales.",
+    "ogDescription": "Vídeos, directos, archivos y torrents en un solo gestor de descargas para Windows y Mac.",
     "badge": "Novedad en la 1.7: la extensión se conecta sola a la app",
     "h1": "Un gestor de descargas para vídeos, directos, archivos y torrents",
     "lead": "Pega cualquier enlace. Aval lo envía al motor adecuado: sitios de vídeo, descarga de archivos con varias conexiones o torrents. También graba tus canales favoritos en cuanto empiezan un directo.",
@@ -73,7 +74,7 @@
         { "icon": "live", "h3": "Directos grabados a pesar de los cortes", "p": "Graba directos de Twitch, YouTube, Kick o Facebook. Si el stream o tu conexión se corta, Aval se reconecta y une las partes en un solo archivo." },
         { "icon": "watch", "h3": "Canales vigilados", "p": "Aval comprueba tus canales en segundo plano, hasta una vez por minuto, y empieza a grabar en cuanto uno inicia un directo." },
         { "icon": "bolt", "h3": "Archivos más rápidos", "p": "Los archivos se reparten en hasta 16 conexiones. Una vista en tiempo real muestra cómo se llena cada parte, y una descarga interrumpida se reanuda donde se detuvo." },
-        { "icon": "tray", "h3": "Funciona en segundo plano", "p": "Cierra la ventana: Aval se queda junto al reloj y sigue descargando. Puede iniciarse con Windows y muestra su progreso en la barra de tareas." },
+        { "icon": "tray", "h3": "Funciona en segundo plano", "p": "Cierra la ventana: Aval se queda en la barra de menús o junto al reloj y sigue descargando. Puede iniciarse con el ordenador y muestra su progreso." },
         { "icon": "extension", "h3": "Extensión del navegador", "p": "Para Chrome, Edge y Brave. Un botón de descarga en vídeos e imágenes, las descargas del navegador enviadas a Aval y tu sesión en un sitio compartida con tu permiso cuando un enlace necesita una cuenta. Se conecta sola a la app." },
         { "icon": "queue", "h3": "Una cola que controlas tú", "p": "Categorías automáticas con una carpeta cada una, reordenación, número de descargas simultáneas y un límite de velocidad global." },
         { "icon": "clock", "h3": "Programador", "p": "Descarga solo en las horas que elijas y, cuando todo termine, suspende o apaga el equipo, con 60 segundos para cancelar." },
@@ -83,7 +84,7 @@
         { "icon": "scissors", "h3": "Cortador de vídeo integrado", "p": "Corta un directo largo o un vídeo dentro de la aplicación. El modo rápido corta sin recodificar: tarda unos segundos." },
         { "icon": "lock", "h3": "Vídeos solo para suscriptores y solo para miembros", "p": "Inicia sesión en Twitch o YouTube una sola vez, en la propia página del sitio dentro de la aplicación. Aval nunca ve tu contraseña y la sesión se queda en tu PC." },
         { "icon": "check", "h3": "Ready for Twitch (listo para Twitch)", "p": "¿Vas a volver a emitir un VOD que es tuyo? Consíguelo en H.264 y AAC sin recodificar la imagen. Aval comprueba el archivo entero y te dice si está listo o por qué no." },
-        { "icon": "theme", "h3": "Temas claro y oscuro", "p": "La interfaz sigue el tema de Windows o el que tú elijas. La ventana también se adapta a pantallas pequeñas." }
+        { "icon": "theme", "h3": "Temas claro y oscuro", "p": "La interfaz sigue el tema claro u oscuro del sistema o el que tú elijas. La ventana también se adapta a pantallas pequeñas." }
       ]
     },
     "pricing": {
@@ -108,7 +109,10 @@
       "windowsSub": "Windows 10 y 11 (64 bits)",
       "button": "Descargar para Windows (.exe)",
       "mac": "macOS",
-      "macSub": "Apple Silicon e Intel",
+      "macSub": "macOS 12 o posterior",
+      "macArm": "Apple Silicon (M1 o posterior)",
+      "macIntel": "Mac con Intel",
+      "macHelp": "¿No lo sabes? Menú Apple > Acerca de este Mac: «Chip Apple M…» es Apple Silicon, «Procesador Intel» es Intel.",
       "linux": "Linux",
       "linuxSub": "Ubuntu, Debian, Fedora, Arch",
       "soon": "Próximamente",
@@ -128,6 +132,7 @@
       "badge": "Extensión del navegador",
       "h3": "Añade el botón de Aval a Chrome, Edge o Brave",
       "p": "La extensión añade un botón de descarga en vídeos e imágenes y envía a Aval las descargas de tu navegador. Se conecta sola a la app, sin código. Mientras llega a la Chrome Web Store, puedes instalarla a mano en un minuto.",
+      "safari": "En Mac, la extensión de Safari viene con Aval: actívala en Safari > Ajustes > Extensiones.",
       "button": "Descargar la extensión (.zip)",
       "steps": [
         { "t": "Descomprime el archivo", "d": "Guarda la carpeta «Aval-extension» en un sitio donde vaya a quedarse, por ejemplo en Documentos: el navegador la carga desde ahí." },
@@ -144,7 +149,7 @@
         { "q": "¿Con qué sitios funciona?", "a": "Páginas de vídeo de más de 1000 sitios (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit y muchos más), cualquier enlace directo a un archivo y torrents. Los sitios cambian a menudo: Aval actualiza por sí solo su motor de vídeo para adaptarse." },
         { "q": "¿Tengo que instalar algo más?", "a": "No. El motor de vídeo, aria2 y FFmpeg vienen incluidos en el instalador." },
         { "q": "¿En qué idiomas está la aplicación?", "a": "La interfaz está disponible en inglés y francés. El idioma se elige en los ajustes." },
-        { "q": "¿Hay versión para Mac o Linux?", "a": "Todavía no: Aval está disponible para Windows 10 y 11. Las versiones para macOS y Linux están en preparación." },
+        { "q": "¿Hay versión para Mac o Linux?", "a": "Sí para Mac: Aval funciona en macOS 12 o posterior, en Mac con Apple Silicon e Intel, con su extensión de Safari incluida. La versión para Linux está en preparación." },
         { "q": "¿Qué pasa con mis datos?", "a": "Las descargas, el historial y las cookies se quedan en tu equipo. La aplicación solo se conecta para descargar, para comprobar tu licencia y para buscar actualizaciones. Este sitio web no usa cookies ni rastreadores." },
         { "q": "¿Puedo descargar cualquier cosa?", "a": "Descarga solo aquello que tengas derecho a descargar: tus propios vídeos, contenido libre o contenido cuyo autor lo permita. Respeta las condiciones de cada sitio y la legislación sobre derechos de autor." },
         { "q": "¿Aval es seguro?", "a": "Aval no contiene publicidad, rastreadores ni software añadido. El SHA-256 de cada instalador se publica en la página «Novedades», para que puedas comprobar que el archivo es el oficial. Windows puede mostrar un aviso de SmartScreen la primera vez, porque la aplicación es nueva e independiente." },
@@ -157,7 +162,7 @@
     "twitch": {
       "slug": "descargar-vod-twitch",
       "title": "Descargar VOD de Twitch en Windows | Aval",
-      "description": "Descarga vídeos de Twitch en tu PC: VOD, momentos destacados y clips, incluidos los VOD solo para suscriptores con tu cuenta. Prueba gratuita, Windows 10 y 11.",
+      "description": "Descarga vídeos de Twitch en tu PC: VOD, momentos destacados y clips, incluidos los VOD solo para suscriptores con tu cuenta. Prueba gratuita, Windows y Mac.",
       "breadcrumb": "Descargar VOD de Twitch",
       "cardTitle": "Descargar VOD de Twitch",
       "h1": "Descargar VOD, momentos destacados y clips de Twitch",
@@ -185,7 +190,7 @@
     "live": {
       "slug": "grabar-directos",
       "title": "Grabar directos de Twitch, Kick y YouTube | Aval",
-      "description": "Graba streams automáticamente: Aval vigila tus canales y graba cada directo de Twitch, Kick y YouTube desde el primer minuto, aunque no estés. Windows 10 y 11.",
+      "description": "Graba streams automáticamente: Aval vigila tus canales y graba cada directo de Twitch, Kick y YouTube desde el primer minuto, aunque no estés. Windows y Mac.",
       "breadcrumb": "Grabar directos",
       "cardTitle": "Grabar directos automáticamente",
       "h1": "Graba streams en directo automáticamente, aunque no estés",
@@ -254,7 +259,7 @@
     "youtube": {
       "slug": "descargar-video-youtube",
       "title": "Descargar vídeos de YouTube en tu PC con Windows | Aval",
-      "description": "Descarga vídeos, Shorts y directos de YouTube en tu PC con la calidad que elijas, o solo el audio. Vídeos para miembros con tu cuenta. Windows 10 y 11.",
+      "description": "Descarga vídeos, Shorts y directos de YouTube en tu PC con la calidad que elijas, o solo el audio. Vídeos para miembros con tu cuenta. Windows y Mac.",
       "breadcrumb": "Descargar vídeos de YouTube",
       "cardTitle": "Descargar vídeos de YouTube",
       "h1": "Descargar vídeos, Shorts y directos de YouTube en tu PC",
@@ -282,7 +287,7 @@
     "kick": {
       "slug": "descargar-vod-kick",
       "title": "Descargar VOD y clips de Kick en Windows | Aval",
-      "description": "Descarga los VOD y clips de Kick en tu PC, y graba los directos de Kick automáticamente desde el primer minuto. Prueba gratuita, luego gratis. Windows 10 y 11.",
+      "description": "Descarga los VOD y clips de Kick en tu PC, y graba los directos de Kick automáticamente desde el primer minuto. Prueba gratuita, luego gratis. Windows y Mac.",
       "breadcrumb": "Descargar VOD de Kick",
       "cardTitle": "Descargar VOD de Kick",
       "h1": "Descargar VOD y clips de Kick, y grabar directos de Kick",
@@ -309,7 +314,7 @@
     "social": {
       "slug": "descargar-video-tiktok-instagram-x",
       "title": "Descargar vídeos de TikTok, Instagram, X y Facebook | Aval",
-      "description": "Guarda vídeos y fotos de TikTok, Instagram, X (Twitter) y Facebook en tu PC con Windows. Las publicaciones que piden una cuenta funcionan con tu sesión.",
+      "description": "Guarda vídeos y fotos de TikTok, Instagram, X (Twitter) y Facebook en tu PC o Mac. Las publicaciones que piden una cuenta funcionan con tu sesión.",
       "breadcrumb": "Vídeos de TikTok, Instagram y X",
       "cardTitle": "Descargar vídeos de redes sociales",
       "h1": "Descargar vídeos de TikTok, Instagram, X y Facebook en tu PC",
@@ -336,11 +341,11 @@
   },
   "download": {
     "slug": "descargar",
-    "title": "Descargar Aval para Windows",
-    "description": "Descarga Aval, el gestor de descargas para vídeos, directos, archivos y torrents. Windows 10 y 11, 64 bits. Pasos de instalación y suma de verificación.",
+    "title": "Descargar Aval para Windows y Mac",
+    "description": "Descarga Aval, el gestor de descargas para vídeos, directos, archivos y torrents. Windows 10 y 11, macOS 12 o posterior. Instalación y suma de verificación.",
     "h1": "Tu descarga está empezando",
     "lead": "Aval_Setup.exe se está descargando. Ábrelo cuando termine.",
-    "mobile": "Aval funciona en PC con Windows. Abre esta página en tu ordenador para descargarlo.",
+    "mobile": "Aval funciona en PC con Windows y en Mac. Abre esta página en tu ordenador para descargarlo.",
     "manual": "¿La descarga no empieza? Haz clic aquí.",
     "version": "Versión",
     "size": "Tamaño",
@@ -349,17 +354,26 @@
       { "t": "Abre Aval_Setup.exe", "d": "Desde la barra de descargas de tu navegador o desde tu carpeta Descargas." },
       { "t": "Si Windows muestra una ventana azul", "d": "Haz clic en «Más información» y luego en «Ejecutar de todas formas». Aval es nuevo e independiente, por eso SmartScreen todavía no lo conoce bien." },
       { "t": "Pega tu primer enlace", "d": "Aval se abre con todas las funciones desbloqueadas durante 14 días. Copia un enlace y pulsa Ctrl+V en la ventana." }
+    ],
+    "macH1": "Descarga Aval para Mac",
+    "macLead": "Elige la versión de tu Mac. La descarga empieza enseguida.",
+    "macSteps": [
+      { "t": "Abre el archivo .dmg", "d": "Desde las descargas del navegador o tu carpeta Descargas." },
+      { "t": "Arrastra Aval a Aplicaciones", "d": "Después abre Aval desde Aplicaciones o el Launchpad." },
+      { "t": "Activa la extensión de Safari", "d": "Opcional: Safari > Ajustes > Extensiones, marca Aval. Envía los enlaces a la app y comparte tu sesión en un sitio con tu permiso." }
     ]
   },
   "changelog": {
     "slug": "novedades",
     "title": "Novedades de Aval: versiones y sumas de verificación",
-    "description": "Todas las versiones de Aval, el gestor de descargas para Windows: nuevas funciones, correcciones y el SHA-256 de cada instalador para comprobar tu descarga.",
+    "description": "Todas las versiones de Aval, el gestor de descargas para Windows y Mac: nuevas funciones, correcciones y el SHA-256 de cada instalador para comprobarlo.",
     "h1": "Novedades de Aval",
     "lead": "Aval se actualiza solo: te avisa cuando sale una nueva versión. Esto es lo que trajo cada versión.",
     "latest": "Última versión",
     "checksum": "SHA-256 de Aval_Setup.exe",
     "checkHow": "Para comprobar tu archivo, abre PowerShell en tu carpeta Descargas y escribe: Get-FileHash Aval_Setup.exe",
+    "checksumMac": "SHA-256 de las imágenes de disco para Mac",
+    "checkHowMac": "En Mac, abre Terminal en tu carpeta Descargas y escribe: shasum -a 256 Aval_macOS_arm64.dmg",
     "notesLanguage": "Las notas de versión están en inglés."
   },
   "notFound": { "title": "Página no encontrada | Aval", "h1": "Esta página no existe", "p": "Puede que el enlace sea antiguo o esté mal escrito. Puedes seguir por aquí:", "home": "Página de inicio" }

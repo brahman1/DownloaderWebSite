@@ -27,6 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
+  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/de/"},{"@type":"ListItem","position":2,"name":"IDM-Alternative","item":"https://avaldownloader.com/de/idm-alternative/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist Aval kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja: 14 Tage lang ist alles freigeschaltet, danach gibt es eine kostenlose Version mit Grenzen (1080p, 2 Downloads gleichzeitig). Aval Pro hebt sie auf."}},{"@type":"Question","name":"Übernimmt Aval die Downloads aus meinem Browser?","acceptedAnswer":{"@type":"Answer","text":"Ja, mit seiner Erweiterung für Chrome, Edge und Brave. Sie verbindet sich selbst mit der App, ohne Code. Bis sie in den Stores erscheint, installierst du sie in einer Minute von Hand."}},{"@type":"Question","name":"Kann ich beide Programme behalten?","acceptedAnswer":{"@type":"Answer","text":"Ja. Aval wird getrennt installiert. Wenn beide Browser-Erweiterungen aktiv sind, schalte in einer davon das Abfangen von Downloads aus, damit sie nicht dieselbe Datei abfangen."}}]}</script>
@@ -57,9 +58,9 @@
       <h1>Eine Alternative zum Internet Download Manager, die auch Livestreams und Torrents kann</h1>
       <p class="lead">Aval beschleunigt Datei-Downloads wie ein klassischer Download-Manager und ergänzt, wofür sonst andere Programme nötig sind: Torrents, Videoseiten und die automatische Aufnahme von Live-Kanälen.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="../../de/herunterladen/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Für Windows herunterladen</a>
+        <a class="btn btn-primary" href="../../de/herunterladen/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Für Windows herunterladen</span><span class="only-mac">Für Mac herunterladen</span></a>
       </div>
-      <p class="note">14 Tage Pro testen, danach kostenlos · Windows 10 und 11 · Oberfläche auf Englisch und Französisch</p>
+      <p class="note">14 Tage Pro testen, danach kostenlos · Windows 10 und 11, macOS 12+ · Oberfläche auf Englisch und Französisch</p>
       <picture class="shot">
         <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
         <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
@@ -144,7 +145,7 @@
       <div class="cta-band">
         <h2>Probier Aval bei deinem nächsten Download aus</h2>
         <p>14 Tage Pro testen, danach kostenlos. Kein Konto nötig.</p>
-        <a class="btn btn-primary" href="../../de/herunterladen/">Für Windows herunterladen</a>
+        <a class="btn btn-primary" href="../../de/herunterladen/"><span class="only-win">Für Windows herunterladen</span><span class="only-mac">Für Mac herunterladen</span></a>
       </div>
       <h2 class="h-small">Auch mit Aval</h2>
       <ul class="more-list">
@@ -161,7 +162,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 und 11 · macOS und Linux demnächst</p>
+          <p>Windows 10 und 11 · macOS 12 oder neuer · Linux demnächst</p>
         </div>
         <nav aria-label="Anleitungen nach Website"><ul><li><a href="../../de/twitch-vod-herunterladen/">Twitch-VODs herunterladen</a></li><li><a href="../../de/livestreams-aufnehmen/">Livestreams automatisch aufnehmen</a></li><li><a href="../../de/idm-alternative/">Eine Alternative zu IDM</a></li><li><a href="../../de/youtube-video-herunterladen/">YouTube-Videos herunterladen</a></li><li><a href="../../de/kick-vod-herunterladen/">Kick-VODs herunterladen</a></li><li><a href="../../de/tiktok-instagram-x-video-herunterladen/">Videos aus sozialen Netzwerken herunterladen</a></li></ul></nav>
         <ul><li><a href="../../de/herunterladen/">Download</a></li><li><a href="../../de/neuigkeiten/">Neuigkeiten</a></li><li><a href="../../privacy.html">Datenschutz</a></li></ul>
