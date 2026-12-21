@@ -54,21 +54,21 @@
       <h1>What's new in Aval</h1>
       <p class="lead">Aval updates itself: it tells you when a new version is out. Here is what each version brought.</p>
       <div class="callout checksum">
-        <p class="tag">Latest version · 1.7.1</p>
+        <p class="tag">Latest version · 1.7.2</p>
         <p><strong>SHA-256 of Aval_Setup.exe</strong></p>
-        <p><code class="hash">16c2d17b5f80a2e8e9e0b4f3cd95d3e8bb1c2e8419437172a6cb983ed63e220e</code></p>
+        <p><code class="hash">cdd57bf4ede9cca7a936fd21b0fc6fd2824aac63b0b9ab530ed75e565e5f644d</code></p>
         <p class="small">To check your file, open PowerShell in your Downloads folder and type: Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 of the Mac disk images</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">691590ed46f318ca68328a43b4d8e7b4a94e099994796c7f45516ef4bde5579a</code></p>
+        <p><code class="hash">4ba0b2b685f601f2e37fd349f8fa8a2e08fefb006039775fc7ac428c2602eadd</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">f33e7ac0fd10885fac441a2f007045d96a0aea2f0b21b7ecf9d0905ab61f1713</code></p>
+        <p><code class="hash">3ea761520ede751f2c5492935cd87ad0177dbaba58611fd1f92acd324b0f46c0</code></p>
         <p class="small">On a Mac, open Terminal in your Downloads folder and type: shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 of the Linux packages</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">84522489234918765e4acfb6d708a834e994e2bac814d9f41000153e0d770f0e</code></p>
+        <p><code class="hash">ab642fcd4e8b24ac1ed0569a73795155bcdd0eb2198ac5df6024fda0b9da0fea</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">3f7d89d9669a0ea4f3ffee380e43c874cac8eacfe271363a1b8dfcceb13e4e80</code></p>
+        <p><code class="hash">fd065db0ae2871accab0b9c8eccde5c19f6c8b9f1ea5d46b3143057659a43718</code></p>
         <p class="small">In a terminal, in your Downloads folder: sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../download/"><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span></a></p>
@@ -76,6 +76,23 @@
     </section>
 
     <section class="section container prose changelog">
+      <article class="block" id="v1-7-2">
+        <h2>1.7.2 <span class="date">December 21, 2026</span></h2>
+        <div class="notes">
+          <h3>New</h3>
+          <ul class="ticks">
+          <li><strong>Aval Pro is now on sale.</strong> &quot;Buy Aval Pro&quot; opens the Aval Pro page, with two choices: 1 year (19 €) or lifetime (39 €), for 2 PCs. Your licence key arrives right after purchase, by email and on the confirmation page: paste it in Aval, under &quot;Enter your licence&quot;.</li>
+          </ul>
+          <h3>Fixed</h3>
+          <ul class="ticks">
+          <li>&quot;Buy Aval Pro&quot; led to a test payment page.</li>
+          </ul>
+          <h3>Security</h3>
+          <ul class="ticks">
+          <li>Only keys bought for Aval Pro unlock Pro. A refunded purchase stops unlocking it, and a 1-year licence ends one year after purchase, even offline.</li>
+          </ul>
+        </div>
+      </article>
       <article class="block" id="v1-7-1">
         <h2>1.7.1 <span class="date">December 21, 2026</span></h2>
         <div class="notes">
@@ -227,28 +244,6 @@
           <ul class="ticks">
           <li><strong>Two videos of the same channel published on the same day shared one file name</strong>: the second was shown as finished, but opened the first. File names now carry the video id and the picture height.</li>
           <li>A password written in the proxy address no longer appears in the logs.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-5-2">
-        <h2>1.5.2 <span class="date">December 18, 2026</span></h2>
-        <div class="notes">
-          <h3>New</h3>
-          <ul class="ticks">
-          <li><strong>Pick the files of a torrent before it starts</strong>: a torrent or magnet with several files opens a list (filter by name, &quot;only videos / subtitles…&quot;, total size). Nothing is downloaded before you choose, and bits of the files left out are removed at the end.</li>
-          <li><strong>A small download button on videos</strong> (browser extension), instead of the large panel.</li>
-          </ul>
-          <h3>Fixed</h3>
-          <ul class="ticks">
-          <li>YouTube downloads failing with &quot;Requested format is not available&quot;, and videos sent by the extension saved without sound.</li>
-          <li>The browser extension did not find the app in recent Chrome versions.</li>
-          <li>Some sites (w3.org…) refused file downloads: the app announced itself as an outdated browser.</li>
-          <li>A torrent whose files were already in the folder failed instead of being checked and completed.</li>
-          <li>The trash button of the history deleted the downloaded file. It now only removes the line.</li>
-          <li><strong>A live recording cut by a drop ended in several files</strong>, and the final video only had what came after the last drop. The parts are now joined into one MP4.</li>
-          <li>The browser extension let GitHub downloads (and other links that redirect to a signed address) go to the browser instead of the app.</li>
-          <li>Importing Twitch follows stopped at 100 without saying so. Twitch does not let apps read further; the app now tells you how many were left out.</li>
-          <li>The site grabber also announced itself as an outdated browser.</li>
           </ul>
         </div>
       </article>
