@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Novidades do Aval: versões e somas de verificação</title>
-  <meta name="description" content="Todas as versões do Aval, o gerenciador de downloads para Windows e Mac: novos recursos, correções e o SHA-256 de cada instalador para verificar o seu download.">
+  <meta name="description" content="Todas as versões do Aval, o gerenciador de downloads para Windows, Mac e Linux: novos recursos, correções e o SHA-256 de cada instalador para verificar.">
   <link rel="canonical" href="https://avaldownloader.com/pt-br/novidades/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/changelog/">
   <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/nouveautes/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Novidades do Aval: versões e somas de verificação">
-  <meta property="og:description" content="Todas as versões do Aval, o gerenciador de downloads para Windows e Mac: novos recursos, correções e o SHA-256 de cada instalador para verificar o seu download.">
+  <meta property="og:description" content="Todas as versões do Aval, o gerenciador de downloads para Windows, Mac e Linux: novos recursos, correções e o SHA-256 de cada instalador para verificar.">
   <meta property="og:url" content="https://avaldownloader.com/pt-br/novidades/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
+  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
   <link rel="stylesheet" href="../../style.css">
 
 </head>
@@ -65,7 +65,7 @@
         <p><code class="hash">964051bf04bed88167c4df1059cd35adb4dfa7856eceb6a3b1acc6684102062a</code></p>
         <p class="small">No Mac, abra o Terminal na sua pasta Downloads e digite: shasum -a 256 Aval_macOS_arm64.dmg</p>
 
-        <p class="callout-action"><a class="btn btn-primary" href="../../pt-br/baixar/"><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span></a></p>
+        <p class="callout-action"><a class="btn btn-primary" href="../../pt-br/baixar/"><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span></a></p>
       </div>
     </section>
 
@@ -254,7 +254,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 e 11 · macOS 12 ou mais recente · Linux em breve</p>
+          <p>Windows 10 e 11 · macOS 12 ou mais recente · Linux (64 bits)</p>
         </div>
         <nav aria-label="Guias por site"><ul><li><a href="../../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch</a></li><li><a href="../../pt-br/gravar-lives/">Gravar lives automaticamente</a></li><li><a href="../../pt-br/alternativa-idm/">Uma alternativa ao IDM</a></li><li><a href="../../pt-br/baixar-video-youtube/">Baixar vídeos do YouTube</a></li><li><a href="../../pt-br/baixar-vod-kick/">Baixar VODs da Kick</a></li><li><a href="../../pt-br/baixar-video-tiktok-instagram-x/">Baixar vídeos de redes sociais</a></li></ul></nav>
         <ul><li><a href="../../pt-br/baixar/">Baixar</a></li><li><a href="../../pt-br/novidades/">Novidades</a></li><li><a href="../../privacy.html">Privacidade</a></li></ul>

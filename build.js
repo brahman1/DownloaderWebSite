@@ -17,6 +17,8 @@ const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
 const EXTENSION = `${RELEASES}/download/Aval_Extension.zip`;
 /** Mac disk images, signed and notarized; the app's updater looks for these exact names. */
 const MAC = { arm64: `${RELEASES}/download/Aval_macOS_arm64.dmg`, x64: `${RELEASES}/download/Aval_macOS_x64.dmg` };
+/** Linux packages (64-bit): the AppImage for every distribution, the .deb for Debian and Ubuntu. */
+const LINUX = { appimage: `${RELEASES}/download/Aval_Linux_x86_64.AppImage`, deb: `${RELEASES}/download/Aval_Linux_amd64.deb` };
 /** First language is the default one, served at the root. */
 const ORDER = ['en', 'fr', 'de', 'es', 'pt-br'];
 const PAGE_KEYS = ['twitch', 'live', 'idm', 'youtube', 'kick', 'social'];
@@ -52,9 +54,9 @@ const ICONS = {
 const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const svg = (inner, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const logo = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LOGO_PATH}"/></svg>`;
-/** The download button's label: Windows by default, Mac on a Mac (see the is-mac class). */
+/** The download button's label: Windows by default, Mac on a Mac, Linux on Linux (is-mac / is-linux classes). */
 const DOWN_ICON = svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18);
-const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span>`;
+const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span><span class="only-linux">${esc(ui.ctaLinux)}</span>`;
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
 function loadContent() {
@@ -99,7 +101,7 @@ ${alternates}
   <link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="${up}assets/icon-192.png">
   <link rel="apple-touch-icon" href="${up}assets/icon-192.png">
-  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
+  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
   <link rel="stylesheet" href="${up}style.css">
 ${extra.map(item => `  ${item}`).join('\n')}
 </head>`;
@@ -220,7 +222,7 @@ function homePage(all, content) {
     url: urlOf(content, 'home'),
     image: `${BASE}assets/og.png`,
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Windows 10, Windows 11, macOS 12',
+    operatingSystem: 'Windows 10, Windows 11, macOS 12, Linux',
     softwareVersion: LATEST.version,
     fileSize: `${Math.round(LATEST.size / 1048576)} MB`,
     downloadUrl: urlOf(content, 'download'),
@@ -242,6 +244,8 @@ ${header(all, content, 'home')}
         <a class="btn btn-secondary only-win" href="#features">${esc(h.secondaryCta)}</a>
         <a class="btn btn-primary only-mac" href="${downloadPage}#mac-arm64">${DOWN_ICON}${esc(h.download.macArm)}</a>
         <a class="btn btn-secondary only-mac" href="${downloadPage}#mac-x64">${esc(h.download.macIntel)}</a>
+        <a class="btn btn-primary only-linux" href="${downloadPage}#linux-appimage">${DOWN_ICON}${esc(h.download.linuxAppImage)}</a>
+        <a class="btn btn-secondary only-linux" href="${downloadPage}#linux-deb">${esc(h.download.linuxDeb)}</a>
       </div>
       <p class="note">${esc(ui.ctaNote)}</p>
       <p class="note"><a href="#download">${esc(ui.allPlatforms)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)} · <a href="${up}${dirOf(content, 'changelog')}">${esc(ui.changelog)}</a></p>
@@ -282,10 +286,12 @@ ${h.engines.items.map(item => `        <div class="card">
           <a class="btn btn-secondary" href="${downloadPage}#mac-x64">${esc(h.download.macIntel)}</a>
           <p class="small">${esc(h.download.macHelp)}</p>
         </div>
-        <div class="card card-os is-soon">
+        <div class="card card-os">
           <h3>${esc(h.download.linux)}</h3>
           <p>${esc(h.download.linuxSub)}</p>
-          <span class="btn btn-disabled">${esc(h.download.soon)}</span>
+          <a class="btn btn-primary" href="${downloadPage}#linux-appimage">${esc(h.download.linuxAppImage)}</a>
+          <a class="btn btn-secondary" href="${downloadPage}#linux-deb">${esc(h.download.linuxDeb)}</a>
+          <p class="small">${esc(h.download.linuxHelp)}</p>
         </div>
       </div>
       <p class="note"><a href="${up}${dirOf(content, 'changelog')}">${esc(h.download.notes)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)}</p>
@@ -302,6 +308,12 @@ ${h.engines.items.map(item => `        <div class="card">
           <h3 id="mac-install-title">${esc(content.download.stepsTitle)}</h3>
           <p>${esc(h.extension.safari)}</p>
           ${foldedSteps(ui.showSteps, content.download.macSteps)}
+        </aside>
+        <aside class="card only-linux" aria-labelledby="linux-install-title">
+          <p class="tag">${esc(h.download.linux)}</p>
+          <h3 id="linux-install-title">${esc(content.download.stepsTitle)}</h3>
+          <p>${esc(h.download.linuxHelp)}</p>
+          ${foldedSteps(ui.showSteps, content.download.linuxSteps)}
         </aside>
         <aside class="card" id="extension" aria-labelledby="extension-title">
           <p class="tag">${esc(h.extension.badge)}</p>
@@ -448,15 +460,17 @@ function downloadPage(all, content) {
   const up = '../'.repeat(dirOf(content, 'download').split('/').length - 1);
   const sizeMb = Math.round(LATEST.size / 1048576);
   const down = svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18);
-  // On a phone nothing starts (a useless 180 MB file). #windows, #mac-arm64 and #mac-x64 come from
-  // the home page's buttons; without one, the visitor's system decides, and a Mac chooses its chip.
+  // On a phone nothing starts (a useless 180 MB file). #windows, #mac-* and #linux-* come from
+  // the home page's buttons; without one, the visitor's system decides, and a Mac chooses its chip,
+  // a Linux computer its package.
   const start = `<script>(function () {
-    var files = ${JSON.stringify({ windows: DOWNLOAD, 'mac-arm64': MAC.arm64, 'mac-x64': MAC.x64 })};
+    var files = ${JSON.stringify({ windows: DOWNLOAD, 'mac-arm64': MAC.arm64, 'mac-x64': MAC.x64, 'linux-appimage': LINUX.appimage, 'linux-deb': LINUX.deb })};
     var d = document.documentElement, ua = navigator.userAgent, wanted = location.hash.slice(1);
     if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { d.classList.add('is-mobile'); return; }
-    if (wanted === 'windows') d.classList.remove('is-mac');
-    else if (wanted.indexOf('mac') === 0) d.classList.add('is-mac');
-    var file = files[wanted] || (d.classList.contains('is-mac') ? null : files.windows);
+    if (wanted === 'windows') { d.classList.remove('is-mac'); d.classList.remove('is-linux'); }
+    else if (wanted.indexOf('mac') === 0) { d.classList.add('is-mac'); d.classList.remove('is-linux'); }
+    else if (wanted.indexOf('linux') === 0) { d.classList.add('is-linux'); d.classList.remove('is-mac'); }
+    var file = files[wanted] || (d.classList.contains('is-mac') || d.classList.contains('is-linux') ? null : files.windows);
     if (file) setTimeout(function () { location.href = file; }, 800);
   })();</script>`;
   const steps = list => list.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n');
@@ -464,9 +478,10 @@ function downloadPage(all, content) {
 ${header(all, content, 'download')}
   <main id="main">
     <section class="hero hero-page container">
-      <h1><span class="only-win">${esc(page.h1)}</span><span class="only-mac">${esc(page.macH1)}</span></h1>
+      <h1><span class="only-win">${esc(page.h1)}</span><span class="only-mac">${esc(page.macH1)}</span><span class="only-linux">${esc(page.linuxH1)}</span></h1>
       <p class="lead only-win">${esc(page.lead)}</p>
       <p class="lead only-mac">${esc(page.macLead)}</p>
+      <p class="lead only-linux">${esc(page.linuxLead)}</p>
       <p class="lead mobile-only">${esc(page.mobile)}</p>
       <div class="actions only-win">
         <a class="btn btn-primary" id="windows" href="${DOWNLOAD}">${down}${esc(page.manual)}</a>
@@ -475,8 +490,13 @@ ${header(all, content, 'download')}
         <a class="btn btn-primary" id="mac-arm64" href="${MAC.arm64}">${down}${esc(home.download.macArm)}</a>
         <a class="btn btn-secondary" id="mac-x64" href="${MAC.x64}">${esc(home.download.macIntel)}</a>
       </div>
+      <div class="actions only-linux">
+        <a class="btn btn-primary" id="linux-appimage" href="${LINUX.appimage}">${down}${esc(home.download.linuxAppImage)}</a>
+        <a class="btn btn-secondary" id="linux-deb" href="${LINUX.deb}">${esc(home.download.linuxDeb)}</a>
+      </div>
       <p class="note only-mac">${esc(home.download.macHelp)}</p>
-      <p class="note">${esc(page.version)} ${esc(LATEST.version)} · <span class="only-win">${esc(page.size)} ${sizeMb} MB · Windows 10 / 11 (64-bit)</span><span class="only-mac">${esc(home.download.macSub)}</span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(home.download.notes)}</a></p>
+      <p class="note only-linux">${esc(home.download.linuxHelp)}</p>
+      <p class="note">${esc(page.version)} ${esc(LATEST.version)} · <span class="only-win">${esc(page.size)} ${sizeMb} MB · Windows 10 / 11 (64-bit)</span><span class="only-mac">${esc(home.download.macSub)}</span><span class="only-linux">${esc(home.download.linuxSub)}</span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(home.download.notes)}</a></p>
     </section>
 
     <section class="section container" aria-labelledby="steps-title">
@@ -486,6 +506,9 @@ ${steps(page.steps)}
       </ol>
       <ol class="steps steps-row only-mac">
 ${steps(page.macSteps)}
+      </ol>
+      <ol class="steps steps-row only-linux">
+${steps(page.linuxSteps)}
       </ol>
     </section>
 
@@ -564,6 +587,10 @@ ${LATEST.mac ? `        <p><strong>${esc(page.checksumMac)}</strong></p>
 ${Object.entries(LATEST.mac).map(([arch, hash]) => `        <p class="small">Aval_macOS_${esc(arch)}.dmg</p>
         <p><code class="hash">${esc(hash)}</code></p>`).join('\n')}
         <p class="small">${esc(page.checkHowMac)}</p>
+` : ''}${LATEST.linux ? `        <p><strong>${esc(page.checksumLinux)}</strong></p>
+${Object.entries(LATEST.linux).map(([file, hash]) => `        <p class="small">${esc(file)}</p>
+        <p><code class="hash">${esc(hash)}</code></p>`).join('\n')}
+        <p class="small">${esc(page.checkHowLinux)}</p>
 ` : ''}
         <p class="callout-action"><a class="btn btn-primary" href="${'../'.repeat(dirOf(content, 'changelog').split('/').length - 1)}${dirOf(content, 'download')}">${ctaLabel(content.ui)}</a></p>
       </div>

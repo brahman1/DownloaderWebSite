@@ -12,9 +12,10 @@
     "breadcrumbLabel": "Breadcrumb",
     "cta": "Download for Windows",
     "ctaMac": "Download for Mac",
-    "ctaNote": "14-day Pro trial, then free · Windows 10 and 11, macOS 12+ · Interface in English and French",
+    "ctaLinux": "Download for Linux",
+    "ctaNote": "14-day Pro trial, then free · Windows 10 and 11, macOS 12+, Linux · Interface in English and French",
     "moreUses": "Also with Aval",
-    "footerPlatforms": "Windows 10 and 11 · macOS 12 or later · Linux coming soon",
+    "footerPlatforms": "Windows 10 and 11 · macOS 12 or later · Linux (64-bit)",
     "footerLegal": "Only download what you have the right to download: your own videos, free content, or content whose author allows it.",
     "privacy": "Privacy",
     "trademarks": "Twitch, Kick, YouTube and Internet Download Manager are trademarks of their respective owners. Aval is not affiliated with them.",
@@ -30,8 +31,8 @@
   },
   "home": {
     "title": "Aval: download manager for videos, lives, files, torrents",
-    "description": "Aval is a download manager for Windows and Mac: videos and lives from 1000+ sites, files on 16 connections, torrents, and automatic recording of your channels.",
-    "ogDescription": "Videos, live streams, files and torrents in one download manager for Windows and Mac.",
+    "description": "Aval is a download manager for Windows, Mac and Linux: videos and lives from 1000+ sites, files on 16 connections, torrents, and recording of your channels.",
+    "ogDescription": "Videos, live streams, files and torrents in one download manager for Windows, Mac and Linux.",
     "badge": "New in 1.7: the extension links to the app by itself",
     "h1": "One download manager for videos, live streams, files and torrents",
     "lead": "Paste any link. Aval sends it to the right engine: video sites, multi-connection file downloads or torrents. It also records your favourite channels the moment they go live.",
@@ -117,8 +118,10 @@
       "macIntel": "Intel Mac",
       "macHelp": "Not sure? Apple menu > About This Mac: \"Chip Apple M…\" is Apple Silicon, \"Processor Intel\" is Intel.",
       "linux": "Linux",
-      "linuxSub": "Ubuntu, Debian, Fedora, Arch",
-      "soon": "Coming soon",
+      "linuxSub": "64-bit: Ubuntu, Debian, Mint, Fedora, Arch…",
+      "linuxAppImage": "AppImage (all distributions)",
+      "linuxDeb": ".deb (Ubuntu, Debian, Mint)",
+      "linuxHelp": "The AppImage runs anywhere and updates itself. The .deb installs Aval in your applications menu.",
       "notes": "What's new, version and SHA-256"
     },
     "smartscreen": {
@@ -152,7 +155,7 @@
         { "q": "Which sites work?", "a": "Video pages from 1000+ sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit and many more), any direct link to a file, and torrents. Sites change often: Aval updates its video engine by itself to keep up." },
         { "q": "Do I need to install anything else?", "a": "No. The video engine, aria2 and FFmpeg are included in the installer." },
         { "q": "Which languages does the app speak?", "a": "The interface is available in English and French. You choose the language in the settings." },
-        { "q": "Is there a Mac or Linux version?", "a": "Yes for Mac: Aval runs on macOS 12 or later, on Apple Silicon and Intel Macs, with its Safari extension included. A Linux version is in preparation." },
+        { "q": "Is there a Mac or Linux version?", "a": "Yes. On Mac, Aval runs on macOS 12 or later, on Apple Silicon and Intel Macs, with its Safari extension included. On Linux (64-bit), it comes as an AppImage for every distribution and as a .deb for Ubuntu, Debian and Mint." },
         { "q": "What happens to my data?", "a": "Downloads, history and cookies stay on your computer. The app only connects to download, to check your licence and to look for updates. This website uses no cookies and no trackers." },
         { "q": "Can I download anything?", "a": "Only download what you have the right to download: your own videos, free content, or content whose author allows it. Respect each site's terms and copyright law." },
         { "q": "Is Aval safe?", "a": "Aval contains no advertising, no tracker and no bundled software. Each installer has its SHA-256 published on the \"What's new\" page, so you can check that the file is the official one. Windows may show a SmartScreen warning the first time, because the app is new and independent." },
@@ -165,7 +168,7 @@
     "twitch": {
       "slug": "twitch-vod-downloader",
       "title": "Twitch VOD downloader for Windows | Aval",
-      "description": "Download Twitch VODs, highlights and clips to your PC, including subscriber-only VODs with your own account. Free trial, Windows and Mac.",
+      "description": "Download Twitch VODs, highlights and clips to your PC, including subscriber-only VODs with your own account. Free trial, Windows, Mac and Linux.",
       "breadcrumb": "Twitch VOD downloader",
       "cardTitle": "Download Twitch VODs",
       "h1": "Download Twitch VODs, highlights and clips",
@@ -193,7 +196,7 @@
     "live": {
       "slug": "record-live-streams",
       "title": "Record Twitch, Kick and YouTube lives automatically | Aval",
-      "description": "Aval watches your channels and records every live on Twitch, Kick and YouTube from its first minute, even when you are away. For Windows and Mac.",
+      "description": "Aval watches your channels and records every live on Twitch, Kick and YouTube from its first minute, even when you are away. For Windows, Mac and Linux.",
       "breadcrumb": "Record live streams",
       "cardTitle": "Record lives automatically",
       "h1": "Record live streams automatically, even when you are away",
@@ -262,7 +265,7 @@
     "youtube": {
       "slug": "youtube-video-downloader",
       "title": "YouTube video downloader for Windows PC | Aval",
-      "description": "Download YouTube videos, Shorts and lives to your PC in the quality you choose, or audio only. Members-only videos with your account. Windows and Mac.",
+      "description": "Download YouTube videos, Shorts and lives to your PC in the quality you choose, or audio only. Members-only videos with your account. Windows, Mac and Linux.",
       "breadcrumb": "YouTube video downloader",
       "cardTitle": "Download YouTube videos",
       "h1": "Download YouTube videos, Shorts and lives on your PC",
@@ -290,7 +293,7 @@
     "kick": {
       "slug": "kick-vod-downloader",
       "title": "Kick VOD and clip downloader for Windows | Aval",
-      "description": "Download Kick VODs and clips to your PC, and record Kick lives automatically from their first minute. Free trial, then free. For Windows and Mac.",
+      "description": "Download Kick VODs and clips to your PC, and record Kick lives automatically from their first minute. Free trial, then free. For Windows, Mac and Linux.",
       "breadcrumb": "Kick VOD downloader",
       "cardTitle": "Download Kick VODs",
       "h1": "Download Kick VODs and clips, and record Kick lives",
@@ -344,11 +347,11 @@
   },
   "download": {
     "slug": "download",
-    "title": "Download Aval for Windows and Mac",
-    "description": "Download Aval, the download manager for videos, lives, files and torrents. Windows 10 and 11, macOS 12 or later. Installation steps and checksum.",
+    "title": "Download Aval for Windows, Mac and Linux",
+    "description": "Download Aval, the download manager for videos, lives, files and torrents. Windows 10 and 11, macOS 12 or later, Linux. Installation steps and checksum.",
     "h1": "Your download is starting",
     "lead": "Aval_Setup.exe is downloading. Open it when it is done.",
-    "mobile": "Aval is for Windows PCs and Macs. Open this page on your computer to download it.",
+    "mobile": "Aval is for Windows PCs, Macs and Linux computers. Open this page on your computer to download it.",
     "manual": "Download not starting? Click here.",
     "version": "Version",
     "size": "Size",
@@ -360,16 +363,23 @@
     ],
     "macH1": "Download Aval for Mac",
     "macLead": "Choose the version for your Mac. The download starts right away.",
+    "linuxH1": "Download Aval for Linux",
+    "linuxLead": "Choose your package. The download starts right away.",
     "macSteps": [
       { "t": "Open the .dmg file", "d": "From your browser's downloads or your Downloads folder." },
       { "t": "Drag Aval to Applications", "d": "Then open Aval from Applications or Launchpad." },
       { "t": "Turn on the Safari extension", "d": "Optional: Safari > Settings > Extensions, tick Aval. It sends links to the app and shares a site's sign-in with your OK." }
+    ],
+    "linuxSteps": [
+      { "t": "AppImage: allow it to run", "d": "Right-click the file > Properties > Allow executing as a program. In a terminal: chmod +x Aval_Linux_x86_64.AppImage" },
+      { "t": "Open Aval", "d": "Double-click the AppImage. Nothing to install, and it updates itself." },
+      { "t": "Or install the .deb", "d": "Open it with your software installer, or in a terminal: sudo apt install ./Aval_Linux_amd64.deb" }
     ]
   },
   "changelog": {
     "slug": "changelog",
     "title": "What's new in Aval: versions and checksums",
-    "description": "Every version of Aval, the download manager for Windows and Mac: new features, fixes and the SHA-256 of each installer to check your download.",
+    "description": "Every version of Aval, the download manager for Windows, Mac and Linux: new features, fixes and the SHA-256 of each installer to check your download.",
     "h1": "What's new in Aval",
     "lead": "Aval updates itself: it tells you when a new version is out. Here is what each version brought.",
     "latest": "Latest version",
@@ -377,6 +387,8 @@
     "checkHow": "To check your file, open PowerShell in your Downloads folder and type: Get-FileHash Aval_Setup.exe",
     "checksumMac": "SHA-256 of the Mac disk images",
     "checkHowMac": "On a Mac, open Terminal in your Downloads folder and type: shasum -a 256 Aval_macOS_arm64.dmg",
+    "checksumLinux": "SHA-256 of the Linux packages",
+    "checkHowLinux": "In a terminal, in your Downloads folder: sha256sum Aval_Linux_x86_64.AppImage",
     "notesLanguage": ""
   },
   "notFound": { "title": "Page not found | Aval", "h1": "This page does not exist", "p": "The link may be old or mistyped. Here is where to go from here:", "home": "Home page" }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Descargar vídeos de YouTube en tu PC con Windows | Aval</title>
-  <meta name="description" content="Descarga vídeos, Shorts y directos de YouTube en tu PC con la calidad que elijas, o solo el audio. Vídeos para miembros con tu cuenta. Windows y Mac.">
+  <meta name="description" content="Descarga vídeos, Shorts y directos de YouTube en tu PC con la calidad que elijas, o solo el audio. Vídeos para miembros con tu cuenta. Windows, Mac y Linux.">
   <link rel="canonical" href="https://avaldownloader.com/es/descargar-video-youtube/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/youtube-video-downloader/">
   <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/telecharger-video-youtube/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Descargar vídeos de YouTube en tu PC con Windows | Aval">
-  <meta property="og:description" content="Descarga vídeos, Shorts y directos de YouTube en tu PC con la calidad que elijas, o solo el audio. Vídeos para miembros con tu cuenta. Windows y Mac.">
+  <meta property="og:description" content="Descarga vídeos, Shorts y directos de YouTube en tu PC con la calidad que elijas, o solo el audio. Vídeos para miembros con tu cuenta. Windows, Mac y Linux.">
   <meta property="og:url" content="https://avaldownloader.com/es/descargar-video-youtube/">
   <meta property="og:locale" content="es_ES">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
+  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/es/"},{"@type":"ListItem","position":2,"name":"Descargar vídeos de YouTube","item":"https://avaldownloader.com/es/descargar-video-youtube/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo descargar solo el sonido?","acceptedAnswer":{"@type":"Answer","text":"Sí. Elige «Audio only» (solo audio) antes de descargar: Aval conserva la mejor pista de audio del vídeo."}},{"@type":"Question","name":"¿Funciona con los Shorts?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pega el enlace del Short como el de cualquier otro vídeo."}},{"@type":"Question","name":"¿Puedo descargar cualquier vídeo de YouTube?","acceptedAnswer":{"@type":"Answer","text":"Solo aquello que tengas derecho a descargar: tus propios vídeos, contenido libre o vídeos cuyo autor lo permita. Respeta las condiciones de YouTube y la legislación sobre derechos de autor."}}]}</script>
@@ -58,9 +58,9 @@
       <h1>Descargar vídeos, Shorts y directos de YouTube en tu PC</h1>
       <p class="lead">Pega el enlace de un vídeo. Aval muestra su título, su duración y sus calidades, y lo guarda en tu PC, como vídeo o solo como audio.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
       </div>
-      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+ · Interfaz en inglés y francés</p>
+      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+, Linux · Interfaz en inglés y francés</p>
       <picture class="shot">
         <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
         <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
@@ -119,7 +119,7 @@
       <div class="cta-band">
         <h2>Guarda tus vídeos en tu PC</h2>
         <p>Prueba Pro de 14 días, luego gratis. Sin necesidad de cuenta.</p>
-        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
       </div>
       <h2 class="h-small">También con Aval</h2>
       <ul class="more-list">
@@ -136,7 +136,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 y 11 · macOS 12 o posterior · Linux próximamente</p>
+          <p>Windows 10 y 11 · macOS 12 o posterior · Linux (64 bits)</p>
         </div>
         <nav aria-label="Guías por sitio"><ul><li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch</a></li><li><a href="../../es/grabar-directos/">Grabar directos automáticamente</a></li><li><a href="../../es/alternativa-idm/">Una alternativa a IDM</a></li><li><a href="../../es/descargar-video-youtube/">Descargar vídeos de YouTube</a></li><li><a href="../../es/descargar-vod-kick/">Descargar VOD de Kick</a></li><li><a href="../../es/descargar-video-tiktok-instagram-x/">Descargar vídeos de redes sociales</a></li></ul></nav>
         <ul><li><a href="../../es/descargar/">Descargar</a></li><li><a href="../../es/novedades/">Novedades</a></li><li><a href="../../privacy.html">Privacidad</a></li></ul>

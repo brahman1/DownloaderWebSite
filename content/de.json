@@ -12,9 +12,10 @@
     "breadcrumbLabel": "Navigationspfad",
     "cta": "Für Windows herunterladen",
     "ctaMac": "Für Mac herunterladen",
-    "ctaNote": "14 Tage Pro testen, danach kostenlos · Windows 10 und 11, macOS 12+ · Oberfläche auf Englisch und Französisch",
+    "ctaLinux": "Für Linux herunterladen",
+    "ctaNote": "14 Tage Pro testen, danach kostenlos · Windows 10 und 11, macOS 12+, Linux · Oberfläche auf Englisch und Französisch",
     "moreUses": "Auch mit Aval",
-    "footerPlatforms": "Windows 10 und 11 · macOS 12 oder neuer · Linux demnächst",
+    "footerPlatforms": "Windows 10 und 11 · macOS 12 oder neuer · Linux (64-Bit)",
     "footerLegal": "Lade nur herunter, wozu du berechtigt bist: deine eigenen Videos, freie Inhalte oder Inhalte, deren Urheber es erlaubt.",
     "privacy": "Datenschutz",
     "trademarks": "Twitch, Kick, YouTube und Internet Download Manager sind Marken ihrer jeweiligen Inhaber. Aval steht in keiner Verbindung zu ihnen.",
@@ -30,8 +31,8 @@
   },
   "home": {
     "title": "Aval – Download-Manager: Videos, Streams, Dateien, Torrents",
-    "description": "Aval ist ein Download-Manager für Windows und Mac: Videos und Livestreams von über 1000 Websites, Dateien über 16 Verbindungen, Torrents, Kanal-Aufnahme.",
-    "ogDescription": "Videos, Livestreams, Dateien und Torrents in einem Download-Manager für Windows und Mac.",
+    "description": "Aval ist ein Download-Manager für Windows, Mac und Linux: Videos und Livestreams von über 1000 Websites, Dateien über 16 Verbindungen, Torrents, Kanal-Aufnahme.",
+    "ogDescription": "Videos, Livestreams, Dateien und Torrents in einem Download-Manager für Windows, Mac und Linux.",
     "badge": "Neu in 1.7: Die Erweiterung verbindet sich selbst mit der App",
     "h1": "Ein Download-Manager für Videos, Livestreams, Dateien und Torrents",
     "lead": "Füge einen beliebigen Link ein. Aval übergibt ihn an die passende Engine: Videoseiten, Datei-Downloads über mehrere Verbindungen oder Torrents. Außerdem nimmt Aval deine Lieblingskanäle auf, sobald sie live gehen.",
@@ -117,8 +118,10 @@
       "macIntel": "Mac mit Intel",
       "macHelp": "Unsicher? Apple-Menü > Über diesen Mac: „Chip Apple M…“ ist Apple Silicon, „Prozessor Intel“ ist Intel.",
       "linux": "Linux",
-      "linuxSub": "Ubuntu, Debian, Fedora, Arch",
-      "soon": "Demnächst",
+      "linuxSub": "64-Bit: Ubuntu, Debian, Mint, Fedora, Arch …",
+      "linuxAppImage": "AppImage (alle Distributionen)",
+      "linuxDeb": ".deb (Ubuntu, Debian, Mint)",
+      "linuxHelp": "Das AppImage läuft überall und aktualisiert sich selbst. Das .deb installiert Aval in dein Anwendungsmenü.",
       "notes": "Neuigkeiten, Version und SHA-256"
     },
     "smartscreen": {
@@ -152,7 +155,7 @@
         { "q": "Welche Websites funktionieren?", "a": "Videoseiten von über 1000 Websites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit und viele mehr), jeder direkte Link zu einer Datei und Torrents. Websites ändern sich oft: Aval aktualisiert seine Video-Engine selbst, um Schritt zu halten." },
         { "q": "Muss ich noch etwas anderes installieren?", "a": "Nein. Die Video-Engine, aria2 und FFmpeg sind im Installationsprogramm enthalten." },
         { "q": "In welchen Sprachen gibt es die App?", "a": "Die Oberfläche gibt es auf Englisch und Französisch. Die Sprache wählst du in den Einstellungen." },
-        { "q": "Gibt es eine Version für Mac oder Linux?", "a": "Ja, für Mac: Aval läuft ab macOS 12 auf Macs mit Apple Silicon und Intel, die Safari-Erweiterung ist dabei. Eine Linux-Version ist in Vorbereitung." },
+        { "q": "Gibt es eine Version für Mac oder Linux?", "a": "Ja. Auf dem Mac läuft Aval ab macOS 12 auf Macs mit Apple Silicon und Intel, die Safari-Erweiterung ist dabei. Für Linux (64-Bit) gibt es ein AppImage für alle Distributionen und ein .deb für Ubuntu, Debian und Mint." },
         { "q": "Was passiert mit meinen Daten?", "a": "Downloads, Verlauf und Cookies bleiben auf deinem Computer. Die App stellt nur Verbindungen her, um herunterzuladen, deine Lizenz zu prüfen und nach Updates zu suchen. Diese Website verwendet keine Cookies und keine Tracker." },
         { "q": "Darf ich alles herunterladen?", "a": "Lade nur herunter, wozu du berechtigt bist: deine eigenen Videos, freie Inhalte oder Inhalte, deren Urheber es erlaubt. Beachte die Nutzungsbedingungen der jeweiligen Website und das Urheberrecht." },
         { "q": "Ist Aval sicher?", "a": "Aval enthält keine Werbung, keine Tracker und keine mitinstallierte Software. Der SHA-256 jedes Installationsprogramms ist auf der Seite „Neuigkeiten“ veröffentlicht, damit du prüfen kannst, ob die Datei die offizielle ist. Windows kann beim ersten Mal eine SmartScreen-Warnung anzeigen, weil die App neu und unabhängig ist." },
@@ -165,7 +168,7 @@
     "twitch": {
       "slug": "twitch-vod-herunterladen",
       "title": "Twitch VOD herunterladen: Downloader für Windows | Aval",
-      "description": "Twitch-VODs, Highlights und Clips herunterladen und auf dem PC speichern, auch Abonnenten-VODs mit deinem eigenen Konto. Kostenlos testen, Windows und Mac.",
+      "description": "Twitch-VODs, Highlights und Clips herunterladen und auf dem PC speichern, auch Abonnenten-VODs mit deinem eigenen Konto. Für Windows, Mac und Linux.",
       "breadcrumb": "Twitch VOD herunterladen",
       "cardTitle": "Twitch-VODs herunterladen",
       "h1": "Twitch-VODs, Highlights und Clips herunterladen",
@@ -193,7 +196,7 @@
     "live": {
       "slug": "livestreams-aufnehmen",
       "title": "Streams automatisch aufnehmen: Twitch, Kick, YouTube | Aval",
-      "description": "Aval überwacht deine Kanäle und nimmt jeden Livestream auf Twitch, Kick und YouTube ab der ersten Minute auf, auch wenn du nicht da bist. Für Windows und Mac.",
+      "description": "Aval überwacht deine Kanäle und nimmt jeden Livestream auf Twitch, Kick und YouTube ab der ersten Minute auf, auch ohne dich. Für Windows, Mac und Linux.",
       "breadcrumb": "Livestreams aufnehmen",
       "cardTitle": "Livestreams automatisch aufnehmen",
       "h1": "Livestreams automatisch aufnehmen, auch wenn du nicht da bist",
@@ -262,7 +265,7 @@
     "youtube": {
       "slug": "youtube-video-herunterladen",
       "title": "YouTube-Videos herunterladen: Downloader für Windows | Aval",
-      "description": "Lade YouTube-Videos, Shorts und Livestreams in der Qualität deiner Wahl auf deinen PC, oder nur den Ton. Mitglieder-Videos mit deinem Konto. Windows und Mac.",
+      "description": "Lade YouTube-Videos, Shorts und Livestreams in der Qualität deiner Wahl auf deinen PC, oder nur den Ton. Mitglieder-Videos mit Konto. Windows, Mac und Linux.",
       "breadcrumb": "YouTube-Video herunterladen",
       "cardTitle": "YouTube-Videos herunterladen",
       "h1": "YouTube-Videos, Shorts und Livestreams auf den PC herunterladen",
@@ -290,7 +293,7 @@
     "kick": {
       "slug": "kick-vod-herunterladen",
       "title": "Kick VOD herunterladen: VODs und Clips unter Windows | Aval",
-      "description": "Lade Kick-VODs und Clips auf deinen PC und nimm Kick-Livestreams automatisch ab der ersten Minute auf. 14 Tage Pro testen, danach kostenlos. Windows und Mac.",
+      "description": "Lade Kick-VODs und Clips auf deinen PC und nimm Kick-Livestreams automatisch ab der ersten Minute auf. Kostenlos testen. Windows, Mac und Linux.",
       "breadcrumb": "Kick VOD herunterladen",
       "cardTitle": "Kick-VODs herunterladen",
       "h1": "Kick-VODs und Clips herunterladen und Kick-Livestreams aufnehmen",
@@ -344,11 +347,11 @@
   },
   "download": {
     "slug": "herunterladen",
-    "title": "Aval für Windows und Mac herunterladen",
-    "description": "Lade Aval herunter, den Download-Manager für Videos, Livestreams, Dateien und Torrents. Windows 10 und 11, macOS 12 oder neuer. Installation und Prüfsumme.",
+    "title": "Aval für Windows, Mac und Linux herunterladen",
+    "description": "Lade Aval herunter, den Download-Manager für Videos, Livestreams, Dateien und Torrents. Windows 10 und 11, macOS 12+, Linux. Installation und Prüfsumme.",
     "h1": "Dein Download startet",
     "lead": "Aval_Setup.exe wird heruntergeladen. Öffne die Datei, wenn der Download fertig ist.",
-    "mobile": "Aval läuft auf Windows-PCs und Macs. Öffne diese Seite auf deinem Computer, um es herunterzuladen.",
+    "mobile": "Aval läuft auf Windows-PCs, Macs und Linux-Computern. Öffne diese Seite auf deinem Computer, um es herunterzuladen.",
     "manual": "Der Download startet nicht? Klick hier.",
     "version": "Version",
     "size": "Größe",
@@ -360,16 +363,23 @@
     ],
     "macH1": "Aval für Mac herunterladen",
     "macLead": "Wähle die Version für deinen Mac. Der Download startet sofort.",
+    "linuxH1": "Aval für Linux herunterladen",
+    "linuxLead": "Wähle dein Paket. Der Download startet sofort.",
     "macSteps": [
       { "t": "Öffne die .dmg-Datei", "d": "Aus den Downloads deines Browsers oder deinem Download-Ordner." },
       { "t": "Zieh Aval in Programme", "d": "Öffne Aval danach aus dem Ordner Programme oder dem Launchpad." },
       { "t": "Aktiviere die Safari-Erweiterung", "d": "Optional: Safari > Einstellungen > Erweiterungen, Aval ankreuzen. Sie schickt Links an die App und teilt deine Anmeldung bei einer Website mit deiner Zustimmung." }
+    ],
+    "linuxSteps": [
+      { "t": "AppImage: ausführbar machen", "d": "Rechtsklick auf die Datei > Eigenschaften > Als Programm ausführen erlauben. Im Terminal: chmod +x Aval_Linux_x86_64.AppImage" },
+      { "t": "Aval öffnen", "d": "Doppelklick auf das AppImage. Keine Installation nötig, es aktualisiert sich selbst." },
+      { "t": "Oder das .deb installieren", "d": "Öffne es mit deiner Softwareverwaltung oder im Terminal: sudo apt install ./Aval_Linux_amd64.deb" }
     ]
   },
   "changelog": {
     "slug": "neuigkeiten",
     "title": "Neuigkeiten in Aval: Versionen und Prüfsummen",
-    "description": "Alle Versionen von Aval, dem Download-Manager für Windows und Mac: neue Funktionen, Fehlerbehebungen und der SHA-256 jedes Installationsprogramms.",
+    "description": "Alle Versionen von Aval, dem Download-Manager für Windows, Mac und Linux: neue Funktionen, Fehlerbehebungen und der SHA-256 jedes Installationsprogramms.",
     "h1": "Neuigkeiten in Aval",
     "lead": "Aval aktualisiert sich selbst: Es sagt dir Bescheid, wenn eine neue Version erscheint. Hier steht, was jede Version gebracht hat.",
     "latest": "Neueste Version",
@@ -377,6 +387,8 @@
     "checkHow": "Um deine Datei zu prüfen, öffne PowerShell in deinem Ordner „Downloads“ und gib ein: Get-FileHash Aval_Setup.exe",
     "checksumMac": "SHA-256 der Mac-Disk-Images",
     "checkHowMac": "Öffne auf dem Mac das Terminal in deinem Download-Ordner und gib ein: shasum -a 256 Aval_macOS_arm64.dmg",
+    "checksumLinux": "SHA-256 der Linux-Pakete",
+    "checkHowLinux": "Im Terminal, in deinem Download-Ordner: sha256sum Aval_Linux_x86_64.AppImage",
     "notesLanguage": "Die Versionshinweise unten sind auf Englisch."
   },
   "notFound": { "title": "Seite nicht gefunden | Aval", "h1": "Diese Seite gibt es nicht", "p": "Der Link ist vielleicht veraltet oder falsch geschrieben. Von hier aus geht es weiter:", "home": "Startseite" }

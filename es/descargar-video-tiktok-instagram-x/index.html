@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
+  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/es/"},{"@type":"ListItem","position":2,"name":"Vídeos de TikTok, Instagram y X","item":"https://avaldownloader.com/es/descargar-video-tiktok-instagram-x/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué sitios funcionan?","acceptedAnswer":{"@type":"Answer","text":"TikTok, Instagram, X (Twitter), Facebook, Reddit y más de 1000 sitios más. Los sitios cambian a menudo: Aval actualiza por sí solo su motor de vídeo para seguirles el ritmo."}},{"@type":"Question","name":"¿Tengo que darle mi contraseña a Aval?","acceptedAnswer":{"@type":"Answer","text":"No. Inicias sesión en la propia página del sitio, en Aval o en tu navegador. Aval nunca ve tu contraseña y la sesión se queda en tu PC."}},{"@type":"Question","name":"¿Puedo descargar los vídeos de cualquier persona?","acceptedAnswer":{"@type":"Answer","text":"Solo aquello que tengas derecho a descargar: tus propias publicaciones o contenido cuyo autor lo permita. Respeta las condiciones de cada sitio y la legislación sobre derechos de autor."}}]}</script>
@@ -58,9 +58,9 @@
       <h1>Descargar vídeos de TikTok, Instagram, X y Facebook en tu PC</h1>
       <p class="lead">Copia el enlace de una publicación y pégalo en Aval. El vídeo, o las fotos de la publicación, se guardan en tu PC.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
       </div>
-      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+ · Interfaz en inglés y francés</p>
+      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+, Linux · Interfaz en inglés y francés</p>
       <picture class="shot">
         <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
         <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
@@ -115,7 +115,7 @@
       <div class="cta-band">
         <h2>Guarda las publicaciones que te importan</h2>
         <p>Prueba Pro de 14 días, luego gratis. Sin necesidad de cuenta.</p>
-        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
       </div>
       <h2 class="h-small">También con Aval</h2>
       <ul class="more-list">
@@ -132,7 +132,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 y 11 · macOS 12 o posterior · Linux próximamente</p>
+          <p>Windows 10 y 11 · macOS 12 o posterior · Linux (64 bits)</p>
         </div>
         <nav aria-label="Guías por sitio"><ul><li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch</a></li><li><a href="../../es/grabar-directos/">Grabar directos automáticamente</a></li><li><a href="../../es/alternativa-idm/">Una alternativa a IDM</a></li><li><a href="../../es/descargar-video-youtube/">Descargar vídeos de YouTube</a></li><li><a href="../../es/descargar-vod-kick/">Descargar VOD de Kick</a></li><li><a href="../../es/descargar-video-tiktok-instagram-x/">Descargar vídeos de redes sociales</a></li></ul></nav>
         <ul><li><a href="../../es/descargar/">Descargar</a></li><li><a href="../../es/novedades/">Novedades</a></li><li><a href="../../privacy.html">Privacidad</a></li></ul>

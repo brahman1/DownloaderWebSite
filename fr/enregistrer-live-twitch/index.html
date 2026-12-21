@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Enregistrer un live Twitch, Kick ou YouTube | Aval</title>
-  <meta name="description" content="Aval surveille vos chaînes et enregistre automatiquement chaque live Twitch, Kick et YouTube dès la première minute, même en votre absence. Windows et Mac.">
+  <meta name="description" content="Aval surveille vos chaînes et enregistre automatiquement chaque live Twitch, Kick et YouTube dès la première minute, même absent. Windows, Mac et Linux.">
   <link rel="canonical" href="https://avaldownloader.com/fr/enregistrer-live-twitch/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/record-live-streams/">
   <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/enregistrer-live-twitch/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Enregistrer un live Twitch, Kick ou YouTube | Aval">
-  <meta property="og:description" content="Aval surveille vos chaînes et enregistre automatiquement chaque live Twitch, Kick et YouTube dès la première minute, même en votre absence. Windows et Mac.">
+  <meta property="og:description" content="Aval surveille vos chaînes et enregistre automatiquement chaque live Twitch, Kick et YouTube dès la première minute, même absent. Windows, Mac et Linux.">
   <meta property="og:url" content="https://avaldownloader.com/fr/enregistrer-live-twitch/">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
+  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/fr/"},{"@type":"ListItem","position":2,"name":"Enregistrer un live","item":"https://avaldownloader.com/fr/enregistrer-live-twitch/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mon ordinateur doit-il rester allumé ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'enregistrement se fait sur votre PC : il doit être allumé, connecté et pas en veille. La fenêtre d'Aval peut rester fermée."}},{"@type":"Question","name":"Aval peut-il enregistrer plusieurs lives en même temps ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le nombre de téléchargements simultanés se règle : 2 dans la version gratuite, jusqu'à 10 avec Aval Pro."}},{"@type":"Question","name":"Peut-on enregistrer un live réservé aux abonnés ?","acceptedAnswer":{"@type":"Answer","text":"Oui, si vous êtes abonné : connectez-vous une fois au site dans Aval, avec votre propre compte."}},{"@type":"Question","name":"Puis-je enregistrer n'importe quelle chaîne ?","acceptedAnswer":{"@type":"Answer","text":"N'enregistrez que ce que vous avez le droit de conserver : vos propres lives, ou ceux dont l'auteur l'autorise."}}]}</script>
@@ -58,9 +58,9 @@
       <h1>Enregistrer un live automatiquement, même en votre absence</h1>
       <p class="lead">Ajoutez les chaînes que vous suivez. Aval les vérifie en arrière-plan et lance l'enregistrement dès que l'une d'elles passe en direct sur Twitch, Kick ou YouTube.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="../../fr/telecharger/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span></a>
+        <a class="btn btn-primary" href="../../fr/telecharger/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a>
       </div>
-      <p class="note">Essai Pro de 14 jours, puis gratuit · Windows 10 et 11, macOS 12 et plus · Interface en français et en anglais</p>
+      <p class="note">Essai Pro de 14 jours, puis gratuit · Windows 10 et 11, macOS 12 et plus, Linux · Interface en français et en anglais</p>
       <picture class="shot">
         <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-channels-fr-dark.webp">
         <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-channels-fr-dark.png">
@@ -123,7 +123,7 @@
       <div class="cta-band">
         <h2>Ne ratez plus aucun live</h2>
         <p>Essai Pro de 14 jours, puis gratuit. Aucun compte à créer.</p>
-        <a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span></a>
+        <a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a>
       </div>
       <h2 class="h-small">Aussi avec Aval</h2>
       <ul class="more-list">
@@ -140,7 +140,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 et 11 · macOS 12 et plus · Linux bientôt</p>
+          <p>Windows 10 et 11 · macOS 12 et plus · Linux (64 bits)</p>
         </div>
         <nav aria-label="Guides par site"><ul><li><a href="../../fr/telecharger-vod-twitch/">Télécharger des VOD Twitch</a></li><li><a href="../../fr/enregistrer-live-twitch/">Enregistrer les lives automatiquement</a></li><li><a href="../../fr/alternative-idm/">Une alternative à IDM</a></li><li><a href="../../fr/telecharger-video-youtube/">Télécharger des vidéos YouTube</a></li><li><a href="../../fr/telecharger-vod-kick/">Télécharger des VOD Kick</a></li><li><a href="../../fr/telecharger-video-tiktok-instagram-x/">Télécharger des vidéos de réseaux sociaux</a></li></ul></nav>
         <ul><li><a href="../../fr/telecharger/">Télécharger</a></li><li><a href="../../fr/nouveautes/">Nouveautés</a></li><li><a href="../../privacy.html">Confidentialité</a></li></ul>

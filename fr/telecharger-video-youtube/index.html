@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
+  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/fr/"},{"@type":"ListItem","position":2,"name":"Télécharger une vidéo YouTube","item":"https://avaldownloader.com/fr/telecharger-video-youtube/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Puis-je télécharger seulement le son ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Choisissez « Audio seul » avant de télécharger : Aval garde la meilleure piste son de la vidéo."}},{"@type":"Question","name":"Est-ce que ça marche avec les Shorts ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Collez le lien du Short comme celui de n'importe quelle vidéo."}},{"@type":"Question","name":"Puis-je télécharger n'importe quelle vidéo YouTube ?","acceptedAnswer":{"@type":"Answer","text":"Seulement ce que vous avez le droit de télécharger : vos propres vidéos, des contenus libres, ou des vidéos dont l'auteur l'autorise. Respectez les conditions de YouTube et le droit d'auteur."}}]}</script>
@@ -58,9 +58,9 @@
       <h1>Télécharger les vidéos, Shorts et lives YouTube sur votre PC</h1>
       <p class="lead">Collez le lien d'une vidéo. Aval affiche son titre, sa durée et ses qualités, et l'enregistre sur votre PC, en vidéo ou en audio seul.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="../../fr/telecharger/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span></a>
+        <a class="btn btn-primary" href="../../fr/telecharger/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a>
       </div>
-      <p class="note">Essai Pro de 14 jours, puis gratuit · Windows 10 et 11, macOS 12 et plus · Interface en français et en anglais</p>
+      <p class="note">Essai Pro de 14 jours, puis gratuit · Windows 10 et 11, macOS 12 et plus, Linux · Interface en français et en anglais</p>
       <picture class="shot">
         <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-fr-dark.webp">
         <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-fr-dark.png">
@@ -119,7 +119,7 @@
       <div class="cta-band">
         <h2>Gardez vos vidéos sur votre PC</h2>
         <p>Essai Pro de 14 jours, puis gratuit. Aucun compte à créer.</p>
-        <a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span></a>
+        <a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a>
       </div>
       <h2 class="h-small">Aussi avec Aval</h2>
       <ul class="more-list">
@@ -136,7 +136,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 et 11 · macOS 12 et plus · Linux bientôt</p>
+          <p>Windows 10 et 11 · macOS 12 et plus · Linux (64 bits)</p>
         </div>
         <nav aria-label="Guides par site"><ul><li><a href="../../fr/telecharger-vod-twitch/">Télécharger des VOD Twitch</a></li><li><a href="../../fr/enregistrer-live-twitch/">Enregistrer les lives automatiquement</a></li><li><a href="../../fr/alternative-idm/">Une alternative à IDM</a></li><li><a href="../../fr/telecharger-video-youtube/">Télécharger des vidéos YouTube</a></li><li><a href="../../fr/telecharger-vod-kick/">Télécharger des VOD Kick</a></li><li><a href="../../fr/telecharger-video-tiktok-instagram-x/">Télécharger des vidéos de réseaux sociaux</a></li></ul></nav>
         <ul><li><a href="../../fr/telecharger/">Télécharger</a></li><li><a href="../../fr/nouveautes/">Nouveautés</a></li><li><a href="../../privacy.html">Confidentialité</a></li></ul>

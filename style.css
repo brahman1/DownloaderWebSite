@@ -329,7 +329,6 @@ svg { flex: none; }
 
 .card-os { align-items: flex-start; gap: 4px; }
 .card-os .btn { align-self: stretch; margin-top: 14px; }
-.card-os.is-soon h3 { color: var(--ink2); }
 
 .callout {
   margin-top: 32px;
@@ -521,8 +520,8 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .steps-fold { margin-top: 4px; }
 .steps-fold .steps { margin-top: 12px; }
 
-/* Windows or Mac: the is-mac class is set in <head> on a Mac (and by the download page's #mac-* links) */
-html:not(.is-mac) .only-mac, .is-mac .only-win { display: none !important; }
+/* Windows, Mac or Linux: is-mac / is-linux are set in <head> (and by the download page's #mac-* / #linux-* links) */
+html:not(.is-mac) .only-mac, html:not(.is-linux) .only-linux, .is-mac .only-win, .is-linux .only-win { display: none !important; }
 .card-os .btn + .btn { margin-top: 8px; }
 
 /* Download page on a phone */

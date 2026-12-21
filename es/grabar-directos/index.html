@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grabar directos de Twitch, Kick y YouTube | Aval</title>
-  <meta name="description" content="Graba streams automáticamente: Aval vigila tus canales y graba cada directo de Twitch, Kick y YouTube desde el primer minuto, aunque no estés. Windows y Mac.">
+  <meta name="description" content="Graba streams automáticamente: Aval vigila tus canales y graba cada directo de Twitch, Kick y YouTube desde el primer minuto, sin ti. Windows, Mac y Linux.">
   <link rel="canonical" href="https://avaldownloader.com/es/grabar-directos/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/record-live-streams/">
   <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/enregistrer-live-twitch/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Grabar directos de Twitch, Kick y YouTube | Aval">
-  <meta property="og:description" content="Graba streams automáticamente: Aval vigila tus canales y graba cada directo de Twitch, Kick y YouTube desde el primer minuto, aunque no estés. Windows y Mac.">
+  <meta property="og:description" content="Graba streams automáticamente: Aval vigila tus canales y graba cada directo de Twitch, Kick y YouTube desde el primer minuto, sin ti. Windows, Mac y Linux.">
   <meta property="og:url" content="https://avaldownloader.com/es/grabar-directos/">
   <meta property="og:locale" content="es_ES">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>if (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-mac');</script>
+  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/es/"},{"@type":"ListItem","position":2,"name":"Grabar directos","item":"https://avaldownloader.com/es/grabar-directos/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Mi equipo tiene que estar encendido?","acceptedAnswer":{"@type":"Answer","text":"Sí. La grabación se hace en tu PC, así que debe estar encendido, conectado y sin suspender. La ventana de Aval puede estar cerrada."}},{"@type":"Question","name":"¿Puede Aval grabar varios directos al mismo tiempo?","acceptedAnswer":{"@type":"Answer","text":"Sí. El número de descargas simultáneas es un ajuste: 2 en la versión gratuita y hasta 10 con Aval Pro."}},{"@type":"Question","name":"¿Puedo grabar directos solo para suscriptores?","acceptedAnswer":{"@type":"Answer","text":"Sí, si estás suscrito: inicia sesión en el sitio una sola vez dentro de Aval, con tu propia cuenta."}},{"@type":"Question","name":"¿Puedo grabar cualquier canal?","acceptedAnswer":{"@type":"Answer","text":"Graba solo aquello que tengas derecho a conservar: tus propios directos o aquellos cuyo autor lo permita."}}]}</script>
@@ -58,9 +58,9 @@
       <h1>Graba streams en directo automáticamente, aunque no estés</h1>
       <p class="lead">Añade los canales que sigues. Aval los comprueba en segundo plano y empieza a grabar en cuanto uno de ellos inicia un directo en Twitch, Kick o YouTube.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
       </div>
-      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+ · Interfaz en inglés y francés</p>
+      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+, Linux · Interfaz en inglés y francés</p>
       <picture class="shot">
         <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-channels-en-dark.webp">
         <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-channels-en-dark.png">
@@ -123,7 +123,7 @@
       <div class="cta-band">
         <h2>No vuelvas a perderte un directo</h2>
         <p>Prueba Pro de 14 días, luego gratis. Sin necesidad de cuenta.</p>
-        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
       </div>
       <h2 class="h-small">También con Aval</h2>
       <ul class="more-list">
@@ -140,7 +140,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 y 11 · macOS 12 o posterior · Linux próximamente</p>
+          <p>Windows 10 y 11 · macOS 12 o posterior · Linux (64 bits)</p>
         </div>
         <nav aria-label="Guías por sitio"><ul><li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch</a></li><li><a href="../../es/grabar-directos/">Grabar directos automáticamente</a></li><li><a href="../../es/alternativa-idm/">Una alternativa a IDM</a></li><li><a href="../../es/descargar-video-youtube/">Descargar vídeos de YouTube</a></li><li><a href="../../es/descargar-vod-kick/">Descargar VOD de Kick</a></li><li><a href="../../es/descargar-video-tiktok-instagram-x/">Descargar vídeos de redes sociales</a></li></ul></nav>
         <ul><li><a href="../../es/descargar/">Descargar</a></li><li><a href="../../es/novedades/">Novedades</a></li><li><a href="../../privacy.html">Privacidad</a></li></ul>
