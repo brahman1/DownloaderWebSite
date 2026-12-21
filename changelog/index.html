@@ -54,21 +54,21 @@
       <h1>What's new in Aval</h1>
       <p class="lead">Aval updates itself: it tells you when a new version is out. Here is what each version brought.</p>
       <div class="callout checksum">
-        <p class="tag">Latest version · 1.7.3</p>
+        <p class="tag">Latest version · 1.7.4</p>
         <p><strong>SHA-256 of Aval_Setup.exe</strong></p>
-        <p><code class="hash">88298f0f574573b94c3c92b4556bfdbc0bf4a976dffe22cb5020341c05a3df77</code></p>
+        <p><code class="hash">e2f54e5d26cdf4d57fe0d4b3d7db8da5439a09d24d3bfc79a5d0b95c2a18c44a</code></p>
         <p class="small">To check your file, open PowerShell in your Downloads folder and type: Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 of the Mac disk images</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">04c2d29e023ffdd8ffb67e753949b72ff9e214840cdf522562e27aa310df1ae5</code></p>
+        <p><code class="hash">54d8d3713768998d0fa1b0384dae95cbee524f45e3770a7e3fd1e2a7b642ce43</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">6845e5a63f684a2a8bacaf3cc4c824996e157fb8097a8b44a8e3d5f6599c3b0c</code></p>
+        <p><code class="hash">440a9be9f97f0e6dbd6f14a833326f759536a8c672e1c7c486cb359c9bcdc7a7</code></p>
         <p class="small">On a Mac, open Terminal in your Downloads folder and type: shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 of the Linux packages</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">8f2a6380ed26131cca0be85aa307cddbd6e7ef1e2159e3c218e740b09fd59f5b</code></p>
+        <p><code class="hash">d8c0c12c6a9ff2a2aa8e66080c06e5be12270bc17e37261255268a5a68024bdb</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">57e48c5e8ca010b360b8a9fe9fb622fa9139605209c06f8a9177582daab3dd67</code></p>
+        <p><code class="hash">d3a35507bbfd167442bc0f44350b1adc28a0da28c0f69d71997ef5580a18abdc</code></p>
         <p class="small">In a terminal, in your Downloads folder: sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../download/"><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span></a></p>
@@ -76,6 +76,25 @@
     </section>
 
     <section class="section container prose changelog">
+      <article class="block" id="v1-7-4">
+        <h2>1.7.4 <span class="date">December 21, 2026</span></h2>
+        <div class="notes">
+          <h3>Security</h3>
+          <ul class="ticks">
+          <li>Closed several ways to use Aval Pro features without a licence. The free version's limits now hold everywhere: Twitch-ready mode, one live at a time, 1080p, and adding many links at once.</li>
+          <li>Aval now refuses to start if its files have been modified, and no longer opens developer tools.</li>
+          <li>Your licence is checked again every 12 hours while Aval runs. After this update, Aval needs one connection to the internet to keep Pro working offline.</li>
+          </ul>
+          <h3>Changed</h3>
+          <ul class="ticks">
+          <li>In the free version, a live sent as a video is now recorded as your live.</li>
+          </ul>
+          <h3>Fixed</h3>
+          <ul class="ticks">
+          <li>&quot;Watch the clipboard&quot; offered nothing when you copied a link: it works again.</li>
+          </ul>
+        </div>
+      </article>
       <article class="block" id="v1-7-3">
         <h2>1.7.3 <span class="date">December 21, 2026</span></h2>
         <div class="notes">
@@ -212,32 +231,6 @@
           <li>The window only runs the app's own code, loads nothing from the network but thumbnails, and cannot be led to another page.</li>
           <li>The update installer is checked again right before it is run.</li>
           <li>Electron 45 (the previous version no longer received security fixes); two unused components removed.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-6-0">
-        <h2>1.6.0 <span class="date">December 20, 2026</span></h2>
-        <div class="notes">
-          <h3>New</h3>
-          <ul class="ticks">
-          <li><strong>The app is now called Aval</strong>, with a new icon. The update replaces Live &amp; VOD Downloader and keeps the download list, the settings and the licence. The installer is named <code>Aval_Setup.exe</code>; the browser extension (3.2.0) carries the new name too.</li>
-          <li><strong>New interface</strong>: one list for everything (lives, videos, files, torrents, running or finished) instead of three screens. A panel on the right shows the selected download: connections, speed curve, Twitch control, checksum and every action.</li>
-          <li><strong>Link bar always in view</strong>: paste a link, a magnet or drop a .torrent file anywhere in the window. Ctrl+V works even when the bar is not focused.</li>
-          <li><strong>Light and dark themes</strong>, following Windows by default (Settings &gt; General &gt; Appearance).</li>
-          <li><strong>Sidebar</strong>: filters by state and by category, and the watched channels with their live status.</li>
-          <li><strong>Status bar</strong>: total speed, downloads in progress and waiting, speed limit, schedule, logs and free disk space.</li>
-          <li><strong>Thumbnails</strong> of videos in the list.</li>
-          <li>The window now fits small screens (from 960 x 600).</li>
-          <li>Settings, Channels and Tools screens redrawn; the site grabber moved to Tools and batch add to the &quot;+&quot; button of the link bar.</li>
-          <li><strong>The app keeps running when its window is closed</strong>: an icon next to the clock opens it again, and its right-click menu quits. Downloads, the watchlist and the schedule go on meanwhile. Can be turned off in the settings.</li>
-          <li><strong>Start with Windows</strong> (off by default): the app starts next to the clock, without opening its window.</li>
-          <li><strong>Progress on the taskbar button</strong>, and the number of downloads in progress on the icon.</li>
-          </ul>
-          <h3>Fixed</h3>
-          <ul class="ticks">
-          <li>Opening the app a second time shows the one already running, instead of starting a second copy on the same download list.</li>
-          <li>A recording started by a watched channel is listed under the channel's name instead of its link.</li>
-          <li>Escape closes every dialog.</li>
           </ul>
         </div>
       </article>
