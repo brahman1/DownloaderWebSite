@@ -274,6 +274,7 @@ svg { flex: none; }
 
 .grid { display: grid; gap: 16px; margin-top: 32px; }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .card {
   display: flex;
@@ -492,6 +493,34 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .changelog .notes h3 { margin-top: 18px; font-size: 1.0625rem; }
 .changelog .notes p { margin-top: 10px; }
 
+/* Folded content: the rest of the features, the steps of the install help */
+.more-features { margin-top: 16px; }
+.more-features > summary, .steps-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  list-style: none;
+}
+.more-features > summary {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+.more-features > summary:hover, .steps-fold > summary:hover { text-decoration: underline; }
+.more-features > summary::-webkit-details-marker, .steps-fold > summary::-webkit-details-marker { display: none; }
+.more-features > summary::after, .steps-fold > summary::after { content: "+"; font-size: 1.15em; line-height: 1; }
+.more-features[open] > summary::after, .steps-fold[open] > summary::after { content: "−"; }
+.more-features[open] > summary { margin-bottom: 0; }
+.more-features > .grid { margin-top: 16px; }
+.install-help { margin-top: 24px; }
+.install-help .btn { align-self: flex-start; }
+.steps-fold { margin-top: 4px; }
+.steps-fold .steps { margin-top: 12px; }
+
 /* Windows or Mac: the is-mac class is set in <head> on a Mac (and by the download page's #mac-* links) */
 html:not(.is-mac) .only-mac, .is-mac .only-win { display: none !important; }
 .card-os .btn + .btn { margin-top: 8px; }
@@ -509,13 +538,23 @@ html:not(.is-mac) .only-mac, .is-mac .only-win { display: none !important; }
 @media (max-width: 900px) {
   .grid-3, .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose { grid-template-columns: 1fr; }
-  .site-header nav { display: none; }
+  .bar { flex-wrap: wrap; row-gap: 0; }
+  .site-header nav {
+    order: 10;
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 2px 0 10px;
+    scrollbar-width: none;
+  }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-header nav a { white-space: nowrap; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
   body { font-size: 1rem; }
   .container { padding: 0 18px; }
-  .grid-3, .steps-row { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .steps-row { grid-template-columns: 1fr; }
   .hero { padding-top: 48px; }
   .section { padding-top: 64px; }
   .lang summary span { display: none; }

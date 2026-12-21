@@ -53,6 +53,7 @@ const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const svg = (inner, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const logo = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LOGO_PATH}"/></svg>`;
 /** The download button's label: Windows by default, Mac on a Mac (see the is-mac class). */
+const DOWN_ICON = svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18);
 const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span>`;
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
@@ -130,7 +131,7 @@ function header(all, content, key) {
         <summary aria-label="${esc(ui.langMenu)}">${svg('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>', 16)}<span>${esc(content.lang.name)}</span></summary>
         <ul>${languages}</ul>
       </details>
-      <a class="btn btn-primary btn-small" href="${anchor('download')}">${esc(ui.navDownload)}</a>
+      <a class="btn btn-primary btn-small" href="${up}${dirOf(content, 'download')}">${esc(ui.navDownload)}</a>
     </div>
   </header>`;
 }
@@ -192,6 +193,20 @@ const faqSchema = items => ({
   mainEntity: items.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
 });
 
+const FEATURES_SHOWN = 6;
+const featureCard = item => `        <article class="card card-feature">
+          <span class="icon">${svg(ICONS[item.icon])}</span>
+          <h3>${esc(item.h3)}</h3>
+          <p>${esc(item.p)}</p>
+        </article>`;
+
+const foldedSteps = (label, steps) => `<details class="steps-fold">
+            <summary>${esc(label)}</summary>
+            <ol class="steps">
+${steps.map(step => `              <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
+            </ol>
+          </details>`;
+
 function homePage(all, content) {
   const h = content.home;
   const ui = content.ui;
@@ -223,10 +238,13 @@ ${header(all, content, 'home')}
       <h1>${esc(h.h1)}</h1>
       <p class="lead">${esc(h.lead)}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#download">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${ctaLabel(ui)}</a>
-        <a class="btn btn-secondary" href="#features">${esc(h.secondaryCta)}</a>
+        <a class="btn btn-primary only-win" href="${downloadPage}#windows">${DOWN_ICON}${esc(ui.cta)}</a>
+        <a class="btn btn-secondary only-win" href="#features">${esc(h.secondaryCta)}</a>
+        <a class="btn btn-primary only-mac" href="${downloadPage}#mac-arm64">${DOWN_ICON}${esc(h.download.macArm)}</a>
+        <a class="btn btn-secondary only-mac" href="${downloadPage}#mac-x64">${esc(h.download.macIntel)}</a>
       </div>
       <p class="note">${esc(ui.ctaNote)}</p>
+      <p class="note"><a href="#download">${esc(ui.allPlatforms)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)} · <a href="${up}${dirOf(content, 'changelog')}">${esc(ui.changelog)}</a></p>
       ${shot(content, 'downloads', up, ui.shotDownloadsAlt, true)}
       <p class="rename">${esc(h.rename)}</p>
       <ul class="chips" aria-label="${esc(h.platformsLabel)}">
@@ -246,47 +264,6 @@ ${h.engines.items.map(item => `        <div class="card">
           <p>${esc(item.p)}</p>
         </div>`).join('\n')}
       </div>
-    </section>
-
-    <section class="section container" id="uses" aria-labelledby="uses-title">
-      <h2 id="uses-title">${esc(h.audiences.h2)}</h2>
-      <p class="intro">${esc(h.audiences.intro)}</p>
-      <div class="grid grid-3">
-${h.audiences.items.map((item, index) => `        <article class="card card-use">
-          <h3>${esc(item.h3)}</h3>
-          <p>${esc(item.p)}</p>
-          <ul class="ticks">
-${item.points.map(point => `            <li>${esc(point)}</li>`).join('\n')}
-          </ul>
-          <a class="more" href="${up}${dirOf(content, PAGE_KEYS[index])}">${esc(content.pages[PAGE_KEYS[index]].cardTitle)}<span aria-hidden="true"> →</span></a>
-        </article>`).join('\n')}
-      </div>
-    </section>
-
-    <section class="section container" id="features" aria-labelledby="features-title">
-      <h2 id="features-title">${esc(h.features.h2)}</h2>
-      <p class="intro">${esc(h.features.intro)}</p>
-      <div class="grid grid-3">
-${h.features.items.map(item => `        <article class="card card-feature">
-          <span class="icon">${svg(ICONS[item.icon])}</span>
-          <h3>${esc(item.h3)}</h3>
-          <p>${esc(item.p)}</p>
-        </article>`).join('\n')}
-      </div>
-    </section>
-
-    <section class="section container" id="pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title">${esc(h.pricing.h2)}</h2>
-      <p class="intro">${esc(h.pricing.intro)}</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pricing-title">
-        <table class="pricing">
-          <thead><tr>${h.pricing.head.map((cell, index) => (index === 0 ? '<td></td>' : `<th scope="col">${esc(cell)}</th>`)).join('')}</tr></thead>
-          <tbody>
-${h.pricing.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('\n')}
-          </tbody>
-        </table>
-      </div>
-      <p class="note">${esc(h.pricing.note)}</p>
     </section>
 
     <section class="section container" id="download" aria-labelledby="download-title">
@@ -313,25 +290,72 @@ ${h.pricing.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th>
       </div>
       <p class="note"><a href="${up}${dirOf(content, 'changelog')}">${esc(h.download.notes)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)}</p>
 
-      <aside class="callout" aria-labelledby="smartscreen-title">
-        <p class="tag">${esc(h.smartscreen.badge)}</p>
-        <h3 id="smartscreen-title">${esc(h.smartscreen.h3)}</h3>
-        <p>${esc(h.smartscreen.p)}</p>
-        <ol class="steps">
-${h.smartscreen.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
-        </ol>
-      </aside>
-
-      <aside class="callout" id="extension" aria-labelledby="extension-title">
-        <p class="tag">${esc(h.extension.badge)}</p>
-        <h3 id="extension-title">${esc(h.extension.h3)}</h3>
-        <p>${esc(h.extension.p)}</p>
-        <p class="callout-action"><a class="btn btn-primary" href="${EXTENSION}">${esc(h.extension.button)}</a></p>
-        <ol class="steps">
-${h.extension.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
-        </ol>
-      </aside>
+      <div class="grid grid-2 install-help">
+        <aside class="card only-win" aria-labelledby="smartscreen-title">
+          <p class="tag">${esc(h.smartscreen.badge)}</p>
+          <h3 id="smartscreen-title">${esc(h.smartscreen.h3)}</h3>
+          <p>${esc(h.smartscreen.p)}</p>
+          ${foldedSteps(ui.showSteps, h.smartscreen.steps)}
+        </aside>
+        <aside class="card only-mac" aria-labelledby="mac-install-title">
+          <p class="tag">${esc(h.download.mac)}</p>
+          <h3 id="mac-install-title">${esc(content.download.stepsTitle)}</h3>
+          <p>${esc(h.extension.safari)}</p>
+          ${foldedSteps(ui.showSteps, content.download.macSteps)}
+        </aside>
+        <aside class="card" id="extension" aria-labelledby="extension-title">
+          <p class="tag">${esc(h.extension.badge)}</p>
+          <h3 id="extension-title">${esc(h.extension.h3)}</h3>
+          <p>${esc(h.extension.p)}</p>
+          <p><a class="btn btn-secondary" href="${EXTENSION}">${esc(h.extension.button)}</a></p>
+          ${foldedSteps(ui.showSteps, h.extension.steps)}
+        </aside>
+      </div>
     </section>
+
+    <section class="section container" id="uses" aria-labelledby="uses-title">
+      <h2 id="uses-title">${esc(h.audiences.h2)}</h2>
+      <p class="intro">${esc(h.audiences.intro)}</p>
+      <div class="grid grid-3">
+${h.audiences.items.map((item, index) => `        <article class="card card-use">
+          <h3>${esc(item.h3)}</h3>
+          <p>${esc(item.p)}</p>
+          <ul class="ticks">
+${item.points.map(point => `            <li>${esc(point)}</li>`).join('\n')}
+          </ul>
+          <a class="more" href="${up}${dirOf(content, PAGE_KEYS[index])}">${esc(content.pages[PAGE_KEYS[index]].cardTitle)}<span aria-hidden="true"> →</span></a>
+        </article>`).join('\n')}
+      </div>
+    </section>
+
+    <section class="section container" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">${esc(h.features.h2)}</h2>
+      <p class="intro">${esc(h.features.intro)}</p>
+      <div class="grid grid-3">
+${h.features.items.slice(0, FEATURES_SHOWN).map(featureCard).join('\n')}
+      </div>
+      <details class="more-features">
+        <summary>${esc(ui.moreFeatures)}</summary>
+        <div class="grid grid-3">
+${h.features.items.slice(FEATURES_SHOWN).map(featureCard).join('\n')}
+        </div>
+      </details>
+    </section>
+
+    <section class="section container" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">${esc(h.pricing.h2)}</h2>
+      <p class="intro">${esc(h.pricing.intro)}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pricing-title">
+        <table class="pricing">
+          <thead><tr>${h.pricing.head.map((cell, index) => (index === 0 ? '<td></td>' : `<th scope="col">${esc(cell)}</th>`)).join('')}</tr></thead>
+          <tbody>
+${h.pricing.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">${esc(h.pricing.note)}</p>
+    </section>
+
 
 ${faqBlock(h.faq.h2, h.faq.intro, h.faq.items, 'faq')}
   </main>

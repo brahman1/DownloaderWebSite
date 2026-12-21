@@ -48,7 +48,7 @@
         <summary aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Português (Brasil)</span></summary>
         <ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="#download">Baixar</a>
+      <a class="btn btn-primary btn-small" href="../pt-br/baixar/">Baixar</a>
     </div>
   </header>
   <main id="main">
@@ -57,10 +57,13 @@
       <h1>Um gerenciador de downloads para vídeos, lives, arquivos e torrents</h1>
       <p class="lead">Cole qualquer link. O Aval o envia para o motor certo: sites de vídeo, download de arquivos em várias conexões ou torrents. Ele também grava seus canais favoritos assim que entram ao vivo.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span></a>
-        <a class="btn btn-secondary" href="#features">Ver os recursos</a>
+        <a class="btn btn-primary only-win" href="../pt-br/baixar/#windows"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Baixar para Windows</a>
+        <a class="btn btn-secondary only-win" href="#features">Ver os recursos</a>
+        <a class="btn btn-primary only-mac" href="../pt-br/baixar/#mac-arm64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Apple Silicon (M1 ou mais recente)</a>
+        <a class="btn btn-secondary only-mac" href="../pt-br/baixar/#mac-x64">Mac com Intel</a>
       </div>
       <p class="note">Teste Pro de 14 dias, depois grátis · Windows 10 e 11, macOS 12+ · Interface em inglês e francês</p>
+      <p class="note"><a href="#download">Versões para Windows, Mac e Linux</a> · Versão 1.7.0 · <a href="../pt-br/novidades/">Novidades</a></p>
       <picture class="shot">
         <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/img/aval-downloads-en-dark.webp">
         <source media="(prefers-color-scheme: dark)" srcset="../assets/img/aval-downloads-en-dark.png">
@@ -100,6 +103,74 @@
           <h3>Torrents e Metalink</h3>
           <p>Links magnet, arquivos .torrent e .metalink, com escolha dos arquivos que você quer manter.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section container" id="download" aria-labelledby="download-title">
+      <h2 id="download-title">Baixar o Aval</h2>
+      <p class="intro">Tudo fica liberado por 14 dias. Depois o Aval continua grátis, com limites, e uma licença libera tudo.</p>
+      <div class="grid grid-3">
+        <div class="card card-os">
+          <h3>Windows</h3>
+          <p>Windows 10 e 11 (64 bits)</p>
+          <a class="btn btn-primary" href="../pt-br/baixar/#windows">Baixar para Windows (.exe)</a>
+        </div>
+        <div class="card card-os">
+          <h3>macOS</h3>
+          <p>macOS 12 ou mais recente</p>
+          <a class="btn btn-primary" href="../pt-br/baixar/#mac-arm64">Apple Silicon (M1 ou mais recente)</a>
+          <a class="btn btn-secondary" href="../pt-br/baixar/#mac-x64">Mac com Intel</a>
+          <p class="small">Na dúvida? Menu Apple &gt; Sobre este Mac: &quot;Chip Apple M…&quot; é Apple Silicon, &quot;Processador Intel&quot; é Intel.</p>
+        </div>
+        <div class="card card-os is-soon">
+          <h3>Linux</h3>
+          <p>Ubuntu, Debian, Fedora, Arch</p>
+          <span class="btn btn-disabled">Em breve</span>
+        </div>
+      </div>
+      <p class="note"><a href="../pt-br/novidades/">Novidades, versão e SHA-256</a> · Versão 1.7.0</p>
+
+      <div class="grid grid-2 install-help">
+        <aside class="card only-win" aria-labelledby="smartscreen-title">
+          <p class="tag">Primeira instalação no Windows</p>
+          <h3 id="smartscreen-title">Apareceu “O Windows protegeu o computador”?</h3>
+          <p>O Aval é um app independente que o Windows SmartScreen ainda não conhece bem, por isso o Windows mostra um aviso azul na primeira vez que você executa o instalador. Isso é comum com softwares independentes novos.</p>
+          <details class="steps-fold">
+            <summary>Ver os passos</summary>
+            <ol class="steps">
+              <li><strong>Clique em “Mais informações”</strong><span>O link logo abaixo do texto da janela azul.</span></li>
+              <li><strong>Clique em “Executar assim mesmo”</strong><span>O botão aparece no canto inferior direito e inicia a instalação.</span></li>
+              <li><strong>Baixe somente por aqui</strong><span>Use os links deste site: eles levam ao instalador oficial, com o SHA-256 publicado na página “Novidades”.</span></li>
+            </ol>
+          </details>
+        </aside>
+        <aside class="card only-mac" aria-labelledby="mac-install-title">
+          <p class="tag">macOS</p>
+          <h3 id="mac-install-title">Instale o Aval em três passos</h3>
+          <p>No Mac, a extensão do Safari vem com o Aval: ative-a em Safari &gt; Ajustes &gt; Extensões.</p>
+          <details class="steps-fold">
+            <summary>Ver os passos</summary>
+            <ol class="steps">
+              <li><strong>Abra o arquivo .dmg</strong><span>Pelos downloads do navegador ou pela sua pasta Downloads.</span></li>
+              <li><strong>Arraste o Aval para Aplicativos</strong><span>Depois abra o Aval em Aplicativos ou no Launchpad.</span></li>
+              <li><strong>Ative a extensão do Safari</strong><span>Opcional: Safari &gt; Ajustes &gt; Extensões, marque Aval. Ela envia os links para o app e compartilha o seu login em um site com a sua permissão.</span></li>
+            </ol>
+          </details>
+        </aside>
+        <aside class="card" id="extension" aria-labelledby="extension-title">
+          <p class="tag">Extensão do navegador</p>
+          <h3 id="extension-title">Adicione o botão do Aval ao Chrome, Edge ou Brave</h3>
+          <p>A extensão adiciona um botão de download em vídeos e imagens e envia ao Aval os downloads do seu navegador. Ela se conecta sozinha ao app, sem código. Enquanto não chega à Chrome Web Store, você pode instalá-la manualmente em um minuto.</p>
+          <p><a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Extension.zip">Baixar a extensão (.zip)</a></p>
+          <details class="steps-fold">
+            <summary>Ver os passos</summary>
+            <ol class="steps">
+              <li><strong>Descompacte o arquivo</strong><span>Guarde a pasta &quot;Aval-extension&quot; em um lugar onde ela vai ficar, por exemplo em Documentos: o navegador a carrega de lá.</span></li>
+              <li><strong>Abra a página de extensões</strong><span>Digite chrome://extensions na barra de endereço (edge://extensions no Edge) e ative o &quot;Modo do desenvolvedor&quot; no canto superior direito.</span></li>
+              <li><strong>Clique em &quot;Carregar sem compactação&quot;</strong><span>Escolha a pasta &quot;Aval-extension&quot;. Com o Aval aberto, a extensão se conecta sozinha.</span></li>
+            </ol>
+          </details>
+        </aside>
       </div>
     </section>
 
@@ -174,6 +245,10 @@
           <h3>Extensão para o navegador</h3>
           <p>Para Chrome, Edge e Brave. Um botão de download em vídeos e imagens, os downloads do navegador enviados ao Aval e o seu login em um site compartilhado com a sua permissão quando um link exige uma conta. Ela se conecta sozinha ao app.</p>
         </article>
+      </div>
+      <details class="more-features">
+        <summary>Ver todos os recursos</summary>
+        <div class="grid grid-3">
         <article class="card card-feature">
           <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h6"/></svg></span>
           <h3>Uma fila que você controla</h3>
@@ -219,7 +294,8 @@
           <h3>Temas claro e escuro</h3>
           <p>A interface segue o tema claro ou escuro do sistema ou o que você escolher. A janela também se adapta a telas pequenas.</p>
         </article>
-      </div>
+        </div>
+      </details>
     </section>
 
     <section class="section container" id="pricing" aria-labelledby="pricing-title">
@@ -242,53 +318,6 @@
       <p class="note">O Aval Pro é comprado no app, na janela “Licence” (Licença). A licença é verificada on-line de vez em quando e continua funcionando off-line por 7 dias.</p>
     </section>
 
-    <section class="section container" id="download" aria-labelledby="download-title">
-      <h2 id="download-title">Baixar o Aval</h2>
-      <p class="intro">Tudo fica liberado por 14 dias. Depois o Aval continua grátis, com limites, e uma licença libera tudo.</p>
-      <div class="grid grid-3">
-        <div class="card card-os">
-          <h3>Windows</h3>
-          <p>Windows 10 e 11 (64 bits)</p>
-          <a class="btn btn-primary" href="../pt-br/baixar/#windows">Baixar para Windows (.exe)</a>
-        </div>
-        <div class="card card-os">
-          <h3>macOS</h3>
-          <p>macOS 12 ou mais recente</p>
-          <a class="btn btn-primary" href="../pt-br/baixar/#mac-arm64">Apple Silicon (M1 ou mais recente)</a>
-          <a class="btn btn-secondary" href="../pt-br/baixar/#mac-x64">Mac com Intel</a>
-          <p class="small">Na dúvida? Menu Apple &gt; Sobre este Mac: &quot;Chip Apple M…&quot; é Apple Silicon, &quot;Processador Intel&quot; é Intel.</p>
-        </div>
-        <div class="card card-os is-soon">
-          <h3>Linux</h3>
-          <p>Ubuntu, Debian, Fedora, Arch</p>
-          <span class="btn btn-disabled">Em breve</span>
-        </div>
-      </div>
-      <p class="note"><a href="../pt-br/novidades/">Novidades, versão e SHA-256</a> · Versão 1.7.0</p>
-
-      <aside class="callout" aria-labelledby="smartscreen-title">
-        <p class="tag">Primeira instalação no Windows</p>
-        <h3 id="smartscreen-title">Apareceu “O Windows protegeu o computador”?</h3>
-        <p>O Aval é um app independente que o Windows SmartScreen ainda não conhece bem, por isso o Windows mostra um aviso azul na primeira vez que você executa o instalador. Isso é comum com softwares independentes novos.</p>
-        <ol class="steps">
-          <li><strong>Clique em “Mais informações”</strong><span>O link logo abaixo do texto da janela azul.</span></li>
-          <li><strong>Clique em “Executar assim mesmo”</strong><span>O botão aparece no canto inferior direito e inicia a instalação.</span></li>
-          <li><strong>Baixe somente por aqui</strong><span>Use os links deste site: eles levam ao instalador oficial, com o SHA-256 publicado na página “Novidades”.</span></li>
-        </ol>
-      </aside>
-
-      <aside class="callout" id="extension" aria-labelledby="extension-title">
-        <p class="tag">Extensão do navegador</p>
-        <h3 id="extension-title">Adicione o botão do Aval ao Chrome, Edge ou Brave</h3>
-        <p>A extensão adiciona um botão de download em vídeos e imagens e envia ao Aval os downloads do seu navegador. Ela se conecta sozinha ao app, sem código. Enquanto não chega à Chrome Web Store, você pode instalá-la manualmente em um minuto.</p>
-        <p class="callout-action"><a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Extension.zip">Baixar a extensão (.zip)</a></p>
-        <ol class="steps">
-          <li><strong>Descompacte o arquivo</strong><span>Guarde a pasta &quot;Aval-extension&quot; em um lugar onde ela vai ficar, por exemplo em Documentos: o navegador a carrega de lá.</span></li>
-          <li><strong>Abra a página de extensões</strong><span>Digite chrome://extensions na barra de endereço (edge://extensions no Edge) e ative o &quot;Modo do desenvolvedor&quot; no canto superior direito.</span></li>
-          <li><strong>Clique em &quot;Carregar sem compactação&quot;</strong><span>Escolha a pasta &quot;Aval-extension&quot;. Com o Aval aberto, a extensão se conecta sozinha.</span></li>
-        </ol>
-      </aside>
-    </section>
 
     <section class="section container" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Perguntas frequentes</h2>
