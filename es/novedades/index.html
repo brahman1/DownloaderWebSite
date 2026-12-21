@@ -54,21 +54,21 @@
       <h1>Novedades de Aval</h1>
       <p class="lead">Aval se actualiza solo: te avisa cuando sale una nueva versión. Esto es lo que trajo cada versión.</p>
       <div class="callout checksum">
-        <p class="tag">Última versión · 1.7.4</p>
+        <p class="tag">Última versión · 1.7.5</p>
         <p><strong>SHA-256 de Aval_Setup.exe</strong></p>
-        <p><code class="hash">e2f54e5d26cdf4d57fe0d4b3d7db8da5439a09d24d3bfc79a5d0b95c2a18c44a</code></p>
+        <p><code class="hash">b0aaf68ff94a87b8bb31ec9de1a61e3b8b32b640929ebc97c9150953cb28a3d3</code></p>
         <p class="small">Para comprobar tu archivo, abre PowerShell en tu carpeta Descargas y escribe: Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 de las imágenes de disco para Mac</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">54d8d3713768998d0fa1b0384dae95cbee524f45e3770a7e3fd1e2a7b642ce43</code></p>
+        <p><code class="hash">311b654acce768fcdb622f702ed2d434bba661603e621d7b847c5e57b78a5c69</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">440a9be9f97f0e6dbd6f14a833326f759536a8c672e1c7c486cb359c9bcdc7a7</code></p>
+        <p><code class="hash">1c28ddf24f6d780fa4f300ef3aebd0d063c1a75923b21b6a2bc731bf41bc818c</code></p>
         <p class="small">En Mac, abre Terminal en tu carpeta Descargas y escribe: shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 de los paquetes para Linux</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">d8c0c12c6a9ff2a2aa8e66080c06e5be12270bc17e37261255268a5a68024bdb</code></p>
+        <p><code class="hash">3caa36e136c91201c035b73757bdf918cb7c5c015319470cb2bfd53e80ccaf6e</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">d3a35507bbfd167442bc0f44350b1adc28a0da28c0f69d71997ef5580a18abdc</code></p>
+        <p><code class="hash">dc48b4bcf983ab811d3c6ef8f5b5d6418b034bc63793ba10bb0ae77145650753</code></p>
         <p class="small">En una terminal, en tu carpeta Descargas: sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a></p>
@@ -77,6 +77,19 @@
 
     <section class="section container prose changelog" lang="en">
       <p class="note" lang="es">Las notas de versión están en inglés.</p>
+      <article class="block" id="v1-7-5">
+        <h2>1.7.5 <span class="date">21 de diciembre de 2026</span></h2>
+        <div class="notes">
+          <h3>Fixed</h3>
+          <ul class="ticks">
+          <li>Mac: Aval was slow to analyze links and check channels, because macOS scanned yt-dlp, the download engine, each time it started. yt-dlp now starts in under a second instead of 10 to 40 seconds, and links are analyzed again while your channels are watched.</li>
+          </ul>
+          <h3>Security</h3>
+          <ul class="ticks">
+          <li>The version of yt-dlp shipped with Aval is checked against yt-dlp's official checksum when Aval is built, on Windows, Mac and Linux. On Mac, its updates are checked the same way before they are used.</li>
+          </ul>
+        </div>
+      </article>
       <article class="block" id="v1-7-4">
         <h2>1.7.4 <span class="date">21 de diciembre de 2026</span></h2>
         <div class="notes">
@@ -212,26 +225,6 @@
           <h3>Changed</h3>
           <ul class="ticks">
           <li>The bundled browser extension (3.2.1) has its icon, and its name and description in five languages.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-6-1">
-        <h2>1.6.1 <span class="date">20 de diciembre de 2026</span></h2>
-        <div class="notes">
-          <h3>New</h3>
-          <ul class="ticks">
-          <li><strong>14-day Pro trial</strong>: everything is unlocked for the first 14 days, with no key and no account.</li>
-          <li><strong>Free version without a download count</strong>: the limit of 10 downloads is gone, and free live recordings are no longer cut after 30 minutes. After the trial the free version keeps working with these limits: up to 1080p, 2 downloads at a time, 1 live recording at a time, 1 channel recorded automatically. MP3 extraction and video without sound are now free.</li>
-          <li><strong>Aval Pro</strong>: original quality with a new &quot;Max&quot; choice (4K and beyond), 10 downloads at a time, unlimited lives and channels, Twitch-ready mode, batch add, site grabber and scheduled hours. One paid version only; Elite keys keep working.</li>
-          <li><strong>A licence is tied to your PCs</strong>: a key works on the number of PCs it was sold for, and &quot;Remove the licence from this PC&quot; (click the version, bottom left) frees a place to move it to another computer.</li>
-          <li><strong>The browser extension comes with the app</strong>: Settings &gt; Browser extension shows how to add it to Chrome, Edge or Brave in a minute. It updates with the app.</li>
-          </ul>
-          <h3>Security</h3>
-          <ul class="ticks">
-          <li>A text that is not a link is refused before it reaches the download engines.</li>
-          <li>The window only runs the app's own code, loads nothing from the network but thumbnails, and cannot be led to another page.</li>
-          <li>The update installer is checked again right before it is run.</li>
-          <li>Electron 45 (the previous version no longer received security fixes); two unused components removed.</li>
           </ul>
         </div>
       </article>
