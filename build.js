@@ -10,6 +10,8 @@ const ROOT = __dirname;
 const BASE = 'https://avaldownloader.com/';
 const RELEASES = 'https://github.com/brahman1/DownloaderWebSite/releases/latest';
 const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
+/** Manual install of the browser extension, until it is listed on the stores. */
+const EXTENSION = `${RELEASES}/download/Aval_Extension.zip`;
 /** First language is the default one, served at the root. */
 const ORDER = ['en', 'fr', 'de', 'es', 'pt-br'];
 const PAGE_KEYS = ['twitch', 'live', 'idm'];
@@ -273,6 +275,16 @@ ${h.features.items.map(item => `        <article class="card card-feature">
         <p>${esc(h.smartscreen.p)}</p>
         <ol class="steps">
 ${h.smartscreen.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
+        </ol>
+      </aside>
+
+      <aside class="callout" id="extension" aria-labelledby="extension-title">
+        <p class="tag">${esc(h.extension.badge)}</p>
+        <h3 id="extension-title">${esc(h.extension.h3)}</h3>
+        <p>${esc(h.extension.p)}</p>
+        <p class="callout-action"><a class="btn btn-primary" href="${EXTENSION}">${esc(h.extension.button)}</a></p>
+        <ol class="steps">
+${h.extension.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
         </ol>
       </aside>
     </section>

@@ -106,6 +106,17 @@
         { "t": "Baixe somente por aqui", "d": "Use os links desta página: eles levam às versões oficiais no GitHub." }
       ]
     },
+    "extension": {
+      "badge": "Extensão do navegador",
+      "h3": "Adicione o botão do Aval ao Chrome, Edge ou Brave",
+      "p": "A extensão adiciona um botão de download em vídeos e imagens e envia ao Aval os downloads do seu navegador. Ela se conecta sozinha ao app, sem código. Enquanto não chega à Chrome Web Store, você pode instalá-la manualmente em um minuto.",
+      "button": "Baixar a extensão (.zip)",
+      "steps": [
+        { "t": "Descompacte o arquivo", "d": "Guarde a pasta \"Aval-extension\" em um lugar onde ela vai ficar, por exemplo em Documentos: o navegador a carrega de lá." },
+        { "t": "Abra a página de extensões", "d": "Digite chrome://extensions na barra de endereço (edge://extensions no Edge) e ative o \"Modo do desenvolvedor\" no canto superior direito." },
+        { "t": "Clique em \"Carregar sem compactação\"", "d": "Escolha a pasta \"Aval-extension\". Com o Aval aberto, a extensão se conecta sozinha." }
+      ]
+    },
     "faq": {
       "h2": "Perguntas frequentes",
       "intro": "Respostas curtas para as dúvidas mais comuns.",

@@ -491,3 +491,4 @@ tbody td:nth-child(2) { color: var(--ink); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+.callout-action { margin-top: 16px; }

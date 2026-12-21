@@ -106,6 +106,17 @@
         { "t": "Lade nur von hier herunter", "d": "Nutze die Links auf dieser Seite: Sie führen zu den offiziellen Releases auf GitHub." }
       ]
     },
+    "extension": {
+      "badge": "Browser-Erweiterung",
+      "h3": "Den Aval-Button zu Chrome, Edge oder Brave hinzufügen",
+      "p": "Die Erweiterung fügt Videos und Bildern einen Download-Button hinzu und übergibt die Downloads Ihres Browsers an Aval. Sie verbindet sich selbst mit der App, ohne Code. Bis sie im Chrome Web Store erscheint, können Sie sie in einer Minute von Hand installieren.",
+      "button": "Erweiterung herunterladen (.zip)",
+      "steps": [
+        { "t": "Datei entpacken", "d": "Legen Sie den Ordner „Aval-extension“ an einen festen Ort, zum Beispiel in Dokumente: Der Browser lädt ihn von dort." },
+        { "t": "Erweiterungsseite öffnen", "d": "Geben Sie chrome://extensions in die Adressleiste ein (edge://extensions in Edge) und aktivieren Sie oben rechts den „Entwicklermodus“." },
+        { "t": "„Entpackte Erweiterung laden“ klicken", "d": "Wählen Sie den Ordner „Aval-extension“. Ist Aval geöffnet, verbindet sich die Erweiterung von selbst." }
+      ]
+    },
     "faq": {
       "h2": "Häufig gestellte Fragen",
       "intro": "Kurze Antworten auf die häufigsten Fragen.",
