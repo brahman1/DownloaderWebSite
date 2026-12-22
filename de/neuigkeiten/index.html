@@ -27,59 +27,106 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
 
+  <script src="../../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../../de/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Hauptnavigation">
+      <nav class="nav" aria-label="Hauptnavigation">
         <a href="../../de/#uses">Anwendungsfälle</a>
         <a href="../../de/#features">Funktionen</a>
         <a href="../../de/#pricing">Preise</a>
-        <a href="../../de/#faq">FAQ</a>
+        <a href="../../de/#faq">Hilfe</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Sprache"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Deutsch</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Sprache : </span><span class="lang-name">Deutsch</span><span class="lang-code" aria-hidden="true">DE</span></summary>
         <ul><li><a href="../../changelog/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/nouveautes/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/neuigkeiten/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../es/novedades/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/novidades/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../../de/herunterladen/">Download</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../../de/herunterladen/">Download</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menü</span></summary>
+        <nav aria-label="Menü">
+        <a href="../../de/#uses">Anwendungsfälle</a>
+        <a href="../../de/#features">Funktionen</a>
+        <a href="../../de/#pricing">Preise</a>
+        <a href="../../de/#faq">Hilfe</a>
+        <a class="menu-download" href="../../de/herunterladen/">Download</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
+    <section class="page-head container">
       <h1>Neuigkeiten in Aval</h1>
       <p class="lead">Aval aktualisiert sich selbst: Es sagt dir Bescheid, wenn eine neue Version erscheint. Hier steht, was jede Version gebracht hat.</p>
-      <div class="callout checksum" id="checksum">
-        <p class="tag">Neueste Version · 1.7.7</p>
-        <p><strong>SHA-256 von Aval_Setup.exe</strong></p>
-        <p><code class="hash">606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024</code></p>
-        <p class="small">Um deine Datei zu prüfen, öffne PowerShell in deinem Ordner „Downloads“ und gib ein: Get-FileHash Aval_Setup.exe</p>
-        <p><strong>SHA-256 der Mac-Disk-Images</strong></p>
-        <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3</code></p>
-        <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470</code></p>
-        <p class="small">Öffne auf dem Mac das Terminal in deinem Download-Ordner und gib ein: shasum -a 256 Aval_macOS_arm64.dmg</p>
-        <p><strong>SHA-256 der Linux-Pakete</strong></p>
-        <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e</code></p>
-        <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376</code></p>
-        <p class="small">Im Terminal, in deinem Download-Ordner: sha256sum Aval_Linux_x86_64.AppImage</p>
+    </section>
 
-        <p class="callout-action"><a class="btn btn-primary" href="../../de/herunterladen/"><span class="only-win">Für Windows herunterladen</span><span class="only-mac">Für Mac herunterladen</span><span class="only-linux">Für Linux herunterladen</span></a></p>
+    <section class="container">
+      <div class="checksum" id="checksum">
+        <p class="tag">Neueste Version</p>
+        <h2 class="h3">Version 1.7.7 <time class="date" datetime="2026-12-22">22. Dezember 2026</time></h2>
+        <p>Die Installationsprogramme dieser Version und ihr SHA-256, damit du prüfen kannst, ob deine Datei die offizielle ist.</p>
+        <table class="files" role="table">
+          <thead role="rowgroup" class="sr-only"><tr role="row"><th scope="col" role="columnheader">Datei</th><th scope="col" role="columnheader">SHA-256</th></tr></thead>
+          <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Setup.exe</span><span class="file-for">Windows 10 und 11 (64 Bit)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-windows"><code class="hash"><span>606d3d01</span><wbr><span>cb49dafe</span><wbr><span>5e04474e</span><wbr><span>4023e990</span><wbr><span>0cf70fa2</span><wbr><span>6df4c21e</span><wbr><span>74fd1dd7</span><wbr><span>0b612024</span></code></span> <button type="button" class="copy" data-copy="606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-windows" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_Setup.exe</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_arm64.dmg</span><span class="file-for">macOS · Apple Silicon (ab M1)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-mac-arm64"><code class="hash"><span>5383bdb2</span><wbr><span>e26963ab</span><wbr><span>7e43198e</span><wbr><span>6bd4d0d8</span><wbr><span>a73735b0</span><wbr><span>87c64610</span><wbr><span>4e4babae</span><wbr><span>29472bc3</span></code></span> <button type="button" class="copy" data-copy="5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-mac-arm64" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_macOS_arm64.dmg</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_x64.dmg</span><span class="file-for">macOS · Mac mit Intel</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-mac-x64"><code class="hash"><span>cf53fb7c</span><wbr><span>4fb887f6</span><wbr><span>cf955f02</span><wbr><span>e45c2ef4</span><wbr><span>5d3c3d65</span><wbr><span>e7c20a55</span><wbr><span>6c47392e</span><wbr><span>de6e0470</span></code></span> <button type="button" class="copy" data-copy="cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-mac-x64" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_macOS_x64.dmg</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_x86_64.AppImage</span><span class="file-for">Linux · AppImage (alle Distributionen)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-linux-appimage"><code class="hash"><span>b72de10e</span><wbr><span>12de44f6</span><wbr><span>d36af4ab</span><wbr><span>52da2e80</span><wbr><span>00c8206a</span><wbr><span>b3ec4a54</span><wbr><span>a01de5d8</span><wbr><span>3354742e</span></code></span> <button type="button" class="copy" data-copy="b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-linux-appimage" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_Linux_x86_64.AppImage</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_amd64.deb</span><span class="file-for">Linux · .deb (Ubuntu, Debian, Mint)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-linux-deb"><code class="hash"><span>32ee5958</span><wbr><span>dc291a33</span><wbr><span>96bbd7c3</span><wbr><span>1866c713</span><wbr><span>427fd54a</span><wbr><span>a4e875bd</span><wbr><span>27c561db</span><wbr><span>7d1fe376</span></code></span> <button type="button" class="copy" data-copy="32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-linux-deb" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_Linux_amd64.deb</span></button></td>
+          </tr>
+          </tbody>
+        </table>
+        <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+        <ul class="check-how small">
+          <li>Um deine Datei zu prüfen, öffne PowerShell in deinem Ordner „Downloads“ und gib ein: Get-FileHash Aval_Setup.exe</li>
+          <li>Öffne auf dem Mac das Terminal in deinem Download-Ordner und gib ein: shasum -a 256 Aval_macOS_arm64.dmg</li>
+          <li>Im Terminal, in deinem Download-Ordner: sha256sum Aval_Linux_x86_64.AppImage</li>
+        </ul>
+        <p class="callout-action"><a class="btn btn-primary" href="../../de/herunterladen/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Für Windows herunterladen</span><span class="only-mac">Für Mac herunterladen</span><span class="only-linux">Für Linux herunterladen</span><span class="only-mobile">Desktop-Versionen ansehen</span></a></p>
       </div>
     </section>
 
-    <section class="section container prose changelog" lang="en">
-      <p class="note" lang="de">Die Versionshinweise unten sind auf Englisch.</p>
-      <article class="block" id="v1-7-7">
-        <h2>1.7.7 <span class="date">22. Dezember 2026</span></h2>
-        <div class="notes">
+    <section class="section container changelog">
+      <nav class="versions" aria-label="Versionen">
+        <h2 class="h-small">Versionen</h2>
+        <ol>
+          <li><a href="#v1-7-7">1.7.7</a></li>
+          <li><a href="#v1-7-6">1.7.6</a></li>
+          <li><a href="#v1-7-5">1.7.5</a></li>
+          <li><a href="#v1-7-4">1.7.4</a></li>
+          <li><a href="#v1-7-3">1.7.3</a></li>
+          <li><a href="#v1-7-2">1.7.2</a></li>
+          <li><a href="#v1-7-1">1.7.1</a></li>
+          <li><a href="#v1-7-0">1.7.0</a></li>
+          <li><a href="#v1-6-5">1.6.5</a></li>
+          <li><a href="#v1-6-4">1.6.4</a></li>
+        </ol>
+      </nav>
+      <div class="notes-col" lang="en">
+        <p class="note" lang="de">Die Versionshinweise unten sind auf Englisch.</p>
+        <article class="block" id="v1-7-7">
+          <h2>1.7.7 <time class="date" datetime="2026-12-22" lang="de">22. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>Security</h3>
           <ul class="ticks">
           <li>Downloaded files now carry Windows' and macOS' &quot;downloaded from the internet&quot; mark, so the system checks a downloaded program before it runs. Opening a program or a shortcut from Aval asks first.</li>
@@ -122,20 +169,20 @@
           <li>Chrome, Brave and Edge no longer open their own &quot;Save as&quot; box for a download that Aval takes over: there is one question, in Aval. If you answer no within a few seconds, the browser goes on with the download itself.</li>
           </ul>
           <p>Extension 3.5.0: it comes with the app. Restart your browser (or reload the extension) after updating Aval.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-7-6">
-        <h2>1.7.6 <span class="date">22. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-6">
+          <h2>1.7.6 <time class="date" datetime="2026-12-22" lang="de">22. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>Changed</h3>
           <ul class="ticks">
           <li>The Aval extension for Microsoft Edge and Firefox, now sent to their add-on stores, links to the app by itself, like the Chrome one: no pairing code to type.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-5">
-        <h2>1.7.5 <span class="date">21. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-5">
+          <h2>1.7.5 <time class="date" datetime="2026-12-21" lang="de">21. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>Fixed</h3>
           <ul class="ticks">
           <li>Mac: Aval was slow to analyze links and check channels, because macOS scanned yt-dlp, the download engine, each time it started. yt-dlp now starts in under a second instead of 10 to 40 seconds, and links are analyzed again while your channels are watched.</li>
@@ -144,11 +191,11 @@
           <ul class="ticks">
           <li>The version of yt-dlp shipped with Aval is checked against yt-dlp's official checksum when Aval is built, on Windows, Mac and Linux. On Mac, its updates are checked the same way before they are used.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-4">
-        <h2>1.7.4 <span class="date">21. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-4">
+          <h2>1.7.4 <time class="date" datetime="2026-12-21" lang="de">21. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>Security</h3>
           <ul class="ticks">
           <li>Closed several ways to use Aval Pro features without a licence. The free version's limits now hold everywhere: Twitch-ready mode, one live at a time, 1080p, and adding many links at once.</li>
@@ -163,20 +210,20 @@
           <ul class="ticks">
           <li>&quot;Watch the clipboard&quot; offered nothing when you copied a link: it works again.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-3">
-        <h2>1.7.3 <span class="date">21. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-3">
+          <h2>1.7.3 <time class="date" datetime="2026-12-21" lang="de">21. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>Fixed</h3>
           <ul class="ticks">
           <li>&quot;Buy Aval Pro&quot; led to a page that no longer exists. It now opens avaldownloader.com/buy, which leads to the Aval Pro page.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-2">
-        <h2>1.7.2 <span class="date">21. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-2">
+          <h2>1.7.2 <time class="date" datetime="2026-12-21" lang="de">21. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>New</h3>
           <ul class="ticks">
           <li><strong>Aval Pro is now on sale.</strong> &quot;Buy Aval Pro&quot; opens the Aval Pro page, with two choices: 1 year (19 €) or lifetime (39 €), for 2 PCs. Your licence key arrives right after purchase, by email and on the confirmation page: paste it in Aval, under &quot;Enter your licence&quot;.</li>
@@ -189,11 +236,11 @@
           <ul class="ticks">
           <li>Only keys bought for Aval Pro unlock Pro. A refunded purchase stops unlocking it, and a 1-year licence ends one year after purchase, even offline.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-1">
-        <h2>1.7.1 <span class="date">21. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-1">
+          <h2>1.7.1 <time class="date" datetime="2026-12-21" lang="de">21. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>New</h3>
           <ul class="ticks">
           <li><strong>Aval for Linux</strong> (64-bit): an AppImage that runs on every distribution and updates itself, and a .deb for Ubuntu, Debian and Mint. Everything is included (ffmpeg, aria2, yt-dlp): nothing else to install. Aval can start with your session, stays in the notification area, and the browser extension links to it by itself, as on Windows and Mac.</li>
@@ -205,11 +252,11 @@
           <li>The extension installed from the Chrome Web Store links to the app by itself too, like the copy installed by hand.</li>
           <li>The app's links lead to the new website address, avaldownloader.com.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-0">
-        <h2>1.7.0 <span class="date">21. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-0">
+          <h2>1.7.0 <time class="date" datetime="2026-12-21" lang="de">21. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>New</h3>
           <ul class="ticks">
           <li><strong>The browser extension links to the app by itself</strong>: no pairing code to type any more. The app declares itself to Chrome, Edge, Brave and Firefox (for your Windows account only, no administrator rights), and the extension finds it.</li>
@@ -225,11 +272,11 @@
           <li>The app and the extension's relay prove to each other that they share a secret, without ever sending it, and only Aval's own extensions are accepted.</li>
           </ul>
           <p>Extension 3.4.0: update it in your browser (reload it from the folder shown in the app, or from the store once published). It asks for one new permission, to talk to the Aval app.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-6-5">
-        <h2>1.6.5 <span class="date">21. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-6-5">
+          <h2>1.6.5 <time class="date" datetime="2026-12-21" lang="de">21. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>New</h3>
           <ul class="ticks">
           <li><strong>The browser extension (3.3.0) offers a download on what you point at</strong>: a video thumbnail (YouTube home and channel pages) sends that video, a video in a feed (X, Instagram, Facebook) sends its post, without opening it first.</li>
@@ -244,11 +291,11 @@
           <li>cookies.txt files are now under &quot;Other methods (advanced)&quot; where the app offers its own sign-in.</li>
           </ul>
           <p>To get the new extension, update it in your browser: reload it from the folder shown in the app, or wait for the Chrome Web Store update.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-6-4">
-        <h2>1.6.4 <span class="date">20. Dezember 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-6-4">
+          <h2>1.6.4 <time class="date" datetime="2026-12-20" lang="de">20. Dezember 2026</time></h2>
+          <div class="notes">
           <h3>New</h3>
           <ul class="ticks">
           <li><strong>Sign in from the app to Kick, Instagram, Facebook, TikTok and X (Twitter)</strong>, besides Twitch and YouTube (Settings &gt; Accounts, or from the error shown under a link). You sign in on the site's own page; the app never sees your password.</li>
@@ -258,8 +305,9 @@
           <ul class="ticks">
           <li>When a link needs an account, the error offers to sign in from the app, then Firefox if it is installed, then a cookies.txt file. Chrome, Edge and Brave are no longer offered: they no longer let other apps read their cookies.</li>
           </ul>
-        </div>
-      </article>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -268,8 +316,9 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 und 11 · macOS 12 oder neuer · Linux (64-Bit)</p>
+          <p><a href="../../de/neuigkeiten/">Version 1.7.7</a> · <time datetime="2026-12-22">22. Dezember 2026</time></p>
         </div>
-        <nav aria-label="Anleitungen nach Website"><ul><li><a href="../../de/twitch-vod-herunterladen/">Twitch-VODs herunterladen</a></li><li><a href="../../de/livestreams-aufnehmen/">Livestreams automatisch aufnehmen</a></li><li><a href="../../de/idm-alternative/">Eine Alternative zu IDM</a></li><li><a href="../../de/youtube-video-herunterladen/">YouTube-Videos herunterladen</a></li><li><a href="../../de/kick-vod-herunterladen/">Kick-VODs herunterladen</a></li><li><a href="../../de/tiktok-instagram-x-video-herunterladen/">Videos aus sozialen Netzwerken herunterladen</a></li></ul></nav>
+        <nav aria-label="Anleitungen"><ul><li><a href="../../de/twitch-vod-herunterladen/">Twitch-VODs herunterladen</a></li><li><a href="../../de/livestreams-aufnehmen/">Livestreams automatisch aufnehmen</a></li><li><a href="../../de/idm-alternative/">Eine Alternative zu IDM</a></li><li><a href="../../de/youtube-video-herunterladen/">YouTube-Videos herunterladen</a></li><li><a href="../../de/kick-vod-herunterladen/">Kick-VODs herunterladen</a></li><li><a href="../../de/tiktok-instagram-x-video-herunterladen/">Videos aus sozialen Netzwerken herunterladen</a></li></ul></nav>
         <ul><li><a href="../../de/herunterladen/">Download</a></li><li><a href="../../de/neuigkeiten/">Neuigkeiten</a></li><li><a href="../../privacy.html">Datenschutz</a></li></ul>
         <ul class="footer-langs"><li><a href="../../changelog/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/nouveautes/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/neuigkeiten/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/novedades/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/novidades/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>

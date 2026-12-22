@@ -2,7 +2,7 @@
 // pages, a download page and a "what's new" page, with their SEO tags, the links between
 // languages and the sitemap; plus a 404 page.
 // content/changelog.md is a copy of the app's CHANGELOG.md, content/releases.json lists the
-// published versions (the first one is the latest, with the SHA-256 of its installer).
+// published versions (the first one is the latest, with the SHA-256 of its installers).
 // Run: node build.js   (then: node check.js)
 // The generated .html files are committed: GitHub Pages serves the repository as it is.
 'use strict';
@@ -24,20 +24,37 @@ const ORDER = ['en', 'fr', 'de', 'es', 'pt-br'];
 const PAGE_KEYS = ['twitch', 'live', 'idm', 'youtube', 'kick', 'social'];
 /** Pages that are not use-case pages; download is not indexed (it starts the download). */
 const EXTRA_KEYS = ['download', 'changelog'];
-/** Use-case page of each home "platforms" chip, in the same order (null: no page). */
-const CHIP_PAGES = ['twitch', 'youtube', 'kick', 'social', 'social', 'social', 'social', 'social', null];
 const RELEASES_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'releases.json'), 'utf8'));
 const LATEST = RELEASES_DATA[0];
 /** The app speaks English and French: other languages show the English screenshots. */
 const SHOT_LANG = { fr: 'fr' };
 const YEAR = 2026;
 
+const fileName = url => url.slice(url.lastIndexOf('/') + 1);
+/**
+ * The five installers. The id is the fragment of the download page (#windows, #mac-arm64...):
+ * the home page links to it, and the app and older links rely on these exact names.
+ */
+const FILES = [
+  { id: 'windows', os: 'windows', url: DOWNLOAD, hash: release => release.sha256 },
+  { id: 'mac-arm64', os: 'mac', url: MAC.arm64, hash: release => release.mac && release.mac.arm64 },
+  { id: 'mac-x64', os: 'mac', url: MAC.x64, hash: release => release.mac && release.mac.x64 },
+  { id: 'linux-appimage', os: 'linux', url: LINUX.appimage, hash: release => release.linux && release.linux[fileName(LINUX.appimage)] },
+  { id: 'linux-deb', os: 'linux', url: LINUX.deb, hash: release => release.linux && release.linux[fileName(LINUX.deb)] },
+];
+/** Aval Pro prices: the only place they are written. {year} and {life} in the pricing texts are replaced by them. */
+const PRICING = { year: 19, life: 39, currency: 'EUR' };
+/** The three entries of the home "uses" section, each bound to the guide it opens. */
+const USE_ENTRIES = [{ id: 'live', page: 'live' }, { id: 'videos', page: 'twitch' }, { id: 'files', page: 'idm' }];
+/** Sites named under the "videos" entry, each with the guide that covers it. */
+const PLATFORM_GUIDES = [['Twitch', 'twitch'], ['YouTube', 'youtube'], ['Kick', 'kick'], ['TikTok', 'social'], ['Instagram', 'social'], ['X', 'social'], ['Facebook', 'social']];
+/** Features of the compact list that need Aval Pro (see the pricing table), by icon id. */
+const PRO_FEATURES = new Set(['clock', 'search', 'check']);
+/** Illustration of each guide: a region of one of the two screenshots (see the .crop-* rules in style.css). */
+const GUIDE_FIGURE = { twitch: 'queue', live: 'channels', idm: 'files', youtube: 'mix', kick: 'queue', social: 'mix' };
+
 const LOGO_PATH = 'M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5';
 const ICONS = {
-  layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M3 9h12"/>',
-  live: '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>',
-  watch: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
-  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
   tray: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h18M16 12h2"/>',
   extension: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
   queue: '<path d="M3 6h18M3 12h12M3 18h6"/>',
@@ -49,15 +66,37 @@ const ICONS = {
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
   theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  down: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>',
+  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
 };
 
 const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const svg = (inner, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const logo = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LOGO_PATH}"/></svg>`;
-/** The download button's label: Windows by default, Mac on a Mac, Linux on Linux (is-mac / is-linux classes). */
-const DOWN_ICON = svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18);
-const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span><span class="only-linux">${esc(ui.ctaLinux)}</span>`;
+const DOWN_ICON = svg(ICONS.down, 18);
+/** The download button's label: Windows by default, Mac on a Mac, Linux on Linux, and no installer on a phone. */
+const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span><span class="only-linux">${esc(ui.ctaLinux)}</span><span class="only-mobile">${esc(ui.ctaMobile)}</span>`;
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const megabytes = bytes => Math.round(bytes / 1048576);
+const money = (content, amount) => new Intl.NumberFormat(content.lang.hreflang, { style: 'currency', currency: PRICING.currency, maximumFractionDigits: 0 }).format(amount);
+/** Replaces {year}, {life} and {version} in a content text (already escaped or not: the values need no escaping). */
+const fill = (content, text) => text.replace(/\{year\}/g, money(content, PRICING.year)).replace(/\{life\}/g, money(content, PRICING.life)).replace(/\{version\}/g, LATEST.version);
+const longDate = (content, date) => new Intl.DateTimeFormat(content.lang.hreflang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+/** A hash in groups of eight characters: easier to compare by eye, and still one word when copied. */
+const hashCode = hash => `<code class="hash">${hash.match(/.{1,8}/g).map(part => `<span>${esc(part)}</span>`).join('<wbr>')}</code>`;
+
+/** File sizes: French writes "Mo", like the app does in that language. */
+const sizeUnit = content => (content.lang.code === 'fr' ? 'Mo' : 'MB');
+
+/**
+ * French typography: the space before ? ! : ; » and after « must not break, or the sign starts a line
+ * alone. Only the text of the page is touched, never a tag, an attribute or a script.
+ */
+function frenchSpaces(html) {
+  return html.replace(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)|([^<]+)/g, (match, tag, text) => (tag ? tag : text.replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;')));
+}
 
 function loadContent() {
   return ORDER.map(code => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${code}.json`), 'utf8')));
@@ -70,12 +109,15 @@ function dirOf(content, key) {
   return `${prefix}${(content.pages[key] || content[key]).slug}/`;
 }
 const urlOf = (content, key) => BASE + dirOf(content, key);
+/** Path from a page back to the site root ('' or '../' or '../../'). */
+const upOf = (content, key) => '../'.repeat(dirOf(content, key).split('/').length - 1);
 
 function head(all, content, key, page, extra, noindex = false) {
-  const dir = dirOf(content, key);
-  const up = '../'.repeat(dir.split('/').length - 1);
+  const up = upOf(content, key);
   const alternates = all.map(other => `  <link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}">`).join('\n');
   const ogDescription = page.ogDescription || page.description;
+  // Before the first paint: which installer the buttons name (is-mac, is-linux), or none on a phone or
+  // a tablet (is-mobile; an iPad says "Macintosh" but has a touch screen). Without it: Windows.
   return `<!DOCTYPE html>
 <html lang="${content.lang.hreflang}">
 <head>
@@ -101,49 +143,54 @@ ${alternates}
   <link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="${up}assets/icon-192.png">
   <link rel="apple-touch-icon" href="${up}assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="${up}style.css">
 ${extra.map(item => `  ${item}`).join('\n')}
+  <script src="${up}assets/site.js" defer></script>
 </head>`;
 }
 
 function header(all, content, key) {
-  const dir = dirOf(content, key);
-  const up = '../'.repeat(dir.split('/').length - 1);
-  const home = up + dirOf(content, 'home');
-  const homeHref = home || './';
+  const up = upOf(content, key);
+  const homeHref = (up + dirOf(content, 'home')) || './';
   const anchor = id => (key === 'home' ? `#${id}` : `${homeHref}#${id}`);
   const ui = content.ui;
+  const links = [['uses', ui.navUses], ['features', ui.navFeatures], ['pricing', ui.navPricing], ['faq', ui.navFaq]]
+    .map(([id, label]) => `<a href="${anchor(id)}">${esc(label)}</a>`).join('\n        ');
   const languages = all.map(other => {
     const current = other === content;
     return `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}"${current ? ' aria-current="true"' : ''}>${esc(other.lang.name)}</a></li>`;
   }).join('');
+  const download = `${up}${dirOf(content, 'download')}`;
   return `<body>
   <a class="skip-link" href="#main">${esc(ui.skip)}</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="${homeHref}">${logo(26)}<span>Aval</span></a>
-      <nav aria-label="${esc(ui.navLabel)}">
-        <a href="${anchor('uses')}">${esc(ui.navUses)}</a>
-        <a href="${anchor('features')}">${esc(ui.navFeatures)}</a>
-        <a href="${anchor('pricing')}">${esc(ui.navPricing)}</a>
-        <a href="${anchor('faq')}">${esc(ui.navFaq)}</a>
+      <nav class="nav" aria-label="${esc(ui.navLabel)}">
+        ${links}
       </nav>
       <details class="lang">
-        <summary aria-label="${esc(ui.langMenu)}">${svg('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>', 16)}<span>${esc(content.lang.name)}</span></summary>
+        <summary>${svg(ICONS.globe, 16)}<span class="sr-only">${esc(ui.langMenu)} : </span><span class="lang-name">${esc(content.lang.name)}</span><span class="lang-code" aria-hidden="true">${esc(content.lang.code.slice(0, 2).toUpperCase())}</span></summary>
         <ul>${languages}</ul>
       </details>
-      <a class="btn btn-primary btn-small" href="${up}${dirOf(content, 'download')}">${esc(ui.navDownload)}</a>
+      <a class="btn btn-primary btn-small nav-cta" href="${download}">${esc(ui.navDownload)}</a>
+      <details class="menu">
+        <summary>${svg(ICONS.menu, 20)}<span class="sr-only">${esc(ui.menu)}</span></summary>
+        <nav aria-label="${esc(ui.menu)}">
+        ${links}
+        <a class="menu-download" href="${download}">${esc(ui.navDownload)}</a>
+        </nav>
+      </details>
     </div>
   </header>`;
 }
 
 function footer(all, content, key) {
-  const dir = dirOf(content, key);
-  const up = '../'.repeat(dir.split('/').length - 1);
+  const up = upOf(content, key);
   const ui = content.ui;
   const uses = PAGE_KEYS.map(page => `<li><a href="${up}${dirOf(content, page)}">${esc(content.pages[page].cardTitle)}</a></li>`).join('');
-  const product = [['download', ui.downloadLink], ['changelog', ui.changelog]].map(([page, label]) => `<li><a href="${up}${dirOf(content, page)}">${esc(label)}</a></li>`).join('');
+  const changelog = `${up}${dirOf(content, 'changelog')}`;
   const languages = all.map(other => `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}">${esc(other.lang.name)}</a></li>`).join('');
   return `  <footer class="site-footer">
     <div class="container">
@@ -151,9 +198,10 @@ function footer(all, content, key) {
         <div>
           <p class="brand">${logo(22)}<span>Aval</span></p>
           <p>${esc(ui.footerPlatforms)}</p>
+          <p><a href="${changelog}">${esc(content.download.version)} ${esc(LATEST.version)}</a> · <time datetime="${esc(LATEST.date)}">${esc(longDate(content, LATEST.date))}</time></p>
         </div>
         <nav aria-label="${esc(ui.sitesTitle)}"><ul>${uses}</ul></nav>
-        <ul>${product}<li><a href="${up}privacy.html">${esc(ui.privacy)}</a></li></ul>
+        <ul><li><a href="${up}${dirOf(content, 'download')}">${esc(ui.downloadLink)}</a></li><li><a href="${changelog}">${esc(ui.changelog)}</a></li><li><a href="${up}privacy.html">${esc(ui.privacy)}</a></li></ul>
         <ul class="footer-langs">${languages}</ul>
       </div>
       <p class="small">${esc(ui.footerLegal)}</p>
@@ -166,27 +214,69 @@ function footer(all, content, key) {
 `;
 }
 
-function shot(content, name, up, alt, eager) {
+/**
+ * A region of a screenshot (1280 x 800), shown at a readable size: the .crop-<region> rule of
+ * style.css says which part. name: 'downloads' or 'channels'. The first one of a page is not lazy.
+ */
+function crop(content, name, region, up, alt, eager = false) {
   const lang = SHOT_LANG[content.lang.code] || 'en';
   const file = (theme, ext = 'png') => `${up}assets/img/aval-${name}-${lang}-${theme}.${ext}`;
-  return `<picture class="shot">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="${file('dark', 'webp')}">
-        <source media="(prefers-color-scheme: dark)" srcset="${file('dark')}">
-        <source type="image/webp" srcset="${file('light', 'webp')}">
-        <img src="${file('light')}" width="1280" height="800" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
-      </picture>`;
+  return `<div class="frame crop crop-${region}">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="${file('dark', 'webp')}">
+            <source media="(prefers-color-scheme: dark)" srcset="${file('dark')}">
+            <source type="image/webp" srcset="${file('light', 'webp')}">
+            <img src="${file('light')}" width="1280" height="800" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
+          </picture>
+        </div>`;
+}
+/** Link to the whole screenshot: a plain link to the image, opened in place when the script runs. */
+function fullShot(content, name, up) {
+  const lang = SHOT_LANG[content.lang.code] || 'en';
+  return `<a class="zoom" href="${up}assets/img/aval-${name}-${lang}-light.png" data-zoom data-close="${esc(content.ui.close)}">${svg(ICONS.expand, 14)}${esc(content.ui.fullShot)}</a>`;
+}
+/** What the screenshots are: a demonstration made with Aval Pro, in English for the languages the app does not speak. */
+const shotNote = (content, name, up) => `<p class="shot-note">${esc(content.ui.demoNote)}${content.ui.shotLang ? ` ${esc(content.ui.shotLang)}` : ''} ${fullShot(content, name, up)}</p>`;
+
+/** One of the three illustrations of the guides and of the home page, with its caption. */
+function figure(content, kind, up, eager = false) {
+  const ui = content.ui;
+  if (kind === 'files') {
+    return `<figure class="figure figure-files">
+        <div class="collage">
+        ${crop(content, 'downloads', 'rows', up, ui.alts.rows, eager)}
+        ${crop(content, 'downloads', 'panel', up, ui.alts.panel)}
+        </div>
+        <figcaption><p>${esc(ui.captions.files)}</p>${shotNote(content, 'downloads', up)}</figcaption>
+      </figure>`;
+  }
+  const name = kind === 'channels' ? 'channels' : 'downloads';
+  return `<figure class="figure figure-${kind}">
+        ${crop(content, name, kind, up, ui.alts[kind], eager)}
+        <figcaption><p>${esc(ui.captions[kind])}</p>${shotNote(content, name, up)}</figcaption>
+      </figure>`;
 }
 
-function faqBlock(title, intro, items, id) {
-  return `    <section class="section container" ${id ? `id="${id}" ` : ''}aria-labelledby="faq-title">
-      <h2 id="faq-title">${esc(title)}</h2>
-${intro ? `      <p class="intro">${esc(intro)}</p>\n` : ''}      <div class="faq-list">
-${items.map(item => `        <details>
+const stepItems = (steps, indent = '        ') => steps.map(step => `${indent}<li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n');
+const foldedSteps = (label, steps, id = '', intro = '') => `<details class="fold"${id ? ` id="${id}"` : ''}>
+            <summary>${esc(label)}</summary>${intro ? `
+            <p>${esc(intro)}</p>` : ''}
+            <ol class="steps">
+${stepItems(steps, '              ')}
+            </ol>
+          </details>`;
+const ticks = (items, indent = '          ') => `<ul class="ticks">
+${items.map(item => `${indent}  <li>${esc(item)}</li>`).join('\n')}
+${indent}</ul>`;
+const trialNote = (content, pricingHref) => `<p class="note trial-note">${esc(content.ui.ctaNote)} <a href="${pricingHref}">${esc(content.ui.trialLink)}</a></p>`;
+
+function faqList(items) {
+  return `<div class="faq-list">
+${items.map((item, index) => `        <details${index ? '' : ' open'}>
           <summary>${esc(item.q)}</summary>
           <p>${esc(item.a)}</p>
         </details>`).join('\n')}
-      </div>
-    </section>`;
+      </div>`;
 }
 
 const faqSchema = items => ({
@@ -195,24 +285,53 @@ const faqSchema = items => ({
   mainEntity: items.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
 });
 
-const FEATURES_SHOWN = 6;
-const featureCard = item => `        <article class="card card-feature">
-          <span class="icon">${svg(ICONS[item.icon])}</span>
-          <h3>${esc(item.h3)}</h3>
-          <p>${esc(item.p)}</p>
-        </article>`;
+/**
+ * Comparison table (Free / Aval Pro, Aval / IDM). On a narrow screen each row becomes a block, so the
+ * cells carry their column's name (data-label) and the roles keep the table readable by a screen reader.
+ */
+function compareTable(head, groups, labelledBy, extraClass = '') {
+  const row = cells => `            <tr role="row"><th scope="row" role="rowheader">${esc(cells[0])}</th>${cells.slice(1).map((cell, index) => `<td role="cell" data-label="${esc(head[index + 1])}">${esc(cell)}</td>`).join('')}</tr>`;
+  return `<table class="compare${extraClass ? ` ${extraClass}` : ''}" role="table" aria-labelledby="${labelledBy}">
+          <thead role="rowgroup"><tr role="row">${head.map((cell, index) => (index === 0 ? '<td role="cell"></td>' : `<th scope="col" role="columnheader">${esc(cell)}</th>`)).join('')}</tr></thead>
+${groups.map(group => `          <tbody role="rowgroup">
+${group.title ? `            <tr role="row" class="group"><th scope="rowgroup" role="rowheader" colspan="${head.length}">${esc(group.title)}</th></tr>\n` : ''}${group.rows.map(row).join('\n')}
+          </tbody>`).join('\n')}
+        </table>`;
+}
 
-const foldedSteps = (label, steps) => `<details class="steps-fold">
-            <summary>${esc(label)}</summary>
-            <ol class="steps">
-${steps.map(step => `              <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
-            </ol>
-          </details>`;
+/** The installers of a release with their SHA-256; with links, each row is also a direct download. */
+function filesTable(content, release, withLinks) {
+  const d = content.home.download;
+  const page = content.download;
+  const label = { windows: d.windowsSub, 'mac-arm64': `${d.mac} · ${d.macArm}`, 'mac-x64': `${d.mac} · ${d.macIntel}`, 'linux-appimage': `${d.linux} · ${d.linuxAppImage}`, 'linux-deb': `${d.linux} · ${d.linuxDeb}` };
+  const rows = FILES.filter(file => file.hash(release)).map(file => {
+    const hash = file.hash(release);
+    const id = `sha-${file.id}`;
+    return `          <tr role="row"${withLinks ? ` id="${file.id}"` : ''}>
+            <th scope="row" role="rowheader"><span class="file-name">${esc(fileName(file.url))}</span><span class="file-for">${esc(label[file.id])}</span></th>
+            <td role="cell" data-label="SHA-256"><span id="${id}">${hashCode(hash)}</span> <button type="button" class="copy" data-copy="${esc(hash)}" data-done="${esc(content.ui.copied)}" data-fail="${esc(content.ui.copyFailed)}" data-select="${id}" hidden>${esc(content.ui.copy)}<span class="sr-only"> SHA-256 · ${esc(fileName(file.url))}</span></button></td>${withLinks ? `
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="${file.url}">${DOWN_ICON}${esc(page.get)}<span class="sr-only"> ${esc(fileName(file.url))}</span></a></td>` : ''}
+          </tr>`;
+  });
+  return `<table class="files" role="table">
+          <thead role="rowgroup" class="sr-only"><tr role="row"><th scope="col" role="columnheader">${esc(page.colFile)}</th><th scope="col" role="columnheader">SHA-256</th>${withLinks ? `<th scope="col" role="columnheader">${esc(page.get)}</th>` : ''}</tr></thead>
+          <tbody role="rowgroup">
+${rows.join('\n')}
+          </tbody>
+        </table>
+        <p class="copy-status sr-only" role="status" aria-live="polite"></p>`;
+}
+
+/** The headline, one sentence per line: the second one takes the accent colour. */
+const headline = text => text.split(/(?<=[.!?])\s+/).map(sentence => `<span>${esc(sentence)}</span>`).join(' ');
 
 function homePage(all, content) {
   const h = content.home;
   const ui = content.ui;
-  const up = '../'.repeat(dirOf(content, 'home').split('/').length - 1);
+  const up = upOf(content, 'home');
+  const downloadPage = up + dirOf(content, 'download');
+  const changelog = up + dirOf(content, 'changelog');
+  const guide = key => up + dirOf(content, key);
   const software = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -223,151 +342,231 @@ function homePage(all, content) {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Windows 10, Windows 11, macOS 12, Linux',
     softwareVersion: LATEST.version,
-    fileSize: `${Math.round(LATEST.size / 1048576)} MB`,
     downloadUrl: urlOf(content, 'download'),
     releaseNotes: urlOf(content, 'changelog'),
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    offers: [
+      { '@type': 'Offer', name: h.pricing.free.name, price: '0', priceCurrency: PRICING.currency },
+      { '@type': 'Offer', name: `${h.pricing.pro.name}, ${h.pricing.pro.yearTerm}`, price: String(PRICING.year), priceCurrency: PRICING.currency },
+      { '@type': 'Offer', name: `${h.pricing.pro.name}, ${h.pricing.pro.lifeTerm}`, price: String(PRICING.life), priceCurrency: PRICING.currency },
+    ],
     inLanguage: ['en', 'fr'],
   };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Aval', url: BASE, inLanguage: content.lang.hreflang };
-  const downloadPage = up + dirOf(content, 'download');
+  const d = h.download;
+  const useCard = entry => {
+    const item = h.uses[entry.id];
+    const sites = entry.id === 'videos' ? `
+          <p class="use-sites">${PLATFORM_GUIDES.map(([name, key]) => `<a href="${guide(key)}">${esc(name)}</a>`).join(' ')} <span>${esc(item.more)}</span></p>` : '';
+    return `        <article class="use use-${entry.id}">
+          <h3>${esc(item.h3)}</h3>
+          <p>${esc(item.p)}</p>${sites}
+          <a class="more" href="${guide(entry.page)}">${esc(item.link)}<span aria-hidden="true"> →</span></a>
+        </article>`;
+  };
+  const feature = item => `          <li>
+            <span class="icon">${svg(ICONS[item.icon], 20)}</span>
+            <h4>${esc(item.h3)}${PRO_FEATURES.has(item.icon) ? ` <span class="pro">${esc(ui.proTag)}</span>` : ''}</h4>
+            <p>${esc(item.p)}</p>
+          </li>`;
+  const p = h.pricing;
   return `${head(all, content, 'home', h, [jsonLd(software), jsonLd(website), jsonLd(faqSchema(h.faq.items))])}
 ${header(all, content, 'home')}
   <main id="main">
-    <section class="hero container">
-      <p class="badge">${esc(h.badge)}</p>
-      <h1>${esc(h.h1)}</h1>
-      <p class="lead">${esc(h.lead)}</p>
-      <div class="actions">
-        <a class="btn btn-primary only-win" href="${downloadPage}#windows">${DOWN_ICON}${esc(ui.cta)}</a>
-        <a class="btn btn-secondary only-win" href="#features">${esc(h.secondaryCta)}</a>
-        <a class="btn btn-primary only-mac" href="${downloadPage}#mac-arm64">${DOWN_ICON}${esc(h.download.macArm)}</a>
-        <a class="btn btn-secondary only-mac" href="${downloadPage}#mac-x64">${esc(h.download.macIntel)}</a>
-        <a class="btn btn-primary only-linux" href="${downloadPage}#linux-appimage">${DOWN_ICON}${esc(h.download.linuxAppImage)}</a>
-        <a class="btn btn-secondary only-linux" href="${downloadPage}#linux-deb">${esc(h.download.linuxDeb)}</a>
-      </div>
-      <p class="note">${esc(ui.ctaNote)}</p>
-      <p class="note"><a href="#download">${esc(ui.allPlatforms)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)}<span class="only-win"> · ${esc(content.download.size)} ${Math.round(LATEST.size / 1048576)} MB · <a href="${up}${dirOf(content, 'changelog')}#checksum">SHA-256</a></span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(ui.changelog)}</a></p>
-      ${shot(content, 'downloads', up, ui.shotDownloadsAlt, true)}
-      <ul class="chips" aria-label="${esc(h.platformsLabel)}">
-${h.platforms.map((name, index) => (CHIP_PAGES[index]
-    ? `        <li><a href="${up}${dirOf(content, CHIP_PAGES[index])}">${esc(name)}</a></li>`
-    : `        <li>${esc(name)}</li>`)).join('\n')}
-      </ul>
-    </section>
-
-    <section class="section container" aria-labelledby="engines-title">
-      <h2 id="engines-title">${esc(h.engines.h2)}</h2>
-      <p class="intro">${esc(h.engines.intro)}</p>
-      <div class="grid grid-3">
-${h.engines.items.map(item => `        <div class="card">
-          <p class="tag">${esc(item.tag)}</p>
-          <h3>${esc(item.h3)}</h3>
-          <p>${esc(item.p)}</p>
-        </div>`).join('\n')}
-      </div>
-    </section>
-
-    <section class="section container" id="download" aria-labelledby="download-title">
-      <h2 id="download-title">${esc(h.download.h2)}</h2>
-      <p class="intro">${esc(h.download.intro)}</p>
-      <div class="grid grid-3">
-        <div class="card card-os">
-          <h3>${esc(h.download.windows)}</h3>
-          <p>${esc(h.download.windowsSub)}</p>
-          <a class="btn btn-primary" href="${downloadPage}#windows">${esc(h.download.button)}</a>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">${esc(h.eyebrow)}</p>
+        <h1>${headline(h.h1)}</h1>
+        <p class="lead">${esc(h.lead)}</p>
+        <p class="pick only-mac">${esc(ui.ctaMac)}</p>
+        <p class="pick only-linux">${esc(ui.ctaLinux)}</p>
+        <div class="actions">
+          <a class="btn btn-primary only-win" href="${downloadPage}#windows">${DOWN_ICON}${esc(ui.cta)}</a>
+          <a class="btn btn-primary only-mac" href="${downloadPage}#mac-arm64">${DOWN_ICON}${esc(d.macArm)}</a>
+          <a class="btn btn-secondary only-mac" href="${downloadPage}#mac-x64">${esc(d.macIntel)}</a>
+          <a class="btn btn-primary only-linux" href="${downloadPage}#linux-appimage">${DOWN_ICON}${esc(d.linuxAppImage)}</a>
+          <a class="btn btn-secondary only-linux" href="${downloadPage}#linux-deb">${esc(d.linuxDeb)}</a>
+          <a class="btn btn-primary only-mobile" href="#download">${esc(ui.ctaMobile)}</a>
+          <a class="btn btn-ghost" href="#features">${esc(h.secondaryCta)}</a>
         </div>
-        <div class="card card-os">
-          <h3>${esc(h.download.mac)}</h3>
-          <p>${esc(h.download.macSub)}</p>
-          <a class="btn btn-primary" href="${downloadPage}#mac-arm64">${esc(h.download.macArm)}</a>
-          <a class="btn btn-secondary" href="${downloadPage}#mac-x64">${esc(h.download.macIntel)}</a>
-          <p class="small">${esc(h.download.macHelp)}</p>
-        </div>
-        <div class="card card-os">
-          <h3>${esc(h.download.linux)}</h3>
-          <p>${esc(h.download.linuxSub)}</p>
-          <a class="btn btn-primary" href="${downloadPage}#linux-appimage">${esc(h.download.linuxAppImage)}</a>
-          <a class="btn btn-secondary" href="${downloadPage}#linux-deb">${esc(h.download.linuxDeb)}</a>
-          <p class="small">${esc(h.download.linuxHelp)}</p>
-        </div>
+        <p class="note only-mobile">${esc(ui.mobileNote)}</p>
+        ${trialNote(content, '#pricing')}
+        <p class="note"><a href="#download">${esc(ui.allPlatforms)}</a></p>
       </div>
-      <p class="note"><a href="${up}${dirOf(content, 'changelog')}">${esc(h.download.notes)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)}</p>
-
-      <div class="grid grid-2 install-help">
-        <aside class="card only-win" aria-labelledby="smartscreen-title">
-          <p class="tag">${esc(h.smartscreen.badge)}</p>
-          <h3 id="smartscreen-title">${esc(h.smartscreen.h3)}</h3>
-          <p>${esc(h.smartscreen.p)}</p>
-          ${foldedSteps(ui.showSteps, h.smartscreen.steps)}
-        </aside>
-        <aside class="card only-mac" aria-labelledby="mac-install-title">
-          <p class="tag">${esc(h.download.mac)}</p>
-          <h3 id="mac-install-title">${esc(content.download.stepsTitle)}</h3>
-          <p>${esc(h.extension.safari)}</p>
-          ${foldedSteps(ui.showSteps, content.download.macSteps)}
-        </aside>
-        <aside class="card only-linux" aria-labelledby="linux-install-title">
-          <p class="tag">${esc(h.download.linux)}</p>
-          <h3 id="linux-install-title">${esc(content.download.stepsTitle)}</h3>
-          <p>${esc(h.download.linuxHelp)}</p>
-          ${foldedSteps(ui.showSteps, content.download.linuxSteps)}
-        </aside>
-        <aside class="card" id="extension" aria-labelledby="extension-title">
-          <p class="tag">${esc(h.extension.badge)}</p>
-          <h3 id="extension-title">${esc(h.extension.h3)}</h3>
-          <p>${esc(h.extension.p)}</p>
-          <p><a class="btn btn-secondary" href="${EXTENSION}">${esc(h.extension.button)}</a></p>
-          ${foldedSteps(ui.showSteps, h.extension.steps)}
-        </aside>
+      <div class="hero-demo demo" role="group" aria-label="${esc(h.demo.label)}">
+        <input class="demo-radio" type="radio" name="demo" id="demo-queue" checked>
+        <label class="demo-tab" for="demo-queue">${esc(h.demo.queue.tab)}</label>
+        <input class="demo-radio" type="radio" name="demo" id="demo-channels">
+        <label class="demo-tab" for="demo-channels">${esc(h.demo.channels.tab)}</label>
+        <div class="demo-stage">
+          <figure class="demo-view demo-view-queue">
+        ${crop(content, 'downloads', 'hero-queue', up, ui.alts.heroQueue, true)}
+            <figcaption><p>${esc(h.demo.queue.caption)}</p>${shotNote(content, 'downloads', up)}</figcaption>
+          </figure>
+          <figure class="demo-view demo-view-channels">
+        ${crop(content, 'channels', 'hero-channels', up, ui.alts.heroChannels)}
+            <figcaption><p>${esc(h.demo.channels.caption)}</p>${shotNote(content, 'channels', up)}</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="section container" id="uses" aria-labelledby="uses-title">
-      <h2 id="uses-title">${esc(h.audiences.h2)}</h2>
-      <p class="intro">${esc(h.audiences.intro)}</p>
-      <div class="grid grid-3">
-${h.audiences.items.map((item, index) => `        <article class="card card-use">
-          <h3>${esc(item.h3)}</h3>
-          <p>${esc(item.p)}</p>
-          <ul class="ticks">
-${item.points.map(point => `            <li>${esc(point)}</li>`).join('\n')}
+    <section class="section uses" id="uses" aria-labelledby="uses-title">
+      <div class="container">
+        <h2 id="uses-title">${esc(h.uses.h2)}</h2>
+        <p class="intro">${esc(h.uses.intro)}</p>
+        <div class="uses-grid">
+${USE_ENTRIES.map(useCard).join('\n')}
+        </div>
+        <div class="confluence" aria-hidden="true">
+          <svg class="streams" viewBox="0 0 1200 96" preserveAspectRatio="none" fill="none"><path class="stream stream-live" d="M200 0C200 50 600 26 600 70"/><path class="stream stream-videos" d="M600 0V70"/><path class="stream stream-files" d="M1000 0C1000 50 600 26 600 70"/><path class="trunk" d="M600 70V94"/></svg>
+          <svg class="arrow" width="30" height="16" viewBox="0 0 30 16" fill="none"><path d="M3 2 15 14 27 2"/></svg>
+        </div>
+        <p class="merge">${esc(h.uses.merge)}</p>
+      </div>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">${esc(h.features.h2)}</h2>
+        <div class="showcase showcase-watch">
+          <div class="showcase-text">
+            <p class="tag">${esc(h.features.watch.tag)}</p>
+            <h3>${esc(h.features.watch.h3)}</h3>
+            <p>${esc(h.features.watch.p)}</p>
+            ${ticks(h.features.watch.points, '            ')}
+            <a class="more" href="${guide('live')}">${esc(h.features.watch.link)}<span aria-hidden="true"> →</span></a>
+          </div>
+      ${figure(content, 'channels', up)}
+        </div>
+        <div class="showcase showcase-files">
+          <div class="showcase-text">
+            <p class="tag">${esc(h.features.resume.tag)}</p>
+            <h3>${esc(h.features.resume.h3)}</h3>
+            <p>${esc(h.features.resume.p)}</p>
+            ${ticks(h.features.resume.points, '            ')}
+          </div>
+      ${figure(content, 'files', up)}
+        </div>
+        <h3 class="list-title">${esc(h.features.moreTitle)}</h3>
+        <ul class="feature-list">
+${h.features.items.map(feature).join('\n')}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section band" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <h2 id="download-title">${esc(d.h2)}</h2>
+        <p class="intro">${esc(d.intro)} <a href="${changelog}#checksum">${esc(d.verify)}</a></p>
+        <div class="os-grid">
+          <article class="os os-windows">
+            <p class="yours only-win">${esc(d.yourSystem)}</p>
+            <h3>${esc(d.windows)}</h3>
+            <p class="os-sub">${esc(d.windowsSub)}</p>
+            <a class="btn btn-primary" href="${downloadPage}#windows">${DOWN_ICON}${esc(d.button)}</a>
+            <p class="file-line"><span class="file-name">${esc(fileName(DOWNLOAD))}</span> · ${megabytes(LATEST.size)} ${sizeUnit(content)}</p>
+            <p class="small">${esc(d.winTrust)}</p>
+            ${foldedSteps(h.smartscreen.h3, h.smartscreen.steps, '', h.smartscreen.p)}
+          </article>
+          <article class="os os-mac">
+            <p class="yours only-mac">${esc(d.yourSystem)}</p>
+            <h3>${esc(d.mac)}</h3>
+            <p class="os-sub">${esc(d.macSub)}</p>
+            <a class="btn btn-primary" href="${downloadPage}#mac-arm64">${DOWN_ICON}${esc(d.macArm)}</a>
+            <a class="btn btn-secondary" href="${downloadPage}#mac-x64">${DOWN_ICON}${esc(d.macIntel)}</a>
+            <p class="file-line"><span class="file-name">${esc(fileName(MAC.arm64))}</span> · <span class="file-name">${esc(fileName(MAC.x64))}</span></p>
+            <p class="small">${esc(d.macTrust)} ${esc(d.macHelp)}</p>
+            ${foldedSteps(d.macInstall, content.download.macSteps)}
+          </article>
+          <article class="os os-linux">
+            <p class="yours only-linux">${esc(d.yourSystem)}</p>
+            <h3>${esc(d.linux)}</h3>
+            <p class="os-sub">${esc(d.linuxSub)}</p>
+            <a class="btn btn-primary" href="${downloadPage}#linux-appimage">${DOWN_ICON}${esc(d.linuxAppImage)}</a>
+            <a class="btn btn-secondary" href="${downloadPage}#linux-deb">${DOWN_ICON}${esc(d.linuxDeb)}</a>
+            <p class="file-line"><span class="file-name">${esc(fileName(LINUX.appimage))}</span> · <span class="file-name">${esc(fileName(LINUX.deb))}</span></p>
+            <p class="small">${esc(d.linuxHelp)}</p>
+            ${foldedSteps(d.linuxInstall, content.download.linuxSteps)}
+          </article>
+        </div>
+        <p class="note release-line">${esc(content.download.version)} ${esc(LATEST.version)} · <time datetime="${esc(LATEST.date)}">${esc(longDate(content, LATEST.date))}</time> · <a href="${changelog}">${esc(d.notes)}</a></p>
+
+        <aside class="extension" id="extension" aria-labelledby="extension-title">
+          <div class="extension-text">
+            <p class="tag">${esc(h.extension.badge)}</p>
+            <h3 id="extension-title">${esc(h.extension.h3)}</h3>
+            <p>${esc(h.extension.p)}</p>
+            <p><a class="btn btn-secondary" href="${EXTENSION}">${DOWN_ICON}${esc(h.extension.button)}</a></p>
+            ${foldedSteps(h.extension.stepsTitle, h.extension.steps)}
+          </div>
+          <dl class="browsers">
+${h.extension.browsers.map(item => `            <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 id="pricing-title">${esc(p.h2)}</h2>
+        <p class="intro">${esc(p.intro)}</p>
+        <div class="plans">
+          <div class="trial">
+            <p class="plan-when">${esc(p.trial.when)}</p>
+            <p class="trial-days">${esc(p.trial.name)}</p>
+            <div class="segments" aria-hidden="true">${'<span></span>'.repeat(14)}</div>
+            <p>${esc(p.trial.p)}</p>
+          </div>
+          <article class="plan plan-free">
+            <p class="plan-when">${esc(p.free.when)}</p>
+            <h3>${esc(p.free.name)}</h3>
+            <p class="price"><strong>${esc(money(content, 0))}</strong> <span>${esc(p.free.term)}</span></p>
+            ${ticks(p.free.points, '            ')}
+          </article>
+          <article class="plan plan-pro">
+            <p class="plan-when">${esc(p.pro.when)}</p>
+            <h3>${esc(p.pro.name)}</h3>
+            <p class="price"><strong>${esc(money(content, PRICING.year))}</strong> <span>${esc(p.pro.yearTerm)}</span></p>
+            <p class="price"><strong>${esc(money(content, PRICING.life))}</strong> <span>${esc(p.pro.lifeTerm)}</span></p>
+            <p class="seats">${esc(p.pro.seats)}</p>
+            ${ticks(p.pro.points, '            ')}
+          </article>
+        </div>
+        <div class="explain">
+          <h3>${esc(p.explain.h3)}</h3>
+          <p>${esc(p.explain.p)}</p>
+        </div>
+        <h3 class="list-title" id="compare-title">${esc(p.compareTitle)}</h3>
+        ${compareTable(p.head, p.groups, 'compare-title', 'compare-pricing')}
+        <p class="note">${esc(fill(content, p.note))}</p>
+      </div>
+    </section>
+
+    <section class="section band" id="faq" aria-labelledby="faq-title">
+      <div class="container help">
+        <div>
+          <h2 id="faq-title">${esc(h.faq.h2)}</h2>
+          ${faqList(h.faq.items)}
+        </div>
+        <nav class="guides" aria-labelledby="guides-title">
+          <h3 id="guides-title">${esc(h.faq.guidesTitle)}</h3>
+          <ul>
+${PAGE_KEYS.map(key => `            <li><a href="${guide(key)}">${esc(content.pages[key].cardTitle)}<span aria-hidden="true"> →</span></a></li>`).join('\n')}
           </ul>
-          <a class="more" href="${up}${dirOf(content, PAGE_KEYS[index])}">${esc(content.pages[PAGE_KEYS[index]].cardTitle)}<span aria-hidden="true"> →</span></a>
-        </article>`).join('\n')}
+          <p class="small">${esc(ui.footerLegal)}</p>
+        </nav>
       </div>
     </section>
 
-    <section class="section container" id="features" aria-labelledby="features-title">
-      <h2 id="features-title">${esc(h.features.h2)}</h2>
-      <p class="intro">${esc(h.features.intro)}</p>
-      <div class="grid grid-3">
-${h.features.items.slice(0, FEATURES_SHOWN).map(featureCard).join('\n')}
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container">
+        <span class="closing-mark" aria-hidden="true">${logo(56)}</span>
+        <h2 id="closing-title">${esc(h.closing.h2)}</h2>
+        <p>${esc(h.closing.p)}</p>
+        <a class="btn btn-primary" href="${downloadPage}">${DOWN_ICON}${ctaLabel(ui)}</a>
+        ${trialNote(content, '#pricing')}
       </div>
-      <details class="more-features">
-        <summary>${esc(ui.moreFeatures)}</summary>
-        <div class="grid grid-3">
-${h.features.items.slice(FEATURES_SHOWN).map(featureCard).join('\n')}
-        </div>
-      </details>
     </section>
-
-    <section class="section container" id="pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title">${esc(h.pricing.h2)}</h2>
-      <p class="intro">${esc(h.pricing.intro)}</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pricing-title">
-        <table class="pricing">
-          <thead><tr>${h.pricing.head.map((cell, index) => (index === 0 ? '<td></td>' : `<th scope="col">${esc(cell)}</th>`)).join('')}</tr></thead>
-          <tbody>
-${h.pricing.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('\n')}
-          </tbody>
-        </table>
-      </div>
-      <p class="note">${esc(h.pricing.note)}</p>
-    </section>
-
-
-${faqBlock(h.faq.h2, h.faq.intro, h.faq.items, 'faq')}
   </main>
 ${footer(all, content, 'home')}`;
 }
@@ -375,8 +574,8 @@ ${footer(all, content, 'home')}`;
 function usePage(all, content, key) {
   const page = content.pages[key];
   const ui = content.ui;
-  const up = '../'.repeat(dirOf(content, key).split('/').length - 1);
-  const homeHref = up + dirOf(content, 'home') || './';
+  const up = upOf(content, key);
+  const homeHref = (up + dirOf(content, 'home')) || './';
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -386,60 +585,85 @@ function usePage(all, content, key) {
     ],
   };
   const others = PAGE_KEYS.filter(other => other !== key);
+  const download = `${up}${dirOf(content, 'download')}`;
+  // Twitch and Kick: the video already exists (this page) or the stream has not happened yet (the live guide).
+  const next = page.next ? `
+    <section class="section container" aria-labelledby="next-title">
+      <h2 id="next-title">${esc(page.next.h2)}</h2>
+      <div class="fork">
+        <div class="fork-item fork-here">
+          <h3>${esc(page.next.vod.t)}</h3>
+          <p>${esc(page.next.vod.d)}</p>
+        </div>
+        <div class="fork-item">
+          <h3>${esc(page.next.live.t)}</h3>
+          <p>${esc(page.next.live.d)}</p>
+          <a class="more" href="${up}${dirOf(content, 'live')}">${esc(page.next.link)}<span aria-hidden="true"> →</span></a>
+        </div>
+      </div>
+    </section>
+` : '';
   const table = page.table ? `
     <section class="section container" aria-labelledby="table-title">
       <h2 id="table-title">${esc(page.table.caption)}</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-title">
-        <table>
-          <thead><tr>${page.table.head.map((cell, index) => (index === 0 ? '<td></td>' : `<th scope="col">${esc(cell)}</th>`)).join('')}</tr></thead>
-          <tbody>
-${page.table.rows.map(row => `            <tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('\n')}
-          </tbody>
-        </table>
-      </div>
+      ${compareTable(page.table.head, [{ rows: page.table.rows }], 'table-title')}
       <p class="note">${esc(page.table.note)}</p>
     </section>
 ` : '';
   return `${head(all, content, key, page, [jsonLd(breadcrumb), jsonLd(faqSchema(page.faq))])}
 ${header(all, content, key)}
   <main id="main">
-    <section class="hero hero-page container">
-      <nav class="breadcrumb" aria-label="${esc(ui.breadcrumbLabel)}">
-        <a href="${homeHref}">${esc(ui.home)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(page.breadcrumb)}</span>
-      </nav>
-      <h1>${esc(page.h1)}</h1>
-      <p class="lead">${esc(page.lead)}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18)}${ctaLabel(ui)}</a>
+    <section class="guide-head container">
+      <div class="guide-intro">
+        <nav class="breadcrumb" aria-label="${esc(ui.breadcrumbLabel)}">
+          <a href="${homeHref}">${esc(ui.home)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(page.breadcrumb)}</span>
+        </nav>
+        <h1>${esc(page.h1)}</h1>
+        <p class="lead">${esc(page.lead)}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="${download}">${DOWN_ICON}${ctaLabel(ui)}</a>
+        </div>
+        ${trialNote(content, `${homeHref}#pricing`)}
       </div>
-      <p class="note">${esc(ui.ctaNote)}</p>
-      ${shot(content, key === 'live' ? 'channels' : 'downloads', up, key === 'live' ? ui.shotChannelsAlt : ui.shotDownloadsAlt, true)}
+      <div class="guide-steps">
+        <h2 id="steps-title">${esc(page.stepsTitle)}</h2>
+        <ol class="steps" aria-labelledby="steps-title">
+${stepItems(page.steps, '          ')}
+        </ol>
+      </div>
     </section>
 
-    <section class="section container" aria-labelledby="steps-title">
-      <h2 id="steps-title">${esc(page.stepsTitle)}</h2>
-      <ol class="steps steps-row">
-${page.steps.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
-      </ol>
+    <section class="container guide-figure">
+      ${figure(content, GUIDE_FIGURE[key], up, true)}
     </section>
-
+${next}
     <section class="section container prose">
 ${page.sections.map(section => `      <div class="block">
         <h2>${esc(section.h2)}</h2>
 ${section.p.map(text => `        <p>${esc(text)}</p>`).join('\n')}${section.list.length ? `
-        <ul class="ticks">
-${section.list.map(text => `          <li>${esc(text)}</li>`).join('\n')}
-        </ul>` : ''}
+        ${ticks(section.list, '        ')}` : ''}
       </div>`).join('\n')}
     </section>
+
+    <section class="section container" aria-labelledby="limits-title">
+      <div class="limits">
+        <h2 id="limits-title">${esc(page.limits.h2)}</h2>
+        <ul>
+${page.limits.items.map(item => `          <li>${esc(item)}</li>`).join('\n')}
+        </ul>
+      </div>
+    </section>
 ${table}
-${faqBlock(page.faqTitle, '', page.faq, '')}
+    <section class="section container" aria-labelledby="faq-title">
+      <h2 id="faq-title">${esc(page.faqTitle)}</h2>
+      ${faqList(page.faq)}
+    </section>
 
     <section class="section container">
       <div class="cta-band">
         <h2>${esc(page.cta.h2)}</h2>
         <p>${esc(page.cta.p)}</p>
-        <a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${ctaLabel(ui)}</a>
+        <a class="btn btn-primary" href="${download}">${DOWN_ICON}${ctaLabel(ui)}</a>
       </div>
       <h2 class="h-small">${esc(ui.moreUses)}</h2>
       <ul class="more-list">
@@ -450,77 +674,129 @@ ${others.map(other => `        <li><a href="${up}${dirOf(content, other)}">${esc
 ${footer(all, content, key)}`;
 }
 
-/** Download page: starts the installer download and shows how to install it. Not indexed. */
+/**
+ * Download page: says which installer is coming, lists the five of them with their SHA-256 and shows
+ * how to install. Not indexed. Without script it is a plain list of direct links.
+ */
 function downloadPage(all, content) {
   const page = content.download;
   const home = content.home;
+  const d = home.download;
   const ui = content.ui;
-  const up = '../'.repeat(dirOf(content, 'download').split('/').length - 1);
-  const sizeMb = Math.round(LATEST.size / 1048576);
-  const down = svg('<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>', 18);
-  // On a phone nothing starts (a useless 180 MB file). #windows, #mac-* and #linux-* come from
-  // the home page's buttons; without one, the visitor's system decides, and a Mac chooses its chip,
-  // a Linux computer its package.
+  const up = upOf(content, 'download');
+  const files = Object.fromEntries(FILES.map(file => [file.id, file.url]));
+  // What starts by itself, 0.8 s after the page opens, and only on a computer:
+  //  - the file named by the fragment (#windows, #mac-arm64, #mac-x64, #linux-appimage, #linux-deb),
+  //    which the home page's buttons use: an explicit choice wins over the visitor's system;
+  //  - without any fragment, the Windows installer, unless the visitor is on a Mac or on Linux,
+  //    where the chip or the package has to be chosen.
+  // Nothing starts with another fragment (#extension, #versions...), when coming back to the page with
+  // the browser's Back button, or through a language link: the script gives those "#choose-<file>",
+  // which keeps the chosen system and leaves the download to a click.
   const start = `<script>(function () {
-    var files = ${JSON.stringify({ windows: DOWNLOAD, 'mac-arm64': MAC.arm64, 'mac-x64': MAC.x64, 'linux-appimage': LINUX.appimage, 'linux-deb': LINUX.deb })};
-    var d = document.documentElement, ua = navigator.userAgent, wanted = location.hash.slice(1);
-    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { d.classList.add('is-mobile'); return; }
-    if (wanted === 'windows') { d.classList.remove('is-mac'); d.classList.remove('is-linux'); }
-    else if (wanted.indexOf('mac') === 0) { d.classList.add('is-mac'); d.classList.remove('is-linux'); }
-    else if (wanted.indexOf('linux') === 0) { d.classList.add('is-linux'); d.classList.remove('is-mac'); }
-    var file = files[wanted] || (d.classList.contains('is-mac') || d.classList.contains('is-linux') ? null : files.windows);
-    if (file) setTimeout(function () { location.href = file; }, 800);
+    var files = ${JSON.stringify(files)};
+    var c = document.documentElement.classList, hash = location.hash.slice(1);
+    if (c.contains('is-mobile')) return;
+    var manual = hash.indexOf('choose') === 0, wanted = manual ? hash.slice(7) : hash;
+    if (wanted === 'windows') { c.remove('is-mac'); c.remove('is-linux'); }
+    else if (wanted.indexOf('mac') === 0) { c.add('is-mac'); c.remove('is-linux'); }
+    else if (wanted.indexOf('linux') === 0) { c.add('is-linux'); c.remove('is-mac'); }
+    var os = c.contains('is-mac') ? 'mac' : c.contains('is-linux') ? 'linux' : 'windows';
+    var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (entry && entry.type === 'back_forward') manual = true;
+    var chosen = manual ? null : files[wanted] ? wanted : (!hash && os === 'windows' ? 'windows' : null);
+    var timer = null;
+    if (chosen) { c.add('dl-start'); timer = setTimeout(function () { timer = null; location.href = files[chosen]; }, 800); }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link || !timer) return;
+      for (var id in files) if (link.href === files[id]) { clearTimeout(timer); timer = null; }
+    });
+    window.addEventListener('pagehide', function () { if (timer) { clearTimeout(timer); timer = null; } });
+    document.addEventListener('DOMContentLoaded', function () {
+      var kept = chosen || (files[wanted] ? wanted : os), name = chosen && files[chosen].slice(files[chosen].lastIndexOf('/') + 1);
+      if (chosen) {
+        [].forEach.call(document.querySelectorAll('.dl-file'), function (node) { node.textContent = name; });
+        document.getElementById('dl-manual').href = files[chosen];
+      }
+      var row = document.getElementById(files[wanted] ? wanted : chosen || '');
+      if (row) row.classList.add('is-chosen');
+      var steps = document.getElementById('install-' + os);
+      if (steps) steps.open = true;
+      [].forEach.call(document.querySelectorAll('a[hreflang]'), function (link) { link.hash = 'choose-' + kept; });
+    });
   })();</script>`;
-  const steps = list => list.map(step => `        <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n');
+  const lead = esc(page.lead).replace('{file}', `<strong class="dl-file">${esc(fileName(DOWNLOAD))}</strong>`);
+  const shareUrl = `${urlOf(content, 'home')}#download`;
   return `${head(all, content, 'download', page, [start], true)}
 ${header(all, content, 'download')}
   <main id="main">
-    <section class="hero hero-page container">
-      <h1><span class="only-win">${esc(page.h1)}</span><span class="only-mac">${esc(page.macH1)}</span><span class="only-linux">${esc(page.linuxH1)}</span></h1>
-      <p class="lead only-win">${esc(page.lead)}</p>
-      <p class="lead only-mac">${esc(page.macLead)}</p>
-      <p class="lead only-linux">${esc(page.linuxLead)}</p>
-      <p class="lead mobile-only">${esc(page.mobile)}</p>
-      <div class="actions only-win">
-        <a class="btn btn-primary" id="windows" href="${DOWNLOAD}">${down}${esc(page.manual)}</a>
+    <section class="page-head download-head container">
+      <h1><span class="when-start">${esc(page.h1)}</span><span class="when-idle only-win">${esc(page.chooseH1)}</span><span class="when-idle only-mac">${esc(page.macH1)}</span><span class="when-idle only-linux">${esc(page.linuxH1)}</span><span class="only-mobile">${esc(page.mobileH1)}</span></h1>
+      <p class="lead when-start">${lead}</p>
+      <p class="lead when-idle only-win">${esc(page.chooseLead)}</p>
+      <p class="lead when-idle only-mac">${esc(page.macLead)}</p>
+      <p class="lead when-idle only-linux">${esc(page.linuxLead)}</p>
+      <p class="lead only-mobile">${esc(page.mobile)}</p>
+      <div class="actions when-start">
+        <a class="btn btn-secondary" id="dl-manual" href="${DOWNLOAD}">${DOWN_ICON}${esc(page.manual)}</a>
       </div>
-      <div class="actions only-mac">
-        <a class="btn btn-primary" id="mac-arm64" href="${MAC.arm64}">${down}${esc(home.download.macArm)}</a>
-        <a class="btn btn-secondary" id="mac-x64" href="${MAC.x64}">${esc(home.download.macIntel)}</a>
+      <div class="actions when-idle only-win">
+        <a class="btn btn-primary" href="${DOWNLOAD}">${DOWN_ICON}${esc(d.button)}</a>
       </div>
-      <div class="actions only-linux">
-        <a class="btn btn-primary" id="linux-appimage" href="${LINUX.appimage}">${down}${esc(home.download.linuxAppImage)}</a>
-        <a class="btn btn-secondary" id="linux-deb" href="${LINUX.deb}">${esc(home.download.linuxDeb)}</a>
+      <div class="actions when-idle only-mac">
+        <a class="btn btn-primary" href="${MAC.arm64}">${DOWN_ICON}${esc(d.macArm)}</a>
+        <a class="btn btn-secondary" href="${MAC.x64}">${DOWN_ICON}${esc(d.macIntel)}</a>
       </div>
-      <p class="note only-mac">${esc(home.download.macHelp)}</p>
-      <p class="note only-linux">${esc(home.download.linuxHelp)}</p>
-      <p class="note">${esc(page.version)} ${esc(LATEST.version)} · <span class="only-win">${esc(page.size)} ${sizeMb} MB · Windows 10 / 11 (64-bit)</span><span class="only-mac">${esc(home.download.macSub)}</span><span class="only-linux">${esc(home.download.linuxSub)}</span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(home.download.notes)}</a></p>
-      <p class="note only-win">${esc(page.trust)} <a href="${up}${dirOf(content, 'changelog')}#checksum">${esc(page.checksumLink)}</a></p>
+      <div class="actions when-idle only-linux">
+        <a class="btn btn-primary" href="${LINUX.appimage}">${DOWN_ICON}${esc(d.linuxAppImage)}</a>
+        <a class="btn btn-secondary" href="${LINUX.deb}">${DOWN_ICON}${esc(d.linuxDeb)}</a>
+      </div>
+      <div class="actions only-mobile">
+        <a class="btn btn-primary" href="#versions">${esc(ui.ctaMobile)}</a>
+        <button type="button" class="btn btn-secondary copy" data-copy="${esc(shareUrl)}" data-done="${esc(ui.copied)}" data-fail="${esc(ui.copyFailed)}" data-select="share-url" hidden>${esc(page.copyLink)}</button>
+      </div>
+      <p class="note only-mobile"><span class="share-url" id="share-url">${esc(shareUrl)}</span></p>
+      <p class="note when-idle only-mac">${esc(d.macHelp)}</p>
+      <p class="note when-idle only-linux">${esc(d.linuxHelp)}</p>
+      <p class="note">${esc(page.version)} ${esc(LATEST.version)} · <time datetime="${esc(LATEST.date)}">${esc(longDate(content, LATEST.date))}</time><span class="only-win"> · ${esc(fileName(DOWNLOAD))}, ${megabytes(LATEST.size)} ${sizeUnit(content)}</span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(d.notes)}</a></p>
+      <p class="note only-win">${esc(page.trust)} <a href="#versions">${esc(page.checksumLink)}</a></p>
+      <p class="note"><a href="#versions">${esc(page.other)}</a></p>
+      <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section container" id="versions" aria-labelledby="versions-title">
+      <h2 id="versions-title">${esc(page.allTitle)}</h2>
+      <p class="intro">${esc(fill(content, page.allIntro))}</p>
+      ${filesTable(content, LATEST, true)}
+      <ul class="check-how small">
+        <li>${esc(content.changelog.checkHow)}</li>
+        <li>${esc(content.changelog.checkHowMac)}</li>
+        <li>${esc(content.changelog.checkHowLinux)}</li>
+      </ul>
     </section>
 
     <section class="section container" aria-labelledby="steps-title">
       <h2 id="steps-title">${esc(page.stepsTitle)}</h2>
-      <ol class="steps steps-row only-win">
-${steps(page.steps)}
-      </ol>
-      <ol class="steps steps-row only-mac">
-${steps(page.macSteps)}
-      </ol>
-      <ol class="steps steps-row only-linux">
-${steps(page.linuxSteps)}
-      </ol>
+      <div class="install">
+        ${foldedSteps(d.windows, page.steps, 'install-windows')}
+        ${foldedSteps(d.mac, page.macSteps, 'install-mac')}
+        ${foldedSteps(d.linux, page.linuxSteps, 'install-linux')}
+      </div>
     </section>
 
     <section class="section container">
-      <aside class="callout" id="extension" aria-labelledby="extension-title">
-        <p class="tag">${esc(home.extension.badge)}</p>
-        <h2 id="extension-title" class="h3">${esc(home.extension.h3)}</h2>
-        <p>${esc(home.extension.p)}</p>
-        <p class="only-mac"><strong>${esc(home.extension.safari)}</strong></p>
-        <p class="callout-action"><a class="btn btn-secondary" href="${EXTENSION}">${esc(home.extension.button)}</a></p>
-        <ol class="steps">
-${home.extension.steps.map(step => `          <li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n')}
-        </ol>
+      <aside class="extension" id="extension" aria-labelledby="extension-title">
+        <div class="extension-text">
+          <p class="tag">${esc(home.extension.badge)}</p>
+          <h2 id="extension-title" class="h3">${esc(home.extension.h3)}</h2>
+          <p>${esc(home.extension.p)}</p>
+          <p><a class="btn btn-secondary" href="${EXTENSION}">${DOWN_ICON}${esc(home.extension.button)}</a></p>
+          ${foldedSteps(home.extension.stepsTitle, home.extension.steps)}
+        </div>
+        <dl class="browsers">
+${home.extension.browsers.map(item => `          <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}
+        </dl>
       </aside>
       <p class="note">${esc(ui.footerLegal)}</p>
     </section>
@@ -562,46 +838,54 @@ function notesOf(version, french) {
 
 const CHANGELOG_VERSIONS = 10;
 
-/** "What's new" page: the latest versions, with the checksum of the current installer. */
+/** "What's new" page: the latest versions, with the checksums of the current installers. */
 function changelogPage(all, content) {
   const page = content.changelog;
   const french = content.lang.code === 'fr';
   const notesLang = french ? 'fr' : 'en';
-  const dateFormat = new Intl.DateTimeFormat(content.lang.hreflang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const up = upOf(content, 'changelog');
   const versions = RELEASES_DATA.slice(0, CHANGELOG_VERSIONS)
     .map(release => ({ ...release, notes: notesOf(release.version, french) || notesOf(release.version, false) }))
     .filter(release => release.notes);
+  const anchor = version => `v${version.replace(/\./g, '-')}`;
   return `${head(all, content, 'changelog', page, [])}
 ${header(all, content, 'changelog')}
   <main id="main">
-    <section class="hero hero-page container">
+    <section class="page-head container">
       <h1>${esc(page.h1)}</h1>
       <p class="lead">${esc(page.lead)}</p>
-      <div class="callout checksum" id="checksum">
-        <p class="tag">${esc(page.latest)} · ${esc(LATEST.version)}</p>
-        <p><strong>${esc(page.checksum)}</strong></p>
-        <p><code class="hash">${esc(LATEST.sha256)}</code></p>
-        <p class="small">${esc(page.checkHow)}</p>
-${LATEST.mac ? `        <p><strong>${esc(page.checksumMac)}</strong></p>
-${Object.entries(LATEST.mac).map(([arch, hash]) => `        <p class="small">Aval_macOS_${esc(arch)}.dmg</p>
-        <p><code class="hash">${esc(hash)}</code></p>`).join('\n')}
-        <p class="small">${esc(page.checkHowMac)}</p>
-` : ''}${LATEST.linux ? `        <p><strong>${esc(page.checksumLinux)}</strong></p>
-${Object.entries(LATEST.linux).map(([file, hash]) => `        <p class="small">${esc(file)}</p>
-        <p><code class="hash">${esc(hash)}</code></p>`).join('\n')}
-        <p class="small">${esc(page.checkHowLinux)}</p>
-` : ''}
-        <p class="callout-action"><a class="btn btn-primary" href="${'../'.repeat(dirOf(content, 'changelog').split('/').length - 1)}${dirOf(content, 'download')}">${ctaLabel(content.ui)}</a></p>
+    </section>
+
+    <section class="container">
+      <div class="checksum" id="checksum">
+        <p class="tag">${esc(page.latest)}</p>
+        <h2 class="h3">${esc(content.download.version)} ${esc(LATEST.version)} <time class="date" datetime="${esc(LATEST.date)}">${esc(longDate(content, LATEST.date))}</time></h2>
+        <p>${esc(page.filesIntro)}</p>
+        ${filesTable(content, LATEST, false)}
+        <ul class="check-how small">
+          <li>${esc(page.checkHow)}</li>
+          <li>${esc(page.checkHowMac)}</li>
+          <li>${esc(page.checkHowLinux)}</li>
+        </ul>
+        <p class="callout-action"><a class="btn btn-primary" href="${up}${dirOf(content, 'download')}">${DOWN_ICON}${ctaLabel(content.ui)}</a></p>
       </div>
     </section>
 
-    <section class="section container prose changelog"${notesLang !== content.lang.hreflang ? ` lang="${notesLang}"` : ''}>
-${page.notesLanguage ? `      <p class="note" lang="${content.lang.hreflang}">${esc(page.notesLanguage)}</p>\n` : ''}${versions.map(release => `      <article class="block" id="v${release.version.replace(/\./g, '-')}">
-        <h2>${esc(release.version)} <span class="date">${esc(dateFormat.format(new Date(`${release.date}T00:00:00Z`)))}</span></h2>
-        <div class="notes">
+    <section class="section container changelog">
+      <nav class="versions" aria-label="${esc(page.versions)}">
+        <h2 class="h-small">${esc(page.versions)}</h2>
+        <ol>
+${versions.map(release => `          <li><a href="#${anchor(release.version)}">${esc(release.version)}</a></li>`).join('\n')}
+        </ol>
+      </nav>
+      <div class="notes-col"${notesLang !== content.lang.hreflang ? ` lang="${notesLang}"` : ''}>
+${page.notesLanguage ? `        <p class="note" lang="${content.lang.hreflang}">${esc(page.notesLanguage)}</p>\n` : ''}${versions.map(release => `        <article class="block" id="${anchor(release.version)}">
+          <h2>${esc(release.version)} <time class="date" datetime="${esc(release.date)}" lang="${content.lang.hreflang}">${esc(longDate(content, release.date))}</time></h2>
+          <div class="notes">
           ${markdown(release.notes)}
-        </div>
-      </article>`).join('\n')}
+          </div>
+        </article>`).join('\n')}
+      </div>
     </section>
   </main>
 ${footer(all, content, 'changelog')}`;
@@ -624,8 +908,12 @@ function notFoundPage(all) {
   <link rel="stylesheet" href="${BASE}style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="${BASE}">${logo(26)}<span>Aval</span></a>
+    </div>
+  </header>
   <main id="main" class="container notfound">
-    <p class="brand">${logo(26)}<span>Aval</span></p>
     <h1>${esc(content.notFound.h1)}</h1>
 ${all.slice(0, 2).map(other => `    <p lang="${other.lang.hreflang}">${esc(other.notFound.p)}</p>`).join('\n')}
     <ul class="more-list">
@@ -665,17 +953,18 @@ function build() {
     written.push(relative);
   };
   for (const content of all) {
-    write(`${dirOf(content, 'home')}index.html`, homePage(all, content));
-    for (const key of PAGE_KEYS) write(`${dirOf(content, key)}index.html`, usePage(all, content, key));
-    write(`${dirOf(content, 'download')}index.html`, downloadPage(all, content));
-    write(`${dirOf(content, 'changelog')}index.html`, changelogPage(all, content));
+    const polish = content.lang.code === 'fr' ? frenchSpaces : html => html;
+    write(`${dirOf(content, 'home')}index.html`, polish(homePage(all, content)));
+    for (const key of PAGE_KEYS) write(`${dirOf(content, key)}index.html`, polish(usePage(all, content, key)));
+    write(`${dirOf(content, 'download')}index.html`, polish(downloadPage(all, content)));
+    write(`${dirOf(content, 'changelog')}index.html`, polish(changelogPage(all, content)));
   }
   write('404.html', notFoundPage(all));
   write('sitemap.xml', sitemap(all));
   return written;
 }
 
-module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, DOWNLOAD, MAC };
+module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, DOWNLOAD, MAC, LINUX, EXTENSION, FILES };
 
 if (require.main === module) {
   const written = build();

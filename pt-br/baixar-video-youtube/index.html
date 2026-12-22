@@ -27,55 +27,75 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Baixar vídeos do YouTube","item":"https://avaldownloader.com/pt-br/baixar-video-youtube/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso baixar só o áudio?","acceptedAnswer":{"@type":"Answer","text":"Sim. Escolha “Audio only” (Somente áudio) antes de baixar: o Aval mantém a melhor faixa de áudio do vídeo."}},{"@type":"Question","name":"Funciona com Shorts?","acceptedAnswer":{"@type":"Answer","text":"Sim. Cole o link do Short como o de qualquer outro vídeo."}},{"@type":"Question","name":"Posso baixar qualquer vídeo do YouTube?","acceptedAnswer":{"@type":"Answer","text":"Somente o que você tem o direito de baixar: seus próprios vídeos, conteúdo livre ou vídeos cujo autor permite. Respeite os termos do YouTube e a lei de direitos autorais."}}]}</script>
+  <script src="../../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../../pt-br/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Principal">
+      <nav class="nav" aria-label="Principal">
         <a href="../../pt-br/#uses">Casos de uso</a>
         <a href="../../pt-br/#features">Recursos</a>
         <a href="../../pt-br/#pricing">Preços</a>
-        <a href="../../pt-br/#faq">FAQ</a>
+        <a href="../../pt-br/#faq">Ajuda</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Português (Brasil)</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Idioma : </span><span class="lang-name">Português (Brasil)</span><span class="lang-code" aria-hidden="true">PT</span></summary>
         <ul><li><a href="../../youtube-video-downloader/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/telecharger-video-youtube/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/youtube-video-herunterladen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/descargar-video-youtube/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/baixar-video-youtube/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../../pt-br/baixar/">Baixar</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../../pt-br/baixar/">Baixar</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></summary>
+        <nav aria-label="Menu">
+        <a href="../../pt-br/#uses">Casos de uso</a>
+        <a href="../../pt-br/#features">Recursos</a>
+        <a href="../../pt-br/#pricing">Preços</a>
+        <a href="../../pt-br/#faq">Ajuda</a>
+        <a class="menu-download" href="../../pt-br/baixar/">Baixar</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
-      <nav class="breadcrumb" aria-label="Trilha de navegação">
-        <a href="../../pt-br/">Início</a><span aria-hidden="true"> / </span><span aria-current="page">Baixar vídeos do YouTube</span>
-      </nav>
-      <h1>Baixar vídeos, Shorts e lives do YouTube no seu PC</h1>
-      <p class="lead">Cole o link de um vídeo. O Aval mostra o título, a duração e as qualidades, e salva no seu PC, como vídeo ou só como áudio.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../pt-br/baixar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span></a>
+    <section class="guide-head container">
+      <div class="guide-intro">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <a href="../../pt-br/">Início</a><span aria-hidden="true"> / </span><span aria-current="page">Baixar vídeos do YouTube</span>
+        </nav>
+        <h1>Baixar vídeos, Shorts e lives do YouTube no seu PC</h1>
+        <p class="lead">Cole o link de um vídeo. O Aval mostra o título, a duração e as qualidades, e salva no seu PC, como vídeo ou só como áudio.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../pt-br/baixar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span><span class="only-mobile">Ver as versões para computador</span></a>
+        </div>
+        <p class="note trial-note">14 dias de Pro e, depois, uma versão gratuita. <a href="../../pt-br/#pricing">Ver os limites</a></p>
       </div>
-      <p class="note">Teste Pro de 14 dias, depois grátis · Windows 10 e 11, macOS 12+, Linux · Interface em inglês e francês</p>
-      <picture class="shot">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
-        <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
-        <source type="image/webp" srcset="../../assets/img/aval-downloads-en-light.webp">
-        <img src="../../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="A janela do Aval: uma lista com uma gravação de live, vídeos, arquivos e um torrent em andamento, e um painel que mostra as 16 conexões e a curva de velocidade do arquivo selecionado." fetchpriority="high" decoding="async">
-      </picture>
+      <div class="guide-steps">
+        <h2 id="steps-title">Como baixar um vídeo do YouTube</h2>
+        <ol class="steps" aria-labelledby="steps-title">
+          <li><strong>Copie o link do vídeo</strong><span>Na barra de endereço, ou com o botão Compartilhar abaixo do vídeo.</span></li>
+          <li><strong>Cole no Aval</strong><span>Pressione Ctrl+V em qualquer lugar da janela. O Aval verifica o link e lista as qualidades disponíveis.</span></li>
+          <li><strong>Escolha e baixe</strong><span>Escolha uma qualidade ou só o áudio. O arquivo vai para a sua pasta, e um vídeo longo pode ser pausado e retomado.</span></li>
+        </ol>
+      </div>
     </section>
 
-    <section class="section container" aria-labelledby="steps-title">
-      <h2 id="steps-title">Como baixar um vídeo do YouTube</h2>
-      <ol class="steps steps-row">
-        <li><strong>Copie o link do vídeo</strong><span>Na barra de endereço, ou com o botão Compartilhar abaixo do vídeo.</span></li>
-        <li><strong>Cole no Aval</strong><span>Pressione Ctrl+V em qualquer lugar da janela. O Aval verifica o link e lista as qualidades disponíveis.</span></li>
-        <li><strong>Escolha e baixe</strong><span>Escolha uma qualidade ou só o áudio. O arquivo vai para a sua pasta, e um vídeo longo pode ser pausado e retomado.</span></li>
-      </ol>
+    <section class="container guide-figure">
+      <figure class="figure figure-mix">
+        <div class="frame crop crop-mix">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
+            <source type="image/webp" srcset="../../assets/img/aval-downloads-en-light.webp">
+            <img src="../../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="Quatro linhas da fila do Aval: um vídeo do YouTube em 63%, um vídeo e um arquivo compactado na fila e um vídeo do YouTube pausado em 44%." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <figcaption><p>Vídeos, um arquivo compactado e documentos aguardam ou avançam na mesma fila: em andamento, na fila ou em pausa.</p><p class="shot-note">Captura de demonstração feita com o Aval Pro: vários canais e várias tarefas ao mesmo tempo. O app está disponível em inglês e francês; a imagem mostra a interface em inglês. <a class="zoom" href="../../assets/img/aval-downloads-en-light.png" data-zoom data-close="Fechar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver a captura inteira</a></p></figcaption>
+      </figure>
     </section>
 
     <section class="section container prose">
@@ -97,10 +117,21 @@
       </div>
     </section>
 
+    <section class="section container" aria-labelledby="limits-title">
+      <div class="limits">
+        <h2 id="limits-title">O que o Aval faz e o que não faz</h2>
+        <ul>
+          <li>As qualidades oferecidas são as que o YouTube fornece para o vídeo: o Aval não inventa nenhuma.</li>
+          <li>Vídeos protegidos por DRM (filmes e séries comprados ou alugados) não podem ser baixados: o Aval não contorna essas proteções.</li>
+          <li>Vídeos privados ou exclusivos para membros exigem a sua própria conta. Baixe apenas seus próprios vídeos, conteúdo livre ou conteúdo cujo autor permite.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section container" aria-labelledby="faq-title">
       <h2 id="faq-title">Dúvidas sobre vídeos do YouTube</h2>
       <div class="faq-list">
-        <details>
+        <details open>
           <summary>Posso baixar só o áudio?</summary>
           <p>Sim. Escolha “Audio only” (Somente áudio) antes de baixar: o Aval mantém a melhor faixa de áudio do vídeo.</p>
         </details>
@@ -119,9 +150,9 @@
       <div class="cta-band">
         <h2>Guarde seus vídeos no seu PC</h2>
         <p>Teste Pro de 14 dias, depois grátis. Não precisa de conta.</p>
-        <a class="btn btn-primary" href="../../pt-br/baixar/"><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span></a>
+        <a class="btn btn-primary" href="../../pt-br/baixar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span><span class="only-mobile">Ver as versões para computador</span></a>
       </div>
-      <h2 class="h-small">Também com o Aval</h2>
+      <h2 class="h-small">Outros guias</h2>
       <ul class="more-list">
         <li><a href="../../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch<span aria-hidden="true"> →</span></a></li>
         <li><a href="../../pt-br/gravar-lives/">Gravar lives automaticamente<span aria-hidden="true"> →</span></a></li>
@@ -137,8 +168,9 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 e 11 · macOS 12 ou mais recente · Linux (64 bits)</p>
+          <p><a href="../../pt-br/novidades/">Versão 1.7.7</a> · <time datetime="2026-12-22">22 de dezembro de 2026</time></p>
         </div>
-        <nav aria-label="Guias por site"><ul><li><a href="../../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch</a></li><li><a href="../../pt-br/gravar-lives/">Gravar lives automaticamente</a></li><li><a href="../../pt-br/alternativa-idm/">Uma alternativa ao IDM</a></li><li><a href="../../pt-br/baixar-video-youtube/">Baixar vídeos do YouTube</a></li><li><a href="../../pt-br/baixar-vod-kick/">Baixar VODs da Kick</a></li><li><a href="../../pt-br/baixar-video-tiktok-instagram-x/">Baixar vídeos de redes sociais</a></li></ul></nav>
+        <nav aria-label="Guias"><ul><li><a href="../../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch</a></li><li><a href="../../pt-br/gravar-lives/">Gravar lives automaticamente</a></li><li><a href="../../pt-br/alternativa-idm/">Uma alternativa ao IDM</a></li><li><a href="../../pt-br/baixar-video-youtube/">Baixar vídeos do YouTube</a></li><li><a href="../../pt-br/baixar-vod-kick/">Baixar VODs da Kick</a></li><li><a href="../../pt-br/baixar-video-tiktok-instagram-x/">Baixar vídeos de redes sociais</a></li></ul></nav>
         <ul><li><a href="../../pt-br/baixar/">Baixar</a></li><li><a href="../../pt-br/novidades/">Novidades</a></li><li><a href="../../privacy.html">Privacidade</a></li></ul>
         <ul class="footer-langs"><li><a href="../../youtube-video-downloader/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/telecharger-video-youtube/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/youtube-video-herunterladen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/descargar-video-youtube/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/baixar-video-youtube/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>

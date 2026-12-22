@@ -28,92 +28,198 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
   <script>(function () {
     var files = {"windows":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe","mac-arm64":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg","mac-x64":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg","linux-appimage":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage","linux-deb":"https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb"};
-    var d = document.documentElement, ua = navigator.userAgent, wanted = location.hash.slice(1);
-    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { d.classList.add('is-mobile'); return; }
-    if (wanted === 'windows') { d.classList.remove('is-mac'); d.classList.remove('is-linux'); }
-    else if (wanted.indexOf('mac') === 0) { d.classList.add('is-mac'); d.classList.remove('is-linux'); }
-    else if (wanted.indexOf('linux') === 0) { d.classList.add('is-linux'); d.classList.remove('is-mac'); }
-    var file = files[wanted] || (d.classList.contains('is-mac') || d.classList.contains('is-linux') ? null : files.windows);
-    if (file) setTimeout(function () { location.href = file; }, 800);
+    var c = document.documentElement.classList, hash = location.hash.slice(1);
+    if (c.contains('is-mobile')) return;
+    var manual = hash.indexOf('choose') === 0, wanted = manual ? hash.slice(7) : hash;
+    if (wanted === 'windows') { c.remove('is-mac'); c.remove('is-linux'); }
+    else if (wanted.indexOf('mac') === 0) { c.add('is-mac'); c.remove('is-linux'); }
+    else if (wanted.indexOf('linux') === 0) { c.add('is-linux'); c.remove('is-mac'); }
+    var os = c.contains('is-mac') ? 'mac' : c.contains('is-linux') ? 'linux' : 'windows';
+    var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (entry && entry.type === 'back_forward') manual = true;
+    var chosen = manual ? null : files[wanted] ? wanted : (!hash && os === 'windows' ? 'windows' : null);
+    var timer = null;
+    if (chosen) { c.add('dl-start'); timer = setTimeout(function () { timer = null; location.href = files[chosen]; }, 800); }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link || !timer) return;
+      for (var id in files) if (link.href === files[id]) { clearTimeout(timer); timer = null; }
+    });
+    window.addEventListener('pagehide', function () { if (timer) { clearTimeout(timer); timer = null; } });
+    document.addEventListener('DOMContentLoaded', function () {
+      var kept = chosen || (files[wanted] ? wanted : os), name = chosen && files[chosen].slice(files[chosen].lastIndexOf('/') + 1);
+      if (chosen) {
+        [].forEach.call(document.querySelectorAll('.dl-file'), function (node) { node.textContent = name; });
+        document.getElementById('dl-manual').href = files[chosen];
+      }
+      var row = document.getElementById(files[wanted] ? wanted : chosen || '');
+      if (row) row.classList.add('is-chosen');
+      var steps = document.getElementById('install-' + os);
+      if (steps) steps.open = true;
+      [].forEach.call(document.querySelectorAll('a[hreflang]'), function (link) { link.hash = 'choose-' + kept; });
+    });
   })();</script>
+  <script src="../../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../../de/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Hauptnavigation">
+      <nav class="nav" aria-label="Hauptnavigation">
         <a href="../../de/#uses">Anwendungsfälle</a>
         <a href="../../de/#features">Funktionen</a>
         <a href="../../de/#pricing">Preise</a>
-        <a href="../../de/#faq">FAQ</a>
+        <a href="../../de/#faq">Hilfe</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Sprache"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Deutsch</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Sprache : </span><span class="lang-name">Deutsch</span><span class="lang-code" aria-hidden="true">DE</span></summary>
         <ul><li><a href="../../download/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/telecharger/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/herunterladen/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../../es/descargar/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/baixar/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../../de/herunterladen/">Download</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../../de/herunterladen/">Download</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menü</span></summary>
+        <nav aria-label="Menü">
+        <a href="../../de/#uses">Anwendungsfälle</a>
+        <a href="../../de/#features">Funktionen</a>
+        <a href="../../de/#pricing">Preise</a>
+        <a href="../../de/#faq">Hilfe</a>
+        <a class="menu-download" href="../../de/herunterladen/">Download</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
-      <h1><span class="only-win">Dein Download startet</span><span class="only-mac">Aval für Mac herunterladen</span><span class="only-linux">Aval für Linux herunterladen</span></h1>
-      <p class="lead only-win">Aval_Setup.exe wird heruntergeladen. Öffne die Datei, wenn der Download fertig ist.</p>
-      <p class="lead only-mac">Wähle die Version für deinen Mac. Der Download startet sofort.</p>
-      <p class="lead only-linux">Wähle dein Paket. Der Download startet sofort.</p>
-      <p class="lead mobile-only">Aval läuft auf Windows-PCs, Macs und Linux-Computern. Öffne diese Seite auf deinem Computer, um es herunterzuladen.</p>
-      <div class="actions only-win">
-        <a class="btn btn-primary" id="windows" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Der Download startet nicht? Klick hier.</a>
+    <section class="page-head download-head container">
+      <h1><span class="when-start">Dein Download startet</span><span class="when-idle only-win">Aval herunterladen</span><span class="when-idle only-mac">Aval für Mac herunterladen</span><span class="when-idle only-linux">Aval für Linux herunterladen</span><span class="only-mobile">Aval läuft auf dem Computer</span></h1>
+      <p class="lead when-start"><strong class="dl-file">Aval_Setup.exe</strong> wird heruntergeladen. Öffne die Datei, wenn der Download fertig ist.</p>
+      <p class="lead when-idle only-win">Wähle die Datei, die zu deinem Computer passt.</p>
+      <p class="lead when-idle only-mac">Wähle die Version für deinen Mac: Der Download startet beim Klick.</p>
+      <p class="lead when-idle only-linux">Wähle dein Paket: Der Download startet beim Klick.</p>
+      <p class="lead only-mobile">Aval wird auf einem Windows-PC, einem Mac oder einem Linux-Computer installiert. Auf diesem Gerät wird nichts heruntergeladen: Öffne diese Seite auf deinem Computer.</p>
+      <div class="actions when-start">
+        <a class="btn btn-secondary" id="dl-manual" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Der Download startet nicht? Klick hier.</a>
       </div>
-      <div class="actions only-mac">
-        <a class="btn btn-primary" id="mac-arm64" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Apple Silicon (ab M1)</a>
-        <a class="btn btn-secondary" id="mac-x64" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg">Mac mit Intel</a>
+      <div class="actions when-idle only-win">
+        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Für Windows herunterladen (.exe)</a>
       </div>
-      <div class="actions only-linux">
-        <a class="btn btn-primary" id="linux-appimage" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>AppImage (alle Distributionen)</a>
-        <a class="btn btn-secondary" id="linux-deb" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb">.deb (Ubuntu, Debian, Mint)</a>
+      <div class="actions when-idle only-mac">
+        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Apple Silicon (ab M1)</a>
+        <a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Mac mit Intel</a>
       </div>
-      <p class="note only-mac">Unsicher? Apple-Menü &gt; Über diesen Mac: „Chip Apple M…“ ist Apple Silicon, „Prozessor Intel“ ist Intel.</p>
-      <p class="note only-linux">Das AppImage läuft überall und aktualisiert sich selbst. Das .deb installiert Aval in dein Anwendungsmenü.</p>
-      <p class="note">Version 1.7.7 · <span class="only-win">Größe 179 MB · Windows 10 / 11 (64-bit)</span><span class="only-mac">macOS 12 oder neuer</span><span class="only-linux">64-Bit: Ubuntu, Debian, Mint, Fedora, Arch …</span> · <a href="../../de/neuigkeiten/">Neuigkeiten, Version und SHA-256</a></p>
-      <p class="note only-win">Das Installationsprogramm ist noch nicht signiert, daher kann Windows ein blaues SmartScreen-Fenster zeigen: siehe Schritt 2. <a href="../../de/neuigkeiten/#checksum">SHA-256 prüfen</a></p>
+      <div class="actions when-idle only-linux">
+        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>AppImage (alle Distributionen)</a>
+        <a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>.deb (Ubuntu, Debian, Mint)</a>
+      </div>
+      <div class="actions only-mobile">
+        <a class="btn btn-primary" href="#versions">Desktop-Versionen ansehen</a>
+        <button type="button" class="btn btn-secondary copy" data-copy="https://avaldownloader.com/de/#download" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="share-url" hidden>Link zu den Desktop-Versionen kopieren</button>
+      </div>
+      <p class="note only-mobile"><span class="share-url" id="share-url">https://avaldownloader.com/de/#download</span></p>
+      <p class="note when-idle only-mac">Unsicher? Apple-Menü &gt; Über diesen Mac: „Chip Apple M…“ ist Apple Silicon, „Prozessor Intel“ ist Intel.</p>
+      <p class="note when-idle only-linux">Das AppImage läuft überall und aktualisiert sich selbst. Das .deb installiert Aval in dein Anwendungsmenü.</p>
+      <p class="note">Version 1.7.7 · <time datetime="2026-12-22">22. Dezember 2026</time><span class="only-win"> · Aval_Setup.exe, 179 MB</span> · <a href="../../de/neuigkeiten/">Neuigkeiten, Version und SHA-256</a></p>
+      <p class="note only-win">Das Installationsprogramm für Windows ist nicht mit einem Zertifikat signiert: SmartScreen kann beim ersten Start ein blaues Fenster anzeigen. <a href="#versions">SHA-256 prüfen</a></p>
+      <p class="note"><a href="#versions">Anderes System? Alle Versionen ansehen</a></p>
+      <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section container" id="versions" aria-labelledby="versions-title">
+      <h2 id="versions-title">Alle Versionen</h2>
+      <p class="intro">Jeder Link führt direkt zur Datei der Version 1.7.7. Vergleiche den SHA-256 deiner Datei mit dem hier angegebenen.</p>
+      <table class="files" role="table">
+          <thead role="rowgroup" class="sr-only"><tr role="row"><th scope="col" role="columnheader">Datei</th><th scope="col" role="columnheader">SHA-256</th><th scope="col" role="columnheader">Herunterladen</th></tr></thead>
+          <tbody role="rowgroup">
+          <tr role="row" id="windows">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Setup.exe</span><span class="file-for">Windows 10 und 11 (64 Bit)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-windows"><code class="hash"><span>606d3d01</span><wbr><span>cb49dafe</span><wbr><span>5e04474e</span><wbr><span>4023e990</span><wbr><span>0cf70fa2</span><wbr><span>6df4c21e</span><wbr><span>74fd1dd7</span><wbr><span>0b612024</span></code></span> <button type="button" class="copy" data-copy="606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-windows" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_Setup.exe</span></button></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Herunterladen<span class="sr-only"> Aval_Setup.exe</span></a></td>
+          </tr>
+          <tr role="row" id="mac-arm64">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_arm64.dmg</span><span class="file-for">macOS · Apple Silicon (ab M1)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-mac-arm64"><code class="hash"><span>5383bdb2</span><wbr><span>e26963ab</span><wbr><span>7e43198e</span><wbr><span>6bd4d0d8</span><wbr><span>a73735b0</span><wbr><span>87c64610</span><wbr><span>4e4babae</span><wbr><span>29472bc3</span></code></span> <button type="button" class="copy" data-copy="5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-mac-arm64" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_macOS_arm64.dmg</span></button></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Herunterladen<span class="sr-only"> Aval_macOS_arm64.dmg</span></a></td>
+          </tr>
+          <tr role="row" id="mac-x64">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_x64.dmg</span><span class="file-for">macOS · Mac mit Intel</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-mac-x64"><code class="hash"><span>cf53fb7c</span><wbr><span>4fb887f6</span><wbr><span>cf955f02</span><wbr><span>e45c2ef4</span><wbr><span>5d3c3d65</span><wbr><span>e7c20a55</span><wbr><span>6c47392e</span><wbr><span>de6e0470</span></code></span> <button type="button" class="copy" data-copy="cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-mac-x64" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_macOS_x64.dmg</span></button></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Herunterladen<span class="sr-only"> Aval_macOS_x64.dmg</span></a></td>
+          </tr>
+          <tr role="row" id="linux-appimage">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_x86_64.AppImage</span><span class="file-for">Linux · AppImage (alle Distributionen)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-linux-appimage"><code class="hash"><span>b72de10e</span><wbr><span>12de44f6</span><wbr><span>d36af4ab</span><wbr><span>52da2e80</span><wbr><span>00c8206a</span><wbr><span>b3ec4a54</span><wbr><span>a01de5d8</span><wbr><span>3354742e</span></code></span> <button type="button" class="copy" data-copy="b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-linux-appimage" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_Linux_x86_64.AppImage</span></button></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Herunterladen<span class="sr-only"> Aval_Linux_x86_64.AppImage</span></a></td>
+          </tr>
+          <tr role="row" id="linux-deb">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_amd64.deb</span><span class="file-for">Linux · .deb (Ubuntu, Debian, Mint)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-linux-deb"><code class="hash"><span>32ee5958</span><wbr><span>dc291a33</span><wbr><span>96bbd7c3</span><wbr><span>1866c713</span><wbr><span>427fd54a</span><wbr><span>a4e875bd</span><wbr><span>27c561db</span><wbr><span>7d1fe376</span></code></span> <button type="button" class="copy" data-copy="32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376" data-done="Kopiert" data-fail="Kopieren nicht möglich: Markiere den Text von Hand." data-select="sha-linux-deb" hidden>Kopieren<span class="sr-only"> SHA-256 · Aval_Linux_amd64.deb</span></button></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Herunterladen<span class="sr-only"> Aval_Linux_amd64.deb</span></a></td>
+          </tr>
+          </tbody>
+        </table>
+        <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+      <ul class="check-how small">
+        <li>Um deine Datei zu prüfen, öffne PowerShell in deinem Ordner „Downloads“ und gib ein: Get-FileHash Aval_Setup.exe</li>
+        <li>Öffne auf dem Mac das Terminal in deinem Download-Ordner und gib ein: shasum -a 256 Aval_macOS_arm64.dmg</li>
+        <li>Im Terminal, in deinem Download-Ordner: sha256sum Aval_Linux_x86_64.AppImage</li>
+      </ul>
     </section>
 
     <section class="section container" aria-labelledby="steps-title">
-      <h2 id="steps-title">Aval in drei Schritten installieren</h2>
-      <ol class="steps steps-row only-win">
-        <li><strong>Aval_Setup.exe öffnen</strong><span>Über die Download-Leiste deines Browsers oder aus deinem Ordner „Downloads“.</span></li>
-        <li><strong>Wenn Windows ein blaues Fenster zeigt</strong><span>Klick auf „Weitere Informationen“, dann auf „Trotzdem ausführen“. Aval ist neu und unabhängig, deshalb kennt SmartScreen es noch nicht gut.</span></li>
-        <li><strong>Den ersten Link einfügen</strong><span>Aval öffnet sich mit allen Funktionen, 14 Tage lang freigeschaltet. Kopiere einen Link und drücke Ctrl+V im Fenster.</span></li>
-      </ol>
-      <ol class="steps steps-row only-mac">
-        <li><strong>Öffne die .dmg-Datei</strong><span>Aus den Downloads deines Browsers oder deinem Download-Ordner.</span></li>
-        <li><strong>Zieh Aval in Programme</strong><span>Öffne Aval danach aus dem Ordner Programme oder dem Launchpad.</span></li>
-        <li><strong>Aktiviere die Safari-Erweiterung</strong><span>Optional: Safari &gt; Einstellungen &gt; Erweiterungen, Aval ankreuzen. Sie schickt Links an die App und teilt deine Anmeldung bei einer Website mit deiner Zustimmung.</span></li>
-      </ol>
-      <ol class="steps steps-row only-linux">
-        <li><strong>AppImage: ausführbar machen</strong><span>Rechtsklick auf die Datei &gt; Eigenschaften &gt; Als Programm ausführen erlauben. Im Terminal: chmod +x Aval_Linux_x86_64.AppImage</span></li>
-        <li><strong>Aval öffnen</strong><span>Doppelklick auf das AppImage. Keine Installation nötig, es aktualisiert sich selbst.</span></li>
-        <li><strong>Oder das .deb installieren</strong><span>Öffne es mit deiner Softwareverwaltung oder im Terminal: sudo apt install ./Aval_Linux_amd64.deb</span></li>
-      </ol>
+      <h2 id="steps-title">Aval installieren</h2>
+      <div class="install">
+        <details class="fold" id="install-windows">
+            <summary>Windows</summary>
+            <ol class="steps">
+              <li><strong>Aval_Setup.exe öffnen</strong><span>Über die Download-Leiste deines Browsers oder aus deinem Ordner „Downloads“.</span></li>
+              <li><strong>Wenn Windows ein blaues Fenster zeigt</strong><span>Prüfe im Zweifel zuerst den SHA-256 der Datei. Klick dann auf „Weitere Informationen“ und auf „Trotzdem ausführen“.</span></li>
+              <li><strong>Den ersten Link einfügen</strong><span>Aval öffnet sich mit allen Funktionen, 14 Tage lang freigeschaltet. Kopiere einen Link und drücke Ctrl+V im Fenster.</span></li>
+            </ol>
+          </details>
+        <details class="fold" id="install-mac">
+            <summary>macOS</summary>
+            <ol class="steps">
+              <li><strong>Öffne die .dmg-Datei</strong><span>Aus den Downloads deines Browsers oder deinem Download-Ordner.</span></li>
+              <li><strong>Zieh Aval in Programme</strong><span>Öffne Aval danach aus dem Ordner Programme oder dem Launchpad.</span></li>
+              <li><strong>Aktiviere die Safari-Erweiterung</strong><span>Optional: Safari &gt; Einstellungen &gt; Erweiterungen, Aval ankreuzen. Sie schickt Links an die App und teilt deine Anmeldung bei einer Website mit deiner Zustimmung.</span></li>
+            </ol>
+          </details>
+        <details class="fold" id="install-linux">
+            <summary>Linux</summary>
+            <ol class="steps">
+              <li><strong>AppImage: ausführbar machen</strong><span>Rechtsklick auf die Datei &gt; Eigenschaften &gt; Als Programm ausführen erlauben. Im Terminal: chmod +x Aval_Linux_x86_64.AppImage</span></li>
+              <li><strong>Aval öffnen</strong><span>Doppelklick auf das AppImage. Keine Installation nötig, es aktualisiert sich selbst.</span></li>
+              <li><strong>Oder das .deb installieren</strong><span>Öffne es mit deiner Softwareverwaltung oder im Terminal: sudo apt install ./Aval_Linux_amd64.deb</span></li>
+            </ol>
+          </details>
+      </div>
     </section>
 
     <section class="section container">
-      <aside class="callout" id="extension" aria-labelledby="extension-title">
-        <p class="tag">Browser-Erweiterung</p>
-        <h2 id="extension-title" class="h3">Den Aval-Button zu Chrome, Edge oder Brave hinzufügen</h2>
-        <p>Die Erweiterung fügt Videos und Bildern einen Download-Button hinzu und übergibt die Downloads deines Browsers an Aval. Sie verbindet sich selbst mit der App, ohne Code. Bis sie im Chrome Web Store erscheint, kannst du sie in einer Minute von Hand installieren.</p>
-        <p class="only-mac"><strong>Auf dem Mac ist die Safari-Erweiterung in Aval enthalten: Aktiviere sie unter Safari &gt; Einstellungen &gt; Erweiterungen.</strong></p>
-        <p class="callout-action"><a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Extension.zip">Erweiterung herunterladen (.zip)</a></p>
-        <ol class="steps">
-          <li><strong>Datei entpacken</strong><span>Lege den Ordner „Aval-extension“ an einen festen Ort, zum Beispiel in Dokumente: Der Browser lädt ihn von dort.</span></li>
-          <li><strong>Erweiterungsseite öffnen</strong><span>Gib chrome://extensions in die Adressleiste ein (edge://extensions in Edge) und aktiviere oben rechts den „Entwicklermodus“.</span></li>
-          <li><strong>„Entpackte Erweiterung laden“ klicken</strong><span>Wähle den Ordner „Aval-extension“. Ist Aval geöffnet, verbindet sich die Erweiterung von selbst.</span></li>
-        </ol>
+      <aside class="extension" id="extension" aria-labelledby="extension-title">
+        <div class="extension-text">
+          <p class="tag">Browser-Erweiterung</p>
+          <h2 id="extension-title" class="h3">Der Aval-Button in deinem Browser</h2>
+          <p>Die Erweiterung fügt Videos und Bildern einen Download-Button hinzu und übergibt die Downloads deines Browsers an Aval. Sie verbindet sich selbst mit der App, ohne Code. Deine Anmeldung bei einer Website wird nur für diese eine Website und erst nach deiner Zustimmung geteilt.</p>
+          <p><a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Extension.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Erweiterung herunterladen (.zip)</a></p>
+          <details class="fold">
+            <summary>Erweiterung von Hand installieren (Chrome, Edge, Brave)</summary>
+            <ol class="steps">
+              <li><strong>Datei entpacken</strong><span>Lege den Ordner „Aval-extension“ an einen festen Ort, zum Beispiel in Dokumente: Der Browser lädt ihn von dort.</span></li>
+              <li><strong>Erweiterungsseite öffnen</strong><span>Gib chrome://extensions in die Adressleiste ein (edge://extensions in Edge) und aktiviere oben rechts den „Entwicklermodus“.</span></li>
+              <li><strong>„Entpackte Erweiterung laden“ klicken</strong><span>Wähle den Ordner „Aval-extension“. Ist Aval geöffnet, verbindet sich die Erweiterung von selbst.</span></li>
+            </ol>
+          </details>
+        </div>
+        <dl class="browsers">
+          <div><dt>Chrome, Edge, Brave</dt><dd>Von Hand aus der .zip-Datei installiert, in einer Minute. Die Einträge in den Stores werden gerade geprüft.</dd></div>
+          <div><dt>Safari</dt><dd>Die Erweiterung ist in der Mac-App enthalten: Aktiviere sie unter Safari &gt; Einstellungen &gt; Erweiterungen.</dd></div>
+          <div><dt>Firefox</dt><dd>Die Erweiterung wurde bei Mozillas Add-on-Store eingereicht. Sobald sie veröffentlicht ist, findest du sie hier.</dd></div>
+        </dl>
       </aside>
       <p class="note">Lade nur herunter, wozu du berechtigt bist: deine eigenen Videos, freie Inhalte oder Inhalte, deren Urheber es erlaubt.</p>
     </section>
@@ -124,8 +230,9 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 und 11 · macOS 12 oder neuer · Linux (64-Bit)</p>
+          <p><a href="../../de/neuigkeiten/">Version 1.7.7</a> · <time datetime="2026-12-22">22. Dezember 2026</time></p>
         </div>
-        <nav aria-label="Anleitungen nach Website"><ul><li><a href="../../de/twitch-vod-herunterladen/">Twitch-VODs herunterladen</a></li><li><a href="../../de/livestreams-aufnehmen/">Livestreams automatisch aufnehmen</a></li><li><a href="../../de/idm-alternative/">Eine Alternative zu IDM</a></li><li><a href="../../de/youtube-video-herunterladen/">YouTube-Videos herunterladen</a></li><li><a href="../../de/kick-vod-herunterladen/">Kick-VODs herunterladen</a></li><li><a href="../../de/tiktok-instagram-x-video-herunterladen/">Videos aus sozialen Netzwerken herunterladen</a></li></ul></nav>
+        <nav aria-label="Anleitungen"><ul><li><a href="../../de/twitch-vod-herunterladen/">Twitch-VODs herunterladen</a></li><li><a href="../../de/livestreams-aufnehmen/">Livestreams automatisch aufnehmen</a></li><li><a href="../../de/idm-alternative/">Eine Alternative zu IDM</a></li><li><a href="../../de/youtube-video-herunterladen/">YouTube-Videos herunterladen</a></li><li><a href="../../de/kick-vod-herunterladen/">Kick-VODs herunterladen</a></li><li><a href="../../de/tiktok-instagram-x-video-herunterladen/">Videos aus sozialen Netzwerken herunterladen</a></li></ul></nav>
         <ul><li><a href="../../de/herunterladen/">Download</a></li><li><a href="../../de/neuigkeiten/">Neuigkeiten</a></li><li><a href="../../privacy.html">Datenschutz</a></li></ul>
         <ul class="footer-langs"><li><a href="../../download/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/telecharger/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/herunterladen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/descargar/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/baixar/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>

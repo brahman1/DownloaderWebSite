@@ -27,55 +27,85 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/es/"},{"@type":"ListItem","position":2,"name":"Alternativa a IDM","item":"https://avaldownloader.com/es/alternativa-idm/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Aval es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí: 14 días con todo desbloqueado y después una versión gratuita con límites (1080p, 2 descargas a la vez). Aval Pro los elimina."}},{"@type":"Question","name":"¿Aval captura las descargas de mi navegador?","acceptedAnswer":{"@type":"Answer","text":"Sí, con su extensión para Chrome, Edge y Brave. Se conecta sola a la app, sin código. Mientras llega a las tiendas, se instala a mano en un minuto."}},{"@type":"Question","name":"¿Puedo conservar los dos programas?","acceptedAnswer":{"@type":"Answer","text":"Sí. Aval se instala por separado. Si las dos extensiones del navegador están activas, desactiva la captura de descargas en una de ellas para que no capturen el mismo archivo."}}]}</script>
+  <script src="../../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Ir al contenido</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../../es/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Principal">
+      <nav class="nav" aria-label="Principal">
         <a href="../../es/#uses">Casos de uso</a>
         <a href="../../es/#features">Funciones</a>
         <a href="../../es/#pricing">Precios</a>
-        <a href="../../es/#faq">FAQ</a>
+        <a href="../../es/#faq">Ayuda</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Español</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Idioma : </span><span class="lang-name">Español</span><span class="lang-code" aria-hidden="true">ES</span></summary>
         <ul><li><a href="../../idm-alternative/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/alternative-idm/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/idm-alternative/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/alternativa-idm/" lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="../../pt-br/alternativa-idm/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../../es/descargar/">Descargar</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../../es/descargar/">Descargar</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menú</span></summary>
+        <nav aria-label="Menú">
+        <a href="../../es/#uses">Casos de uso</a>
+        <a href="../../es/#features">Funciones</a>
+        <a href="../../es/#pricing">Precios</a>
+        <a href="../../es/#faq">Ayuda</a>
+        <a class="menu-download" href="../../es/descargar/">Descargar</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
-      <nav class="breadcrumb" aria-label="Ruta de navegación">
-        <a href="../../es/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Alternativa a IDM</span>
-      </nav>
-      <h1>Una alternativa a Internet Download Manager que también gestiona directos y torrents</h1>
-      <p class="lead">Aval acelera las descargas de archivos como un gestor de descargas clásico y añade lo que normalmente requiere otros programas: torrents, sitios de vídeo y grabación automática de canales en directo.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
+    <section class="guide-head container">
+      <div class="guide-intro">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="../../es/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Alternativa a IDM</span>
+        </nav>
+        <h1>Una alternativa a Internet Download Manager que también gestiona directos y torrents</h1>
+        <p class="lead">Aval descarga archivos con varias conexiones, como un gestor de descargas clásico, y añade lo que normalmente exige otros programas: torrents, sitios de vídeo y grabación automática de canales en directo.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span><span class="only-mobile">Ver las versiones de escritorio</span></a>
+        </div>
+        <p class="note trial-note">14 días de Pro y, después, una versión gratuita. <a href="../../es/#pricing">Ver los límites</a></p>
       </div>
-      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+, Linux · Interfaz en inglés y francés</p>
-      <picture class="shot">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
-        <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
-        <source type="image/webp" srcset="../../assets/img/aval-downloads-en-light.webp">
-        <img src="../../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="La ventana de Aval: una lista con la grabación de un directo, vídeos, archivos y un torrent en curso, y un panel que muestra las 16 conexiones y la curva de velocidad del archivo seleccionado." fetchpriority="high" decoding="async">
-      </picture>
+      <div class="guide-steps">
+        <h2 id="steps-title">Cómo descargar un archivo grande con Aval</h2>
+        <ol class="steps" aria-labelledby="steps-title">
+          <li><strong>Pega el enlace</strong><span>O deja que la extensión del navegador envíe la descarga a Aval.</span></li>
+          <li><strong>Aval divide el archivo</strong><span>Hasta 16 conexiones descargan las partes en paralelo. Una vista en tiempo real muestra cómo se llena cada una.</span></li>
+          <li><strong>Se reanuda tras un corte</strong><span>Conexión perdida, PC reiniciado: la descarga continúa donde se detuvo, cuando el servidor lo permite.</span></li>
+        </ol>
+      </div>
     </section>
 
-    <section class="section container" aria-labelledby="steps-title">
-      <h2 id="steps-title">Cómo descargar un archivo más rápido</h2>
-      <ol class="steps steps-row">
-        <li><strong>Pega el enlace</strong><span>O deja que la extensión del navegador envíe la descarga a Aval.</span></li>
-        <li><strong>Aval divide el archivo</strong><span>Hasta 16 conexiones descargan las partes en paralelo. Una vista en tiempo real muestra cómo se llena cada una.</span></li>
-        <li><strong>Se reanuda tras un corte</strong><span>Conexión perdida, PC reiniciado: la descarga continúa donde se detuvo.</span></li>
-      </ol>
+    <section class="container guide-figure">
+      <figure class="figure figure-files">
+        <div class="collage">
+        <div class="frame crop crop-rows">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
+            <source type="image/webp" srcset="../../assets/img/aval-downloads-en-light.webp">
+            <img src="../../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="Tres líneas de la cola de Aval: un torrent al 17 %, la imagen ISO de Ubuntu al 38 % con su barra dividida en segmentos y un vídeo al 63 %." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="frame crop crop-panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
+            <source type="image/webp" srcset="../../assets/img/aval-downloads-en-light.webp">
+            <img src="../../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="Panel de detalle de la imagen ISO de Ubuntu: 38 %, 23,9 MB/s y 16 conexiones activas representadas por 16 casillas." loading="lazy" decoding="async">
+          </picture>
+        </div>
+        </div>
+        <figcaption><p>Un torrent, una imagen ISO y un vídeo avanzan juntos. El panel de detalle de la ISO muestra sus 16 conexiones activas.</p><p class="shot-note">Captura de demostración hecha con Aval Pro: varios canales y varias tareas a la vez. La aplicación está en inglés y francés; la imagen muestra la interfaz en inglés. <a class="zoom" href="../../assets/img/aval-downloads-en-light.png" data-zoom data-close="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver la captura completa</a></p></figcaption>
+      </figure>
     </section>
 
     <section class="section container prose">
@@ -105,28 +135,39 @@
       </div>
     </section>
 
+    <section class="section container" aria-labelledby="limits-title">
+      <div class="limits">
+        <h2 id="limits-title">¿Cuál elegir?</h2>
+        <ul>
+          <li>Usas Mac o Linux, o cambias de un sistema a otro: Aval funciona en los tres; IDM, en Windows.</li>
+          <li>Solo descargas archivos desde tu navegador, en Windows: IDM, con sus 32 conexiones y su integración veterana, sigue siendo una buena opción.</li>
+          <li>También quieres vídeos, torrents o grabación de directos en la misma cola: para eso está hecho Aval.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section container" aria-labelledby="table-title">
       <h2 id="table-title">Aval e Internet Download Manager, lado a lado</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-title">
-        <table>
-          <thead><tr><td></td><th scope="col">Aval</th><th scope="col">Internet Download Manager</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Conexiones por archivo</th><td>Hasta 16</td><td>Hasta 32</td></tr>
-            <tr><th scope="row">Torrents y enlaces magnet</th><td>Sí</td><td>No</td></tr>
-            <tr><th scope="row">Sitios de vídeo</th><td>Pega el enlace de la página, más de 1000 sitios</td><td>Mediante la integración con el navegador</td></tr>
-            <tr><th scope="row">Grabación automática de canales en directo</th><td>Sí</td><td>No</td></tr>
-            <tr><th scope="row">Cola y programador</th><td>Sí</td><td>Sí</td></tr>
-            <tr><th scope="row">Prueba gratuita</th><td>14 días, luego gratis con límites</td><td>30 días</td></tr>
+      <table class="compare" role="table" aria-labelledby="table-title">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Aval</th><th scope="col" role="columnheader">Internet Download Manager</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Sistemas</th><td role="cell" data-label="Aval">Windows, macOS, Linux</td><td role="cell" data-label="Internet Download Manager">Windows</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Conexiones por archivo</th><td role="cell" data-label="Aval">Hasta 16</td><td role="cell" data-label="Internet Download Manager">Hasta 32</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Reanudación tras un corte</th><td role="cell" data-label="Aval">Sí, si el servidor lo permite</td><td role="cell" data-label="Internet Download Manager">Sí, si el servidor lo permite</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Torrents y enlaces magnet</th><td role="cell" data-label="Aval">Sí</td><td role="cell" data-label="Internet Download Manager">No</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Sitios de vídeo</th><td role="cell" data-label="Aval">Pega el enlace de la página, más de 1000 sitios</td><td role="cell" data-label="Internet Download Manager">Mediante la integración con el navegador</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Grabación automática de canales en directo</th><td role="cell" data-label="Aval">Sí</td><td role="cell" data-label="Internet Download Manager">No</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Cola y programador</th><td role="cell" data-label="Aval">Sí</td><td role="cell" data-label="Internet Download Manager">Sí</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Prueba gratuita</th><td role="cell" data-label="Aval">14 días, luego gratis con límites</td><td role="cell" data-label="Internet Download Manager">30 días</td></tr>
           </tbody>
         </table>
-      </div>
       <p class="note">Comparación basada en las listas públicas de funciones, comprobadas en diciembre de 2026.</p>
     </section>
 
     <section class="section container" aria-labelledby="faq-title">
       <h2 id="faq-title">Preguntas sobre el cambio</h2>
       <div class="faq-list">
-        <details>
+        <details open>
           <summary>¿Aval es gratis?</summary>
           <p>Sí: 14 días con todo desbloqueado y después una versión gratuita con límites (1080p, 2 descargas a la vez). Aval Pro los elimina.</p>
         </details>
@@ -145,9 +186,9 @@
       <div class="cta-band">
         <h2>Prueba Aval en tu próxima descarga</h2>
         <p>Prueba Pro de 14 días, luego gratis. Sin necesidad de cuenta.</p>
-        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span><span class="only-mobile">Ver las versiones de escritorio</span></a>
       </div>
-      <h2 class="h-small">También con Aval</h2>
+      <h2 class="h-small">Otras guías</h2>
       <ul class="more-list">
         <li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch<span aria-hidden="true"> →</span></a></li>
         <li><a href="../../es/grabar-directos/">Grabar directos automáticamente<span aria-hidden="true"> →</span></a></li>
@@ -163,8 +204,9 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 y 11 · macOS 12 o posterior · Linux (64 bits)</p>
+          <p><a href="../../es/novedades/">Versión 1.7.7</a> · <time datetime="2026-12-22">22 de diciembre de 2026</time></p>
         </div>
-        <nav aria-label="Guías por sitio"><ul><li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch</a></li><li><a href="../../es/grabar-directos/">Grabar directos automáticamente</a></li><li><a href="../../es/alternativa-idm/">Una alternativa a IDM</a></li><li><a href="../../es/descargar-video-youtube/">Descargar vídeos de YouTube</a></li><li><a href="../../es/descargar-vod-kick/">Descargar VOD de Kick</a></li><li><a href="../../es/descargar-video-tiktok-instagram-x/">Descargar vídeos de redes sociales</a></li></ul></nav>
+        <nav aria-label="Guías"><ul><li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch</a></li><li><a href="../../es/grabar-directos/">Grabar directos automáticamente</a></li><li><a href="../../es/alternativa-idm/">Una alternativa a IDM</a></li><li><a href="../../es/descargar-video-youtube/">Descargar vídeos de YouTube</a></li><li><a href="../../es/descargar-vod-kick/">Descargar VOD de Kick</a></li><li><a href="../../es/descargar-video-tiktok-instagram-x/">Descargar vídeos de redes sociales</a></li></ul></nav>
         <ul><li><a href="../../es/descargar/">Descargar</a></li><li><a href="../../es/novedades/">Novedades</a></li><li><a href="../../privacy.html">Privacidad</a></li></ul>
         <ul class="footer-langs"><li><a href="../../idm-alternative/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/alternative-idm/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/idm-alternative/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/alternativa-idm/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/alternativa-idm/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>

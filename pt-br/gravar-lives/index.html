@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravar lives automaticamente: Twitch, Kick e YouTube | Aval</title>
-  <meta name="description" content="O Aval monitora seus canais e grava cada live da Twitch, da Kick e do YouTube desde o primeiro minuto, mesmo quando você não está. Para Windows, Mac e Linux.">
+  <meta name="description" content="O Aval monitora seus canais da Twitch, da Kick e do YouTube e começa a gravar quando uma live começa, mesmo com você longe. Para Windows, Mac e Linux.">
   <link rel="canonical" href="https://avaldownloader.com/pt-br/gravar-lives/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/record-live-streams/">
   <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/enregistrer-live-twitch/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gravar lives automaticamente: Twitch, Kick e YouTube | Aval">
-  <meta property="og:description" content="O Aval monitora seus canais e grava cada live da Twitch, da Kick e do YouTube desde o primeiro minuto, mesmo quando você não está. Para Windows, Mac e Linux.">
+  <meta property="og:description" content="O Aval monitora seus canais da Twitch, da Kick e do YouTube e começa a gravar quando uma live começa, mesmo com você longe. Para Windows, Mac e Linux.">
   <meta property="og:url" content="https://avaldownloader.com/pt-br/gravar-lives/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -27,55 +27,76 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Gravar lives","item":"https://avaldownloader.com/pt-br/gravar-lives/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Meu computador precisa ficar ligado?","acceptedAnswer":{"@type":"Answer","text":"Sim. A gravação acontece no seu PC, então ele precisa estar ligado, conectado e fora do modo de suspensão. A janela do Aval pode ficar fechada."}},{"@type":"Question","name":"O Aval consegue gravar várias lives ao mesmo tempo?","acceptedAnswer":{"@type":"Answer","text":"Sim. O número de downloads simultâneos é uma configuração: 2 na versão grátis e até 10 com o Aval Pro."}},{"@type":"Question","name":"Posso gravar lives exclusivas para inscritos?","acceptedAnswer":{"@type":"Answer","text":"Sim, se você for inscrito: faça login no site uma única vez dentro do Aval, com a sua própria conta."}},{"@type":"Question","name":"Posso gravar qualquer canal?","acceptedAnswer":{"@type":"Answer","text":"Grave apenas o que você tem o direito de guardar: suas próprias lives ou aquelas cujo autor permite."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Meu computador precisa ficar ligado?","acceptedAnswer":{"@type":"Answer","text":"Sim. A gravação acontece no seu PC, então ele precisa estar ligado, conectado e fora do modo de suspensão. A janela do Aval pode ficar fechada."}},{"@type":"Question","name":"O Aval consegue gravar várias lives ao mesmo tempo?","acceptedAnswer":{"@type":"Answer","text":"Com o Aval Pro, sim: cada gravação conta como um dos downloads simultâneos, até 10. A versão gratuita grava uma live por vez."}},{"@type":"Question","name":"Posso gravar lives exclusivas para inscritos?","acceptedAnswer":{"@type":"Answer","text":"Sim, se você for inscrito: faça login no site uma única vez dentro do Aval, com a sua própria conta."}},{"@type":"Question","name":"Posso gravar qualquer canal?","acceptedAnswer":{"@type":"Answer","text":"Grave apenas o que você tem o direito de guardar: suas próprias lives ou aquelas cujo autor permite."}}]}</script>
+  <script src="../../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../../pt-br/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Principal">
+      <nav class="nav" aria-label="Principal">
         <a href="../../pt-br/#uses">Casos de uso</a>
         <a href="../../pt-br/#features">Recursos</a>
         <a href="../../pt-br/#pricing">Preços</a>
-        <a href="../../pt-br/#faq">FAQ</a>
+        <a href="../../pt-br/#faq">Ajuda</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Português (Brasil)</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Idioma : </span><span class="lang-name">Português (Brasil)</span><span class="lang-code" aria-hidden="true">PT</span></summary>
         <ul><li><a href="../../record-live-streams/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/enregistrer-live-twitch/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/livestreams-aufnehmen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/grabar-directos/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/gravar-lives/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../../pt-br/baixar/">Baixar</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../../pt-br/baixar/">Baixar</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></summary>
+        <nav aria-label="Menu">
+        <a href="../../pt-br/#uses">Casos de uso</a>
+        <a href="../../pt-br/#features">Recursos</a>
+        <a href="../../pt-br/#pricing">Preços</a>
+        <a href="../../pt-br/#faq">Ajuda</a>
+        <a class="menu-download" href="../../pt-br/baixar/">Baixar</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
-      <nav class="breadcrumb" aria-label="Trilha de navegação">
-        <a href="../../pt-br/">Início</a><span aria-hidden="true"> / </span><span aria-current="page">Gravar lives</span>
-      </nav>
-      <h1>Gravar lives da Twitch, Kick e YouTube automaticamente, mesmo quando você não está no PC</h1>
-      <p class="lead">Adicione os canais que você acompanha. O Aval os verifica em segundo plano e começa a gravar assim que um deles entra ao vivo na Twitch, na Kick ou no YouTube.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../pt-br/baixar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span></a>
+    <section class="guide-head container">
+      <div class="guide-intro">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <a href="../../pt-br/">Início</a><span aria-hidden="true"> / </span><span aria-current="page">Gravar lives</span>
+        </nav>
+        <h1>Gravar lives da Twitch, Kick e YouTube automaticamente, mesmo quando você não está no PC</h1>
+        <p class="lead">Adicione os canais que você acompanha. O Aval os verifica em segundo plano e começa a gravar assim que um deles entra ao vivo na Twitch, na Kick ou no YouTube.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../pt-br/baixar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span><span class="only-mobile">Ver as versões para computador</span></a>
+        </div>
+        <p class="note trial-note">14 dias de Pro e, depois, uma versão gratuita. <a href="../../pt-br/#pricing">Ver os limites</a></p>
       </div>
-      <p class="note">Teste Pro de 14 dias, depois grátis · Windows 10 e 11, macOS 12+, Linux · Interface em inglês e francês</p>
-      <picture class="shot">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-channels-en-dark.webp">
-        <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-channels-en-dark.png">
-        <source type="image/webp" srcset="../../assets/img/aval-channels-en-light.webp">
-        <img src="../../assets/img/aval-channels-en-light.png" width="1280" height="800" alt="A tela de canais monitorados do Aval: quatro canais, um deles ao vivo e sendo gravado." fetchpriority="high" decoding="async">
-      </picture>
+      <div class="guide-steps">
+        <h2 id="steps-title">Como gravar as lives de um canal</h2>
+        <ol class="steps" aria-labelledby="steps-title">
+          <li><strong>Adicione o canal</strong><span>Cole o link do canal ou importe de uma vez os canais que você segue na Twitch.</span></li>
+          <li><strong>Marque “Record its lives”</strong><span>Escolha também a frequência de verificação, até uma vez por minuto.</span></li>
+          <li><strong>Deixe o Aval em execução</strong><span>Feche a janela, se quiser: o Aval fica ao lado do relógio e grava quando uma live começa.</span></li>
+          <li><strong>Encontre a gravação</strong><span>A live aparece na fila, como um download. Quando terminar, abra o arquivo ou a pasta dele pela linha.</span></li>
+        </ol>
+      </div>
     </section>
 
-    <section class="section container" aria-labelledby="steps-title">
-      <h2 id="steps-title">Como gravar as lives de um canal</h2>
-      <ol class="steps steps-row">
-        <li><strong>Adicione o canal</strong><span>Cole o link do canal ou importe de uma só vez os canais que você segue na Twitch.</span></li>
-        <li><strong>Ative “Record its lives” (Gravar as lives do canal)</strong><span>Escolha a frequência com que o Aval verifica, a partir de uma vez por minuto.</span></li>
-        <li><strong>Deixe o Aval rodando</strong><span>Feche a janela, se quiser: o Aval fica ao lado do relógio e grava assim que uma live começa.</span></li>
-      </ol>
+    <section class="container guide-figure">
+      <figure class="figure figure-channels">
+        <div class="frame crop crop-channels">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-channels-en-dark.webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-channels-en-dark.png">
+            <source type="image/webp" srcset="../../assets/img/aval-channels-en-light.webp">
+            <img src="../../assets/img/aval-channels-en-light.png" width="1280" height="800" alt="Lista de canais monitorados no Aval: NovaPlays sendo gravado e, abaixo, Mira Stream, Pixel Forge e Atlas Docs, cada um com a caixa “Record its lives”." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <figcaption><p>A tela de canais: marque “Record its lives” nos canais que você quer gravar. NovaPlays está ao vivo e a gravação está em andamento.</p><p class="shot-note">Captura de demonstração feita com o Aval Pro: vários canais e várias tarefas ao mesmo tempo. O app está disponível em inglês e francês; a imagem mostra a interface em inglês. <a class="zoom" href="../../assets/img/aval-channels-en-light.png" data-zoom data-close="Fechar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver a captura inteira</a></p></figcaption>
+      </figure>
     </section>
 
     <section class="section container prose">
@@ -97,16 +118,28 @@
       </div>
     </section>
 
+    <section class="section container" aria-labelledby="limits-title">
+      <div class="limits">
+        <h2 id="limits-title">O que é preciso para funcionar</h2>
+        <ul>
+          <li>O computador precisa estar ligado, conectado e sem suspender, com o Aval em execução. A janela pode ficar fechada.</li>
+          <li>O Aval verifica os canais em intervalos regulares: a gravação começa na verificação seguinte ao início da live, não necessariamente no primeiro segundo.</li>
+          <li>Depois de uma queda da transmissão ou da sua conexão, o Aval reconecta e junta as partes. O que foi transmitido durante a queda pode faltar.</li>
+          <li>Grave apenas as suas lives ou aquelas cujo autor permite.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section container" aria-labelledby="faq-title">
       <h2 id="faq-title">Dúvidas sobre a gravação de lives</h2>
       <div class="faq-list">
-        <details>
+        <details open>
           <summary>Meu computador precisa ficar ligado?</summary>
           <p>Sim. A gravação acontece no seu PC, então ele precisa estar ligado, conectado e fora do modo de suspensão. A janela do Aval pode ficar fechada.</p>
         </details>
         <details>
           <summary>O Aval consegue gravar várias lives ao mesmo tempo?</summary>
-          <p>Sim. O número de downloads simultâneos é uma configuração: 2 na versão grátis e até 10 com o Aval Pro.</p>
+          <p>Com o Aval Pro, sim: cada gravação conta como um dos downloads simultâneos, até 10. A versão gratuita grava uma live por vez.</p>
         </details>
         <details>
           <summary>Posso gravar lives exclusivas para inscritos?</summary>
@@ -121,11 +154,11 @@
 
     <section class="section container">
       <div class="cta-band">
-        <h2>Não perca mais nenhuma live</h2>
+        <h2>Deixe o Aval gravar a próxima live</h2>
         <p>Teste Pro de 14 dias, depois grátis. Não precisa de conta.</p>
-        <a class="btn btn-primary" href="../../pt-br/baixar/"><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span></a>
+        <a class="btn btn-primary" href="../../pt-br/baixar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Baixar para Windows</span><span class="only-mac">Baixar para Mac</span><span class="only-linux">Baixar para Linux</span><span class="only-mobile">Ver as versões para computador</span></a>
       </div>
-      <h2 class="h-small">Também com o Aval</h2>
+      <h2 class="h-small">Outros guias</h2>
       <ul class="more-list">
         <li><a href="../../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch<span aria-hidden="true"> →</span></a></li>
         <li><a href="../../pt-br/alternativa-idm/">Uma alternativa ao IDM<span aria-hidden="true"> →</span></a></li>
@@ -141,8 +174,9 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 e 11 · macOS 12 ou mais recente · Linux (64 bits)</p>
+          <p><a href="../../pt-br/novidades/">Versão 1.7.7</a> · <time datetime="2026-12-22">22 de dezembro de 2026</time></p>
         </div>
-        <nav aria-label="Guias por site"><ul><li><a href="../../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch</a></li><li><a href="../../pt-br/gravar-lives/">Gravar lives automaticamente</a></li><li><a href="../../pt-br/alternativa-idm/">Uma alternativa ao IDM</a></li><li><a href="../../pt-br/baixar-video-youtube/">Baixar vídeos do YouTube</a></li><li><a href="../../pt-br/baixar-vod-kick/">Baixar VODs da Kick</a></li><li><a href="../../pt-br/baixar-video-tiktok-instagram-x/">Baixar vídeos de redes sociais</a></li></ul></nav>
+        <nav aria-label="Guias"><ul><li><a href="../../pt-br/baixar-vod-twitch/">Baixar VODs da Twitch</a></li><li><a href="../../pt-br/gravar-lives/">Gravar lives automaticamente</a></li><li><a href="../../pt-br/alternativa-idm/">Uma alternativa ao IDM</a></li><li><a href="../../pt-br/baixar-video-youtube/">Baixar vídeos do YouTube</a></li><li><a href="../../pt-br/baixar-vod-kick/">Baixar VODs da Kick</a></li><li><a href="../../pt-br/baixar-video-tiktok-instagram-x/">Baixar vídeos de redes sociais</a></li></ul></nav>
         <ul><li><a href="../../pt-br/baixar/">Baixar</a></li><li><a href="../../pt-br/novidades/">Novidades</a></li><li><a href="../../privacy.html">Privacidade</a></li></ul>
         <ul class="footer-langs"><li><a href="../../record-live-streams/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/enregistrer-live-twitch/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/livestreams-aufnehmen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/grabar-directos/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/gravar-lives/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>

@@ -27,55 +27,90 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/"},{"@type":"ListItem","position":2,"name":"Twitch VOD downloader","item":"https://avaldownloader.com/twitch-vod-downloader/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I download a VOD in source quality?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 1080p at 60 frames per second, in the free version too."}},{"@type":"Question","name":"Can I download several VODs at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste a list of links with batch add: they wait in the queue and download one after the other, or several at a time."}},{"@type":"Question","name":"Can I download someone else's VOD?","acceptedAnswer":{"@type":"Answer","text":"Only if you have the right to: your own broadcasts, or those whose author allows it. Respect Twitch's terms and copyright law."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I download a VOD in source quality?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 1080p at 60 frames per second, in the free version too."}},{"@type":"Question","name":"Can I download several VODs at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, with Aval Pro's batch add: paste a list of links, they wait in the queue and download one after the other, or several at a time."}},{"@type":"Question","name":"Can I download someone else's VOD?","acceptedAnswer":{"@type":"Answer","text":"Only if you have the right to: your own broadcasts, or those whose author allows it. Respect Twitch's terms and copyright law."}}]}</script>
+  <script src="../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Main">
+      <nav class="nav" aria-label="Main">
         <a href="../#uses">Use cases</a>
         <a href="../#features">Features</a>
         <a href="../#pricing">Pricing</a>
-        <a href="../#faq">FAQ</a>
+        <a href="../#faq">Help</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>English</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Language : </span><span class="lang-name">English</span><span class="lang-code" aria-hidden="true">EN</span></summary>
         <ul><li><a href="../twitch-vod-downloader/" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="../fr/telecharger-vod-twitch/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/twitch-vod-herunterladen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/descargar-vod-twitch/" lang="es" hreflang="es">Español</a></li><li><a href="../pt-br/baixar-vod-twitch/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../download/">Download</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../download/">Download</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></summary>
+        <nav aria-label="Menu">
+        <a href="../#uses">Use cases</a>
+        <a href="../#features">Features</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../#faq">Help</a>
+        <a class="menu-download" href="../download/">Download</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Twitch VOD downloader</span>
-      </nav>
-      <h1>Download Twitch VODs, highlights and clips</h1>
-      <p class="lead">Twitch deletes past broadcasts after 7 to 60 days, depending on the channel. Aval saves them to your PC in a few clicks, in the quality you choose.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../download/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span></a>
+    <section class="guide-head container">
+      <div class="guide-intro">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Twitch VOD downloader</span>
+        </nav>
+        <h1>Download Twitch VODs, highlights and clips</h1>
+        <p class="lead">Twitch deletes past broadcasts after 7 to 60 days, depending on the channel. Aval saves them to your PC in a few clicks, in the quality you choose.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../download/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span><span class="only-mobile">See the desktop versions</span></a>
+        </div>
+        <p class="note trial-note">14 days of Pro, then a free version. <a href="../#pricing">See the limits</a></p>
       </div>
-      <p class="note">14-day Pro trial, then free · Windows 10 and 11, macOS 12+, Linux · Interface in English and French</p>
-      <picture class="shot">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/img/aval-downloads-en-dark.webp">
-        <source media="(prefers-color-scheme: dark)" srcset="../assets/img/aval-downloads-en-dark.png">
-        <source type="image/webp" srcset="../assets/img/aval-downloads-en-light.webp">
-        <img src="../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="The Aval window: one list with a live recording, videos, files and a torrent in progress, and a panel showing the 16 connections and the speed curve of the selected file." fetchpriority="high" decoding="async">
-      </picture>
+      <div class="guide-steps">
+        <h2 id="steps-title">How to download a Twitch VOD</h2>
+        <ol class="steps" aria-labelledby="steps-title">
+          <li><strong>Copy the link of the VOD</strong><span>On Twitch, open the video, the highlight or the clip and copy its address.</span></li>
+          <li><strong>Paste it in Aval</strong><span>Press Ctrl+V anywhere in the window. Aval checks the link and shows the title, the length and the qualities available.</span></li>
+          <li><strong>Choose the quality and download</strong><span>The file lands in your folder. Long VODs can be paused and resumed.</span></li>
+        </ol>
+      </div>
     </section>
 
-    <section class="section container" aria-labelledby="steps-title">
-      <h2 id="steps-title">How to download a Twitch VOD</h2>
-      <ol class="steps steps-row">
-        <li><strong>Copy the link of the VOD</strong><span>On Twitch, open the video, the highlight or the clip and copy its address.</span></li>
-        <li><strong>Paste it in Aval</strong><span>Press Ctrl+V anywhere in the window. Aval checks the link and shows the title, the length and the qualities available.</span></li>
-        <li><strong>Choose the quality and download</strong><span>The file lands in your folder. Long VODs can be paused and resumed.</span></li>
-      </ol>
+    <section class="container guide-figure">
+      <figure class="figure figure-queue">
+        <div class="frame crop crop-queue">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/img/aval-downloads-en-dark.webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/aval-downloads-en-dark.png">
+            <source type="image/webp" srcset="../assets/img/aval-downloads-en-light.webp">
+            <img src="../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="Top of Aval's list of downloads: a Twitch live being recorded, a torrent, an ISO image on 16 connections, a YouTube video and a queued video." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <figcaption><p>The Aval queue: each line shows its site, its quality and its state, from the live being recorded to the file still waiting.</p><p class="shot-note">Demonstration screenshot made with Aval Pro: several channels and several tasks at once. <a class="zoom" href="../assets/img/aval-downloads-en-light.png" data-zoom data-close="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>See the whole screenshot</a></p></figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" aria-labelledby="next-title">
+      <h2 id="next-title">VOD already online, or stream still to come?</h2>
+      <div class="fork">
+        <div class="fork-item fork-here">
+          <h3>The VOD already exists</h3>
+          <p>Copy its link and follow the three steps of this page.</p>
+        </div>
+        <div class="fork-item">
+          <h3>The stream has not happened yet</h3>
+          <p>Add the channel to your watched channels: Aval will record it while it is on air, without waiting for the VOD.</p>
+          <a class="more" href="../record-live-streams/">Record lives automatically<span aria-hidden="true"> →</span></a>
+        </div>
+      </div>
     </section>
 
     <section class="section container prose">
@@ -97,16 +132,27 @@
       </div>
     </section>
 
+    <section class="section container" aria-labelledby="limits-title">
+      <div class="limits">
+        <h2 id="limits-title">Good to know before you start</h2>
+        <ul>
+          <li>Twitch deletes past broadcasts after 7 to 60 days, depending on the channel: a VOD that is already gone can no longer be downloaded.</li>
+          <li>Subscriber-only VODs need your own subscription and your own account.</li>
+          <li>Only download your own broadcasts, or those whose author allows it.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section container" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions about Twitch VODs</h2>
       <div class="faq-list">
-        <details>
+        <details open>
           <summary>Can I download a VOD in source quality?</summary>
           <p>Yes, up to 1080p at 60 frames per second, in the free version too.</p>
         </details>
         <details>
           <summary>Can I download several VODs at once?</summary>
-          <p>Yes. Paste a list of links with batch add: they wait in the queue and download one after the other, or several at a time.</p>
+          <p>Yes, with Aval Pro's batch add: paste a list of links, they wait in the queue and download one after the other, or several at a time.</p>
         </details>
         <details>
           <summary>Can I download someone else's VOD?</summary>
@@ -119,9 +165,9 @@
       <div class="cta-band">
         <h2>Save your VODs before they are gone</h2>
         <p>14-day Pro trial, then free. No account needed.</p>
-        <a class="btn btn-primary" href="../download/"><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span></a>
+        <a class="btn btn-primary" href="../download/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span><span class="only-mobile">See the desktop versions</span></a>
       </div>
-      <h2 class="h-small">Also with Aval</h2>
+      <h2 class="h-small">Other guides</h2>
       <ul class="more-list">
         <li><a href="../record-live-streams/">Record lives automatically<span aria-hidden="true"> →</span></a></li>
         <li><a href="../idm-alternative/">An alternative to IDM<span aria-hidden="true"> →</span></a></li>
@@ -137,8 +183,9 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 and 11 · macOS 12 or later · Linux (64-bit)</p>
+          <p><a href="../changelog/">Version 1.7.7</a> · <time datetime="2026-12-22">December 22, 2026</time></p>
         </div>
-        <nav aria-label="Guides by site"><ul><li><a href="../twitch-vod-downloader/">Download Twitch VODs</a></li><li><a href="../record-live-streams/">Record lives automatically</a></li><li><a href="../idm-alternative/">An alternative to IDM</a></li><li><a href="../youtube-video-downloader/">Download YouTube videos</a></li><li><a href="../kick-vod-downloader/">Download Kick VODs</a></li><li><a href="../tiktok-instagram-x-video-downloader/">Download social media videos</a></li></ul></nav>
+        <nav aria-label="Guides"><ul><li><a href="../twitch-vod-downloader/">Download Twitch VODs</a></li><li><a href="../record-live-streams/">Record lives automatically</a></li><li><a href="../idm-alternative/">An alternative to IDM</a></li><li><a href="../youtube-video-downloader/">Download YouTube videos</a></li><li><a href="../kick-vod-downloader/">Download Kick VODs</a></li><li><a href="../tiktok-instagram-x-video-downloader/">Download social media videos</a></li></ul></nav>
         <ul><li><a href="../download/">Download</a></li><li><a href="../changelog/">What's new</a></li><li><a href="../privacy.html">Privacy</a></li></ul>
         <ul class="footer-langs"><li><a href="../twitch-vod-downloader/" lang="en" hreflang="en">English</a></li><li><a href="../fr/telecharger-vod-twitch/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/twitch-vod-herunterladen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/descargar-vod-twitch/" lang="es" hreflang="es">Español</a></li><li><a href="../pt-br/baixar-vod-twitch/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>

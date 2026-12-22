@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nouveautés d'Aval : versions et sommes de contrôle</title>
+  <title>Nouveautés d'Aval&nbsp;: versions et sommes de contrôle</title>
   <meta name="description" content="Toutes les versions d'Aval, le gestionnaire de téléchargement pour Windows, Mac et Linux : nouvelles fonctions, corrections et SHA-256 de chaque installeur.">
   <link rel="canonical" href="https://avaldownloader.com/fr/nouveautes/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/changelog/">
@@ -27,61 +27,108 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
 
+  <script src="../../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../../fr/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Navigation principale">
+      <nav class="nav" aria-label="Navigation principale">
         <a href="../../fr/#uses">Usages</a>
         <a href="../../fr/#features">Fonctions</a>
         <a href="../../fr/#pricing">Tarifs</a>
-        <a href="../../fr/#faq">FAQ</a>
+        <a href="../../fr/#faq">Aide</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Langue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Français</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Langue&nbsp;: </span><span class="lang-name">Français</span><span class="lang-code" aria-hidden="true">FR</span></summary>
         <ul><li><a href="../../changelog/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/nouveautes/" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="../../de/neuigkeiten/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/novedades/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/novidades/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../../fr/telecharger/">Télécharger</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../../fr/telecharger/">Télécharger</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></summary>
+        <nav aria-label="Menu">
+        <a href="../../fr/#uses">Usages</a>
+        <a href="../../fr/#features">Fonctions</a>
+        <a href="../../fr/#pricing">Tarifs</a>
+        <a href="../../fr/#faq">Aide</a>
+        <a class="menu-download" href="../../fr/telecharger/">Télécharger</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
+    <section class="page-head container">
       <h1>Les nouveautés d'Aval</h1>
-      <p class="lead">Aval se met à jour tout seul : il vous prévient quand une nouvelle version sort. Voici ce que chaque version a apporté.</p>
-      <div class="callout checksum" id="checksum">
-        <p class="tag">Dernière version · 1.7.7</p>
-        <p><strong>SHA-256 de Aval_Setup.exe</strong></p>
-        <p><code class="hash">606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024</code></p>
-        <p class="small">Pour vérifier votre fichier, ouvrez PowerShell dans votre dossier Téléchargements et tapez : Get-FileHash Aval_Setup.exe</p>
-        <p><strong>SHA-256 des images disque Mac</strong></p>
-        <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3</code></p>
-        <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470</code></p>
-        <p class="small">Sur Mac, ouvrez le Terminal dans votre dossier Téléchargements et tapez : shasum -a 256 Aval_macOS_arm64.dmg</p>
-        <p><strong>SHA-256 des paquets Linux</strong></p>
-        <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e</code></p>
-        <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376</code></p>
-        <p class="small">Dans un terminal, dans votre dossier Téléchargements : sha256sum Aval_Linux_x86_64.AppImage</p>
+      <p class="lead">Aval se met à jour tout seul&nbsp;: il vous prévient quand une nouvelle version sort. Voici ce que chaque version a apporté.</p>
+    </section>
 
-        <p class="callout-action"><a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a></p>
+    <section class="container">
+      <div class="checksum" id="checksum">
+        <p class="tag">Dernière version</p>
+        <h2 class="h3">Version 1.7.7 <time class="date" datetime="2026-12-22">22 décembre 2026</time></h2>
+        <p>Les installeurs de cette version et leur SHA-256, pour vérifier que votre fichier est bien l'officiel.</p>
+        <table class="files" role="table">
+          <thead role="rowgroup" class="sr-only"><tr role="row"><th scope="col" role="columnheader">Fichier</th><th scope="col" role="columnheader">SHA-256</th></tr></thead>
+          <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Setup.exe</span><span class="file-for">Windows 10 et 11 (64 bits)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-windows"><code class="hash"><span>606d3d01</span><wbr><span>cb49dafe</span><wbr><span>5e04474e</span><wbr><span>4023e990</span><wbr><span>0cf70fa2</span><wbr><span>6df4c21e</span><wbr><span>74fd1dd7</span><wbr><span>0b612024</span></code></span> <button type="button" class="copy" data-copy="606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024" data-done="Copié" data-fail="Copie impossible : sélectionnez le texte à la main." data-select="sha-windows" hidden>Copier<span class="sr-only"> SHA-256 · Aval_Setup.exe</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_arm64.dmg</span><span class="file-for">macOS · Apple Silicon (M1 et plus)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-mac-arm64"><code class="hash"><span>5383bdb2</span><wbr><span>e26963ab</span><wbr><span>7e43198e</span><wbr><span>6bd4d0d8</span><wbr><span>a73735b0</span><wbr><span>87c64610</span><wbr><span>4e4babae</span><wbr><span>29472bc3</span></code></span> <button type="button" class="copy" data-copy="5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3" data-done="Copié" data-fail="Copie impossible : sélectionnez le texte à la main." data-select="sha-mac-arm64" hidden>Copier<span class="sr-only"> SHA-256 · Aval_macOS_arm64.dmg</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_x64.dmg</span><span class="file-for">macOS · Mac Intel</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-mac-x64"><code class="hash"><span>cf53fb7c</span><wbr><span>4fb887f6</span><wbr><span>cf955f02</span><wbr><span>e45c2ef4</span><wbr><span>5d3c3d65</span><wbr><span>e7c20a55</span><wbr><span>6c47392e</span><wbr><span>de6e0470</span></code></span> <button type="button" class="copy" data-copy="cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470" data-done="Copié" data-fail="Copie impossible : sélectionnez le texte à la main." data-select="sha-mac-x64" hidden>Copier<span class="sr-only"> SHA-256 · Aval_macOS_x64.dmg</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_x86_64.AppImage</span><span class="file-for">Linux · AppImage (toutes distributions)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-linux-appimage"><code class="hash"><span>b72de10e</span><wbr><span>12de44f6</span><wbr><span>d36af4ab</span><wbr><span>52da2e80</span><wbr><span>00c8206a</span><wbr><span>b3ec4a54</span><wbr><span>a01de5d8</span><wbr><span>3354742e</span></code></span> <button type="button" class="copy" data-copy="b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e" data-done="Copié" data-fail="Copie impossible : sélectionnez le texte à la main." data-select="sha-linux-appimage" hidden>Copier<span class="sr-only"> SHA-256 · Aval_Linux_x86_64.AppImage</span></button></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_amd64.deb</span><span class="file-for">Linux · .deb (Ubuntu, Debian, Mint)</span></th>
+            <td role="cell" data-label="SHA-256"><span id="sha-linux-deb"><code class="hash"><span>32ee5958</span><wbr><span>dc291a33</span><wbr><span>96bbd7c3</span><wbr><span>1866c713</span><wbr><span>427fd54a</span><wbr><span>a4e875bd</span><wbr><span>27c561db</span><wbr><span>7d1fe376</span></code></span> <button type="button" class="copy" data-copy="32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376" data-done="Copié" data-fail="Copie impossible : sélectionnez le texte à la main." data-select="sha-linux-deb" hidden>Copier<span class="sr-only"> SHA-256 · Aval_Linux_amd64.deb</span></button></td>
+          </tr>
+          </tbody>
+        </table>
+        <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+        <ul class="check-how small">
+          <li>Pour vérifier votre fichier, ouvrez PowerShell dans votre dossier Téléchargements et tapez&nbsp;: Get-FileHash Aval_Setup.exe</li>
+          <li>Sur Mac, ouvrez le Terminal dans votre dossier Téléchargements et tapez&nbsp;: shasum -a 256 Aval_macOS_arm64.dmg</li>
+          <li>Dans un terminal, dans votre dossier Téléchargements&nbsp;: sha256sum Aval_Linux_x86_64.AppImage</li>
+        </ul>
+        <p class="callout-action"><a class="btn btn-primary" href="../../fr/telecharger/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span><span class="only-mobile">Voir les versions ordinateur</span></a></p>
       </div>
     </section>
 
-    <section class="section container prose changelog">
-      <article class="block" id="v1-7-7">
-        <h2>1.7.7 <span class="date">22 décembre 2026</span></h2>
-        <div class="notes">
+    <section class="section container changelog">
+      <nav class="versions" aria-label="Versions">
+        <h2 class="h-small">Versions</h2>
+        <ol>
+          <li><a href="#v1-7-7">1.7.7</a></li>
+          <li><a href="#v1-7-6">1.7.6</a></li>
+          <li><a href="#v1-7-5">1.7.5</a></li>
+          <li><a href="#v1-7-4">1.7.4</a></li>
+          <li><a href="#v1-7-3">1.7.3</a></li>
+          <li><a href="#v1-7-2">1.7.2</a></li>
+          <li><a href="#v1-7-1">1.7.1</a></li>
+          <li><a href="#v1-7-0">1.7.0</a></li>
+          <li><a href="#v1-6-5">1.6.5</a></li>
+          <li><a href="#v1-6-4">1.6.4</a></li>
+        </ol>
+      </nav>
+      <div class="notes-col">
+        <article class="block" id="v1-7-7">
+          <h2>1.7.7 <time class="date" datetime="2026-12-22" lang="fr">22 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Sécurité</h3>
           <ul class="ticks">
-          <li>Les fichiers téléchargés portent maintenant la marque « téléchargé depuis Internet » de Windows et de macOS : le système vérifie un programme téléchargé avant qu'il ne se lance. Ouvrir un programme ou un raccourci depuis Aval demande d'abord une confirmation.</li>
+          <li>Les fichiers téléchargés portent maintenant la marque «&nbsp;téléchargé depuis Internet&nbsp;» de Windows et de macOS&nbsp;: le système vérifie un programme téléchargé avant qu'il ne se lance. Ouvrir un programme ou un raccourci depuis Aval demande d'abord une confirmation.</li>
           <li>Un fichier de réglages déposé dans le dossier de téléchargement ne peut plus changer la façon dont Aval lance ses téléchargements.</li>
           <li>Les cookies qu'Aval transmet à ses moteurs de téléchargement, et la clé d'accès de ces moteurs, n'apparaissent plus dans la liste des programmes en cours.</li>
           <li>Les cookies envoyés avec un téléchargement ne vont qu'au site auquel ils appartiennent, même si le lien redirige ailleurs.</li>
@@ -94,63 +141,63 @@
           <li>Supprimer un téléchargement n'efface que les fichiers qu'il a écrits, jamais un fichier du même nom déjà présent.</li>
           <li>L'historique ne garde plus les adresses signées des téléchargements terminés.</li>
           <li>Un autre compte du même ordinateur ne peut plus bloquer la liaison avec le navigateur ni modifier le fichier d'essai partagé.</li>
-          <li>Les mises à jour sont maintenant signées : Aval n'installe qu'une mise à jour portant la signature de son éditeur, et jamais une ancienne version présentée comme nouvelle.</li>
+          <li>Les mises à jour sont maintenant signées&nbsp;: Aval n'installe qu'une mise à jour portant la signature de son éditeur, et jamais une ancienne version présentée comme nouvelle.</li>
           <li>L'app n'écrit que dans les dossiers, et ne lit que les fichiers de cookies ou de torrent, que vous avez choisis vous-même.</li>
           <li>Les images venant des sites (miniatures, avatars) ne peuvent être que des adresses web.</li>
           <li>L'extension du navigateur et l'app se prouvent maintenant qu'elles sont appairées, sans jamais envoyer la clé d'appairage. Un autre programme de l'ordinateur qui prendrait la place d'Aval ne reçoit ni lien ni cookie.</li>
-          <li>Les cookies de votre navigateur n'accompagnent qu'un téléchargement du site où vous êtes : une vidéo hébergée ailleurs, ou un lien vers un autre site, n'en reçoit aucun. Rien n'est pris dans une fenêtre de navigation privée.</li>
-          <li>« Utiliser ma session sur ce site » ne vaut plus que pour ce site, et non pour tous.</li>
+          <li>Les cookies de votre navigateur n'accompagnent qu'un téléchargement du site où vous êtes&nbsp;: une vidéo hébergée ailleurs, ou un lien vers un autre site, n'en reçoit aucun. Rien n'est pris dans une fenêtre de navigation privée.</li>
+          <li>«&nbsp;Utiliser ma session sur ce site&nbsp;» ne vaut plus que pour ce site, et non pour tous.</li>
           <li>Une page web ne peut plus lire les réglages de l'extension ni se faire passer pour sa fenêtre, et un clic fait par le script d'une page sur le bouton d'Aval est ignoré.</li>
           <li>La clé d'appairage, votre clé de licence et les cookies des comptes connectés depuis Aval sont maintenant chiffrés sur votre disque, avec une clé que votre système garde pour votre compte. Une copie de ces fichiers (sauvegarde, dossier synchronisé) est illisible ailleurs.</li>
-          <li>Windows et Linux : Aval met maintenant yt-dlp à jour lui-même et n'installe qu'une version qui porte la signature de yt-dlp. À chaque démarrage, les moteurs de téléchargement sont vérifiés avant d'être utilisés.</li>
-          <li>Avec un proxy, les miniatures, les avatars, les fenêtres de connexion et la liste des chaînes Twitch suivies passent maintenant par lui aussi. Il en va de même pour la recherche de mises à jour (d'Aval et de yt-dlp, sur tous les systèmes), le téléchargement de la mise à jour et les publications photo TikTok. Deux choses restent en direct : les mises à jour quand le proxy est un proxy SOCKS avec mot de passe, et la vérification de la licence.</li>
-          <li>Le mot de passe d'un proxy n'apparaît plus dans la liste des programmes en cours de l'ordinateur : yt-dlp lit l'adresse du proxy dans un fichier privé.</li>
-          <li>Mac : une mise à jour n'est installée que si elle est signée par le développeur d'Aval et si c'est bien la version annoncée. Sinon elle est supprimée au lieu d'être ouverte.</li>
-          <li>Mac : un autre programme ne peut plus charger son propre code dans Aval.</li>
-          <li>Mac : quand Aval met à jour yt-dlp, son moteur de téléchargement, il vérifie maintenant la signature de l'éditeur, et contrôle avant chaque utilisation que le moteur est bien celui qu'il a installé.</li>
-          <li>Mac : Aval ne déclare plus d'accès à la caméra, au micro et au Bluetooth, qu'il n'a jamais utilisés.</li>
+          <li>Windows et Linux&nbsp;: Aval met maintenant yt-dlp à jour lui-même et n'installe qu'une version qui porte la signature de yt-dlp. À chaque démarrage, les moteurs de téléchargement sont vérifiés avant d'être utilisés.</li>
+          <li>Avec un proxy, les miniatures, les avatars, les fenêtres de connexion et la liste des chaînes Twitch suivies passent maintenant par lui aussi. Il en va de même pour la recherche de mises à jour (d'Aval et de yt-dlp, sur tous les systèmes), le téléchargement de la mise à jour et les publications photo TikTok. Deux choses restent en direct&nbsp;: les mises à jour quand le proxy est un proxy SOCKS avec mot de passe, et la vérification de la licence.</li>
+          <li>Le mot de passe d'un proxy n'apparaît plus dans la liste des programmes en cours de l'ordinateur&nbsp;: yt-dlp lit l'adresse du proxy dans un fichier privé.</li>
+          <li>Mac&nbsp;: une mise à jour n'est installée que si elle est signée par le développeur d'Aval et si c'est bien la version annoncée. Sinon elle est supprimée au lieu d'être ouverte.</li>
+          <li>Mac&nbsp;: un autre programme ne peut plus charger son propre code dans Aval.</li>
+          <li>Mac&nbsp;: quand Aval met à jour yt-dlp, son moteur de téléchargement, il vérifie maintenant la signature de l'éditeur, et contrôle avant chaque utilisation que le moteur est bien celui qu'il a installé.</li>
+          <li>Mac&nbsp;: Aval ne déclare plus d'accès à la caméra, au micro et au Bluetooth, qu'il n'a jamais utilisés.</li>
           </ul>
           <h3>Modifié</h3>
           <ul class="ticks">
-          <li>Une vidéo ou un live envoyé depuis l'extension du navigateur s'ouvre maintenant dans la barre d'ajout, avec les mêmes choix qu'un lien collé : format, qualité, vidéo ou live, dossier de destination. Avant, le téléchargement partait tout de suite en meilleure qualité.</li>
+          <li>Une vidéo ou un live envoyé depuis l'extension du navigateur s'ouvre maintenant dans la barre d'ajout, avec les mêmes choix qu'un lien collé&nbsp;: format, qualité, vidéo ou live, dossier de destination. Avant, le téléchargement partait tout de suite en meilleure qualité.</li>
           </ul>
           <h3>Corrigé</h3>
           <ul class="ticks">
           <li>L'onglet Chaînes n'importait que les 100 premières chaînes suivies sur Twitch. Il en lit maintenant jusqu'à 200, et dit combien il en reste quand vous en suivez davantage.</li>
           <li>Un téléchargement repris depuis le navigateur pouvait finir en un tout petit fichier impossible à ouvrir, quand le site répondait par une page d'attente ou une vérification anti-robot au lieu du fichier (vu sur la page de téléchargement de VLC et l'un de ses miroirs). Aval récupère maintenant le fichier à l'adresse d'où le navigateur le recevait vraiment, ou le redemande d'une façon que ces sites acceptent, et ne présente jamais une page web comme un téléchargement terminé.</li>
-          <li>Chrome, Brave et Edge n'ouvrent plus leur propre boîte « Enregistrer sous » pour un téléchargement qu'Aval reprend : une seule question, dans Aval. Si vous répondez non dans les secondes qui suivent, le navigateur reprend le téléchargement lui-même.</li>
+          <li>Chrome, Brave et Edge n'ouvrent plus leur propre boîte «&nbsp;Enregistrer sous&nbsp;» pour un téléchargement qu'Aval reprend&nbsp;: une seule question, dans Aval. Si vous répondez non dans les secondes qui suivent, le navigateur reprend le téléchargement lui-même.</li>
           </ul>
-          <p>Extension 3.5.0 : elle est fournie avec l'app. Redémarrez votre navigateur (ou rechargez l'extension) après la mise à jour d'Aval.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-7-6">
-        <h2>1.7.6 <span class="date">22 décembre 2026</span></h2>
-        <div class="notes">
+          <p>Extension 3.5.0&nbsp;: elle est fournie avec l'app. Redémarrez votre navigateur (ou rechargez l'extension) après la mise à jour d'Aval.</p>
+          </div>
+        </article>
+        <article class="block" id="v1-7-6">
+          <h2>1.7.6 <time class="date" datetime="2026-12-22" lang="fr">22 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Modifié</h3>
           <ul class="ticks">
-          <li>L'extension Aval pour Microsoft Edge et Firefox, désormais envoyée sur leurs boutiques d'extensions, se relie toute seule à l'app, comme celle de Chrome : plus de code d'appairage à saisir.</li>
+          <li>L'extension Aval pour Microsoft Edge et Firefox, désormais envoyée sur leurs boutiques d'extensions, se relie toute seule à l'app, comme celle de Chrome&nbsp;: plus de code d'appairage à saisir.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-5">
-        <h2>1.7.5 <span class="date">21 décembre 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-5">
+          <h2>1.7.5 <time class="date" datetime="2026-12-21" lang="fr">21 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Corrigé</h3>
           <ul class="ticks">
-          <li>Mac : Aval était lent à analyser les liens et à vérifier les chaînes, car macOS analysait yt-dlp, le moteur de téléchargement, à chaque lancement. yt-dlp démarre maintenant en moins d'une seconde au lieu de 10 à 40 secondes, et les liens sont de nouveau analysés pendant la surveillance de vos chaînes.</li>
+          <li>Mac&nbsp;: Aval était lent à analyser les liens et à vérifier les chaînes, car macOS analysait yt-dlp, le moteur de téléchargement, à chaque lancement. yt-dlp démarre maintenant en moins d'une seconde au lieu de 10 à 40 secondes, et les liens sont de nouveau analysés pendant la surveillance de vos chaînes.</li>
           </ul>
           <h3>Sécurité</h3>
           <ul class="ticks">
           <li>La version de yt-dlp livrée avec Aval est vérifiée avec la somme de contrôle officielle de yt-dlp au moment de la construction, sur Windows, Mac et Linux. Sur Mac, ses mises à jour sont vérifiées de la même façon avant d'être utilisées.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-4">
-        <h2>1.7.4 <span class="date">21 décembre 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-4">
+          <h2>1.7.4 <time class="date" datetime="2026-12-21" lang="fr">21 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Sécurité</h3>
           <ul class="ticks">
-          <li>Plusieurs façons d'utiliser les fonctions d'Aval Pro sans licence sont fermées. Les limites de la version gratuite s'appliquent maintenant partout : mode Prêt pour Twitch, un live à la fois, 1080p et l'ajout de nombreux liens d'un coup.</li>
+          <li>Plusieurs façons d'utiliser les fonctions d'Aval Pro sans licence sont fermées. Les limites de la version gratuite s'appliquent maintenant partout&nbsp;: mode Prêt pour Twitch, un live à la fois, 1080p et l'ajout de nombreux liens d'un coup.</li>
           <li>Aval refuse de démarrer si ses fichiers ont été modifiés, et n'ouvre plus les outils de développement.</li>
           <li>Votre licence est revérifiée toutes les 12 heures pendant qu'Aval tourne. Après cette mise à jour, Aval a besoin d'une connexion à Internet une fois pour garder Pro hors ligne.</li>
           </ul>
@@ -160,105 +207,106 @@
           </ul>
           <h3>Corrigé</h3>
           <ul class="ticks">
-          <li>« Surveiller le presse-papiers » ne proposait rien quand vous copiiez un lien : la fonction remarche.</li>
+          <li>«&nbsp;Surveiller le presse-papiers&nbsp;» ne proposait rien quand vous copiiez un lien&nbsp;: la fonction remarche.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-3">
-        <h2>1.7.3 <span class="date">21 décembre 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-3">
+          <h2>1.7.3 <time class="date" datetime="2026-12-21" lang="fr">21 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Corrigé</h3>
           <ul class="ticks">
-          <li>« Acheter Aval Pro » menait à une page qui n'existe plus. Le bouton ouvre maintenant avaldownloader.com/buy, qui mène à la page d'Aval Pro.</li>
+          <li>«&nbsp;Acheter Aval Pro&nbsp;» menait à une page qui n'existe plus. Le bouton ouvre maintenant avaldownloader.com/buy, qui mène à la page d'Aval Pro.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-2">
-        <h2>1.7.2 <span class="date">21 décembre 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-2">
+          <h2>1.7.2 <time class="date" datetime="2026-12-21" lang="fr">21 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Nouveau</h3>
           <ul class="ticks">
-          <li><strong>Aval Pro est en vente.</strong> « Acheter Aval Pro » ouvre la page d'Aval Pro, avec deux choix : 1 an (19 €) ou à vie (39 €), pour 2 PC. La clé de licence arrive juste après l'achat, par e-mail et sur la page de confirmation : collez-la dans Aval, sous « Saisir votre licence ».</li>
+          <li><strong>Aval Pro est en vente.</strong> «&nbsp;Acheter Aval Pro&nbsp;» ouvre la page d'Aval Pro, avec deux choix&nbsp;: 1 an (19 €) ou à vie (39 €), pour 2 PC. La clé de licence arrive juste après l'achat, par e-mail et sur la page de confirmation&nbsp;: collez-la dans Aval, sous «&nbsp;Saisir votre licence&nbsp;».</li>
           </ul>
           <h3>Corrigé</h3>
           <ul class="ticks">
-          <li>« Acheter Aval Pro » menait à une page de paiement de test.</li>
+          <li>«&nbsp;Acheter Aval Pro&nbsp;» menait à une page de paiement de test.</li>
           </ul>
           <h3>Sécurité</h3>
           <ul class="ticks">
           <li>Seules les clés achetées pour Aval Pro débloquent Pro. Un achat remboursé ne débloque plus rien, et une licence d'un an s'arrête un an après l'achat, même hors ligne.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-1">
-        <h2>1.7.1 <span class="date">21 décembre 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-1">
+          <h2>1.7.1 <time class="date" datetime="2026-12-21" lang="fr">21 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Nouveau</h3>
           <ul class="ticks">
-          <li><strong>Aval pour Linux</strong> (64 bits) : une AppImage qui fonctionne sur toutes les distributions et se met à jour seule, et un .deb pour Ubuntu, Debian et Mint. Tout est inclus (ffmpeg, aria2, yt-dlp) : rien d'autre à installer. Aval peut se lancer avec votre session, reste dans la zone de notification, et l'extension du navigateur s'y relie toute seule, comme sous Windows et Mac.</li>
+          <li><strong>Aval pour Linux</strong> (64 bits)&nbsp;: une AppImage qui fonctionne sur toutes les distributions et se met à jour seule, et un .deb pour Ubuntu, Debian et Mint. Tout est inclus (ffmpeg, aria2, yt-dlp)&nbsp;: rien d'autre à installer. Aval peut se lancer avec votre session, reste dans la zone de notification, et l'extension du navigateur s'y relie toute seule, comme sous Windows et Mac.</li>
           </ul>
           <h3>Corrigé</h3>
           <ul class="ticks">
-          <li><strong>Aval pouvait remplir votre disque.</strong> yt-dlp se décompresse dans un dossier temporaire à chaque lancement (quelques dizaines de Mo), et le laisse derrière lui quand il est arrêté avant la fin : pause ou arrêt d'un téléchargement, ou vérification de chaîne trop longue. Avec beaucoup de chaînes surveillées, ces dossiers s'accumulaient par milliers. Aval vérifie maintenant au plus quatre chaînes à la fois, et supprime les dossiers laissés par yt-dlp au démarrage puis toutes les heures, sans toucher à ceux des téléchargements en cours. Déjà touché ? Il suffit de mettre à jour : la place se libère dans les minutes qui suivent le premier lancement.</li>
+          <li><strong>Aval pouvait remplir votre disque.</strong> yt-dlp se décompresse dans un dossier temporaire à chaque lancement (quelques dizaines de Mo), et le laisse derrière lui quand il est arrêté avant la fin&nbsp;: pause ou arrêt d'un téléchargement, ou vérification de chaîne trop longue. Avec beaucoup de chaînes surveillées, ces dossiers s'accumulaient par milliers. Aval vérifie maintenant au plus quatre chaînes à la fois, et supprime les dossiers laissés par yt-dlp au démarrage puis toutes les heures, sans toucher à ceux des téléchargements en cours. Déjà touché&nbsp;? Il suffit de mettre à jour&nbsp;: la place se libère dans les minutes qui suivent le premier lancement.</li>
           <li>Sur certains sites qui fournissent l'image et le son ensemble, la résolution choisie était ignorée et Aval téléchargeait la meilleure (du 1080p au lieu de 360p, par exemple). Votre choix s'applique maintenant partout.</li>
           <li>L'extension installée depuis le Chrome Web Store se relie elle aussi toute seule à l'app, comme la copie installée à la main.</li>
           <li>Les liens de l'app mènent à la nouvelle adresse du site, avaldownloader.com.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-7-0">
-        <h2>1.7.0 <span class="date">21 décembre 2026</span></h2>
-        <div class="notes">
+          </div>
+        </article>
+        <article class="block" id="v1-7-0">
+          <h2>1.7.0 <time class="date" datetime="2026-12-21" lang="fr">21 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Nouveau</h3>
           <ul class="ticks">
-          <li><strong>L'extension du navigateur se relie toute seule à l'app</strong> : plus de code d'association à saisir. L'app se déclare à Chrome, Edge, Brave et Firefox (pour votre compte Windows uniquement, sans droits administrateur), et l'extension la trouve.</li>
-          <li><strong>La connexion de votre navigateur, avec votre accord</strong> : quand un lien demande un compte, Aval demande à l'extension votre connexion à ce site. Une petite fenêtre dans le navigateur vous demande d'abord : cette fois, toujours pour ce site, ou refuser. Seuls les cookies de ce site sont donnés à l'app, qui les supprime à sa fermeture. Plus de cookies.txt, plus besoin de se reconnecter dans l'app.</li>
+          <li><strong>L'extension du navigateur se relie toute seule à l'app</strong>&nbsp;: plus de code d'association à saisir. L'app se déclare à Chrome, Edge, Brave et Firefox (pour votre compte Windows uniquement, sans droits administrateur), et l'extension la trouve.</li>
+          <li><strong>La connexion de votre navigateur, avec votre accord</strong>&nbsp;: quand un lien demande un compte, Aval demande à l'extension votre connexion à ce site. Une petite fenêtre dans le navigateur vous demande d'abord&nbsp;: cette fois, toujours pour ce site, ou refuser. Seuls les cookies de ce site sont donnés à l'app, qui les supprime à sa fermeture. Plus de cookies.txt, plus besoin de se reconnecter dans l'app.</li>
           <li>La fenêtre de l'extension liste les sites dont vous partagez la connexion, avec un bouton pour retirer chacun.</li>
           </ul>
           <h3>Corrigé</h3>
           <ul class="ticks">
-          <li>« À jour » restait affiché et le bouton « Vérifier les mises à jour » restait désactivé jusqu'au redémarrage de l'app. Le message disparaît maintenant au bout de quelques secondes.</li>
+          <li>«&nbsp;À jour&nbsp;» restait affiché et le bouton «&nbsp;Vérifier les mises à jour&nbsp;» restait désactivé jusqu'au redémarrage de l'app. Le message disparaît maintenant au bout de quelques secondes.</li>
           </ul>
           <h3>Sécurité</h3>
           <ul class="ticks">
           <li>L'app et le relais de l'extension se prouvent mutuellement qu'ils partagent un secret, sans jamais l'envoyer, et seules les extensions d'Aval sont acceptées.</li>
           </ul>
-          <p>Extension 3.4.0 : mettez-la à jour dans votre navigateur (rechargez-la depuis le dossier indiqué dans l'app, ou depuis la boutique une fois publiée). Elle demande une nouvelle autorisation, pour parler à l'app Aval.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-6-5">
-        <h2>1.6.5 <span class="date">21 décembre 2026</span></h2>
-        <div class="notes">
+          <p>Extension 3.4.0&nbsp;: mettez-la à jour dans votre navigateur (rechargez-la depuis le dossier indiqué dans l'app, ou depuis la boutique une fois publiée). Elle demande une nouvelle autorisation, pour parler à l'app Aval.</p>
+          </div>
+        </article>
+        <article class="block" id="v1-6-5">
+          <h2>1.6.5 <time class="date" datetime="2026-12-21" lang="fr">21 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Nouveau</h3>
           <ul class="ticks">
-          <li><strong>L'extension du navigateur (3.3.0) propose le téléchargement de ce que vous survolez</strong> : une miniature de vidéo (accueil et pages de chaînes YouTube) envoie cette vidéo, une vidéo dans un fil (X, Instagram, Facebook) envoie son post, sans avoir à l'ouvrir.</li>
-          <li><strong>Images</strong> : un bouton « Télécharger l'image » sur les grandes images, et le menu du clic droit fonctionne aussi sur les images. Sur X, l'image est prise en taille d'origine.</li>
-          <li><strong>Import des suivis Twitch avec le compte Twitch connecté dans l'app</strong> : plus de fichier cookies.txt à exporter.</li>
-          <li><strong>Les mises à jour sont signalées toutes seules</strong> : l'app cherche une nouvelle version au démarrage puis toutes les 6 heures tant qu'elle tourne, affiche le bandeau, et envoie une notification Windows quand elle est dans la zone de notification. Plus besoin de cliquer sur « Rechercher les mises à jour ».</li>
+          <li><strong>L'extension du navigateur (3.3.0) propose le téléchargement de ce que vous survolez</strong>&nbsp;: une miniature de vidéo (accueil et pages de chaînes YouTube) envoie cette vidéo, une vidéo dans un fil (X, Instagram, Facebook) envoie son post, sans avoir à l'ouvrir.</li>
+          <li><strong>Images</strong>&nbsp;: un bouton «&nbsp;Télécharger l'image&nbsp;» sur les grandes images, et le menu du clic droit fonctionne aussi sur les images. Sur X, l'image est prise en taille d'origine.</li>
+          <li><strong>Import des suivis Twitch avec le compte Twitch connecté dans l'app</strong>&nbsp;: plus de fichier cookies.txt à exporter.</li>
+          <li><strong>Les mises à jour sont signalées toutes seules</strong>&nbsp;: l'app cherche une nouvelle version au démarrage puis toutes les 6 heures tant qu'elle tourne, affiche le bandeau, et envoie une notification Windows quand elle est dans la zone de notification. Plus besoin de cliquer sur «&nbsp;Rechercher les mises à jour&nbsp;».</li>
           </ul>
           <h3>Modifié</h3>
           <ul class="ticks">
           <li>L'extension parle la langue de l'app (anglais ou français).</li>
-          <li>La fenêtre de licence indique votre plan. Avec une licence active, elle affiche « Aval Pro est active sur ce PC » au lieu de demander une clé.</li>
-          <li>Les fichiers cookies.txt sont rangés sous « Autres méthodes (avancé) » là où l'app propose sa propre connexion.</li>
+          <li>La fenêtre de licence indique votre plan. Avec une licence active, elle affiche «&nbsp;Aval Pro est active sur ce PC&nbsp;» au lieu de demander une clé.</li>
+          <li>Les fichiers cookies.txt sont rangés sous «&nbsp;Autres méthodes (avancé)&nbsp;» là où l'app propose sa propre connexion.</li>
           </ul>
-          <p>Pour avoir la nouvelle extension, mettez-la à jour dans votre navigateur : rechargez-la depuis le dossier indiqué dans l'app, ou attendez la mise à jour du Chrome Web Store.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-6-4">
-        <h2>1.6.4 <span class="date">20 décembre 2026</span></h2>
-        <div class="notes">
+          <p>Pour avoir la nouvelle extension, mettez-la à jour dans votre navigateur&nbsp;: rechargez-la depuis le dossier indiqué dans l'app, ou attendez la mise à jour du Chrome Web Store.</p>
+          </div>
+        </article>
+        <article class="block" id="v1-6-4">
+          <h2>1.6.4 <time class="date" datetime="2026-12-20" lang="fr">20 décembre 2026</time></h2>
+          <div class="notes">
           <h3>Nouveau</h3>
           <ul class="ticks">
-          <li><strong>Connexion depuis l'app à Kick, Instagram, Facebook, TikTok et X (Twitter)</strong>, en plus de Twitch et YouTube (Paramètres &gt; Comptes, ou depuis l'erreur affichée sous un lien). Vous vous connectez sur la page du site lui-même ; l'app ne voit jamais votre mot de passe.</li>
-          <li><strong>YouTube fonctionne sans rien installer de plus</strong> : YouTube demande désormais d'exécuter du JavaScript pour obtenir tous les formats. L'app le fournit elle-même.</li>
+          <li><strong>Connexion depuis l'app à Kick, Instagram, Facebook, TikTok et X (Twitter)</strong>, en plus de Twitch et YouTube (Paramètres &gt; Comptes, ou depuis l'erreur affichée sous un lien). Vous vous connectez sur la page du site lui-même&nbsp;; l'app ne voit jamais votre mot de passe.</li>
+          <li><strong>YouTube fonctionne sans rien installer de plus</strong>&nbsp;: YouTube demande désormais d'exécuter du JavaScript pour obtenir tous les formats. L'app le fournit elle-même.</li>
           </ul>
           <h3>Modifié</h3>
           <ul class="ticks">
-          <li>Quand un lien demande un compte, l'erreur propose de se connecter depuis l'app, puis Firefox s'il est installé, puis un fichier cookies.txt. Chrome, Edge et Brave ne sont plus proposés : ils ne laissent plus les autres applications lire leurs cookies.</li>
+          <li>Quand un lien demande un compte, l'erreur propose de se connecter depuis l'app, puis Firefox s'il est installé, puis un fichier cookies.txt. Chrome, Edge et Brave ne sont plus proposés&nbsp;: ils ne laissent plus les autres applications lire leurs cookies.</li>
           </ul>
-        </div>
-      </article>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -267,12 +315,13 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 et 11 · macOS 12 et plus · Linux (64 bits)</p>
+          <p><a href="../../fr/nouveautes/">Version 1.7.7</a> · <time datetime="2026-12-22">22 décembre 2026</time></p>
         </div>
-        <nav aria-label="Guides par site"><ul><li><a href="../../fr/telecharger-vod-twitch/">Télécharger des VOD Twitch</a></li><li><a href="../../fr/enregistrer-live-twitch/">Enregistrer les lives automatiquement</a></li><li><a href="../../fr/alternative-idm/">Une alternative à IDM</a></li><li><a href="../../fr/telecharger-video-youtube/">Télécharger des vidéos YouTube</a></li><li><a href="../../fr/telecharger-vod-kick/">Télécharger des VOD Kick</a></li><li><a href="../../fr/telecharger-video-tiktok-instagram-x/">Télécharger des vidéos de réseaux sociaux</a></li></ul></nav>
+        <nav aria-label="Guides"><ul><li><a href="../../fr/telecharger-vod-twitch/">Télécharger des VOD Twitch</a></li><li><a href="../../fr/enregistrer-live-twitch/">Enregistrer les lives automatiquement</a></li><li><a href="../../fr/alternative-idm/">Une alternative à IDM</a></li><li><a href="../../fr/telecharger-video-youtube/">Télécharger des vidéos YouTube</a></li><li><a href="../../fr/telecharger-vod-kick/">Télécharger des VOD Kick</a></li><li><a href="../../fr/telecharger-video-tiktok-instagram-x/">Télécharger des vidéos de réseaux sociaux</a></li></ul></nav>
         <ul><li><a href="../../fr/telecharger/">Télécharger</a></li><li><a href="../../fr/nouveautes/">Nouveautés</a></li><li><a href="../../privacy.html">Confidentialité</a></li></ul>
         <ul class="footer-langs"><li><a href="../../changelog/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/nouveautes/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/neuigkeiten/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/novedades/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/novidades/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>
-      <p class="small">Ne téléchargez que ce que vous avez le droit de télécharger : vos propres vidéos, des contenus libres, ou des contenus dont l'auteur l'autorise.</p>
+      <p class="small">Ne téléchargez que ce que vous avez le droit de télécharger&nbsp;: vos propres vidéos, des contenus libres, ou des contenus dont l'auteur l'autorise.</p>
       <p class="small">Twitch, Kick, YouTube et Internet Download Manager sont des marques de leurs propriétaires respectifs. Aval n'est affilié à aucun d'eux.</p>
       <p class="small">&copy; 2026 Aval</p>
     </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Descargar VOD y clips de Kick en Windows | Aval</title>
-  <meta name="description" content="Descarga los VOD y clips de Kick en tu PC, y graba los directos de Kick automáticamente desde el primer minuto. Prueba gratuita. Windows, Mac y Linux.">
+  <meta name="description" content="Descarga VOD y clips de Kick en tu PC y graba automáticamente los directos de Kick de los canales que sigues. Prueba gratis. Para Windows, Mac y Linux.">
   <link rel="canonical" href="https://avaldownloader.com/es/descargar-vod-kick/">
   <link rel="alternate" hreflang="en" href="https://avaldownloader.com/kick-vod-downloader/">
   <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/telecharger-vod-kick/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Aval">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Descargar VOD y clips de Kick en Windows | Aval">
-  <meta property="og:description" content="Descarga los VOD y clips de Kick en tu PC, y graba los directos de Kick automáticamente desde el primer minuto. Prueba gratuita. Windows, Mac y Linux.">
+  <meta property="og:description" content="Descarga VOD y clips de Kick en tu PC y graba automáticamente los directos de Kick de los canales que sigues. Prueba gratis. Para Windows, Mac y Linux.">
   <meta property="og:url" content="https://avaldownloader.com/es/descargar-vod-kick/">
   <meta property="og:locale" content="es_ES">
   <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
@@ -27,55 +27,90 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/icon-192.png">
-  <script>(function (ua, d) { if (/Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1)) d.classList.add('is-mac'); else if (/Linux/.test(ua) && !/Android/.test(ua)) d.classList.add('is-linux'); })(navigator.userAgent, document.documentElement);</script>
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/es/"},{"@type":"ListItem","position":2,"name":"Descargar VOD de Kick","item":"https://avaldownloader.com/es/descargar-vod-kick/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo grabar un directo de Kick que ya ha empezado?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pega el enlace del canal mientras está en directo: Aval graba desde ese momento."}},{"@type":"Question","name":"¿Puedo grabar varios canales de Kick?","acceptedAnswer":{"@type":"Answer","text":"Sí. La versión gratuita graba un canal automáticamente y Aval Pro, hasta 50."}},{"@type":"Question","name":"¿Puedo descargar cualquier VOD de Kick?","acceptedAnswer":{"@type":"Answer","text":"Solo aquello que tengas derecho a conservar: tus propias emisiones o aquellas cuyo autor lo permita."}}]}</script>
+  <script src="../../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Ir al contenido</a>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="../../es/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
-      <nav aria-label="Principal">
+      <nav class="nav" aria-label="Principal">
         <a href="../../es/#uses">Casos de uso</a>
         <a href="../../es/#features">Funciones</a>
         <a href="../../es/#pricing">Precios</a>
-        <a href="../../es/#faq">FAQ</a>
+        <a href="../../es/#faq">Ayuda</a>
       </nav>
       <details class="lang">
-        <summary aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Español</span></summary>
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Idioma : </span><span class="lang-name">Español</span><span class="lang-code" aria-hidden="true">ES</span></summary>
         <ul><li><a href="../../kick-vod-downloader/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/telecharger-vod-kick/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/kick-vod-herunterladen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/descargar-vod-kick/" lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="../../pt-br/baixar-vod-kick/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </details>
-      <a class="btn btn-primary btn-small" href="../../es/descargar/">Descargar</a>
+      <a class="btn btn-primary btn-small nav-cta" href="../../es/descargar/">Descargar</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menú</span></summary>
+        <nav aria-label="Menú">
+        <a href="../../es/#uses">Casos de uso</a>
+        <a href="../../es/#features">Funciones</a>
+        <a href="../../es/#pricing">Precios</a>
+        <a href="../../es/#faq">Ayuda</a>
+        <a class="menu-download" href="../../es/descargar/">Descargar</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-page container">
-      <nav class="breadcrumb" aria-label="Ruta de navegación">
-        <a href="../../es/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Descargar VOD de Kick</span>
-      </nav>
-      <h1>Descargar VOD y clips de Kick, y grabar directos de Kick</h1>
-      <p class="lead">Guarda tus emisiones y clips de Kick en tu PC, y deja que Aval grabe los canales que sigues en cuanto empiezan un directo.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
+    <section class="guide-head container">
+      <div class="guide-intro">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="../../es/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Descargar VOD de Kick</span>
+        </nav>
+        <h1>Descargar VOD y clips de Kick, y grabar directos de Kick</h1>
+        <p class="lead">Guarda tus emisiones y clips de Kick en tu PC, y deja que Aval grabe los canales que sigues en cuanto empiezan un directo.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span><span class="only-mobile">Ver las versiones de escritorio</span></a>
+        </div>
+        <p class="note trial-note">14 días de Pro y, después, una versión gratuita. <a href="../../es/#pricing">Ver los límites</a></p>
       </div>
-      <p class="note">Prueba Pro de 14 días, luego gratis · Windows 10 y 11, macOS 12+, Linux · Interfaz en inglés y francés</p>
-      <picture class="shot">
-        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
-        <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
-        <source type="image/webp" srcset="../../assets/img/aval-downloads-en-light.webp">
-        <img src="../../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="La ventana de Aval: una lista con la grabación de un directo, vídeos, archivos y un torrent en curso, y un panel que muestra las 16 conexiones y la curva de velocidad del archivo seleccionado." fetchpriority="high" decoding="async">
-      </picture>
+      <div class="guide-steps">
+        <h2 id="steps-title">Cómo descargar un VOD de Kick</h2>
+        <ol class="steps" aria-labelledby="steps-title">
+          <li><strong>Copia el enlace</strong><span>Abre el VOD o el clip en Kick y copia su dirección.</span></li>
+          <li><strong>Pégalo en Aval</strong><span>Pulsa Ctrl+V en la ventana. Aval muestra el título, la duración y las calidades.</span></li>
+          <li><strong>Descarga</strong><span>Elige la calidad. Los VOD largos se pueden pausar y reanudar más tarde.</span></li>
+        </ol>
+      </div>
     </section>
 
-    <section class="section container" aria-labelledby="steps-title">
-      <h2 id="steps-title">Cómo descargar un VOD de Kick</h2>
-      <ol class="steps steps-row">
-        <li><strong>Copia el enlace</strong><span>Abre el VOD o el clip en Kick y copia su dirección.</span></li>
-        <li><strong>Pégalo en Aval</strong><span>Pulsa Ctrl+V en la ventana. Aval muestra el título, la duración y las calidades.</span></li>
-        <li><strong>Descarga</strong><span>Elige la calidad. Los VOD largos se pueden pausar y reanudar más tarde.</span></li>
-      </ol>
+    <section class="container guide-figure">
+      <figure class="figure figure-queue">
+        <div class="frame crop crop-queue">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../../assets/img/aval-downloads-en-dark.webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/aval-downloads-en-dark.png">
+            <source type="image/webp" srcset="../../assets/img/aval-downloads-en-light.webp">
+            <img src="../../assets/img/aval-downloads-en-light.png" width="1280" height="800" alt="Parte superior de la lista de descargas de Aval: un directo de Twitch grabándose, un torrent, una imagen ISO con 16 conexiones, un vídeo de YouTube y un vídeo en espera." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <figcaption><p>La cola de Aval: cada línea muestra su sitio, su calidad y su estado, desde el directo que se está grabando hasta el archivo en espera.</p><p class="shot-note">Captura de demostración hecha con Aval Pro: varios canales y varias tareas a la vez. La aplicación está en inglés y francés; la imagen muestra la interfaz en inglés. <a class="zoom" href="../../assets/img/aval-downloads-en-light.png" data-zoom data-close="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver la captura completa</a></p></figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" aria-labelledby="next-title">
+      <h2 id="next-title">¿El VOD ya está publicado o el directo aún no ha empezado?</h2>
+      <div class="fork">
+        <div class="fork-item fork-here">
+          <h3>El VOD o el clip ya existe</h3>
+          <p>Copia su enlace y sigue los tres pasos de esta página.</p>
+        </div>
+        <div class="fork-item">
+          <h3>El directo todavía no se ha emitido</h3>
+          <p>Añade el canal de Kick a tus canales vigilados: Aval lo grabará mientras se emite.</p>
+          <a class="more" href="../../es/grabar-directos/">Grabar directos automáticamente<span aria-hidden="true"> →</span></a>
+        </div>
+      </div>
     </section>
 
     <section class="section container prose">
@@ -93,10 +128,21 @@
       </div>
     </section>
 
+    <section class="section container" aria-labelledby="limits-title">
+      <div class="limits">
+        <h2 id="limits-title">Conviene saberlo antes de empezar</h2>
+        <ul>
+          <li>Un directo solo se graba mientras tu ordenador está encendido y conectado, con Aval en marcha.</li>
+          <li>La versión gratuita vigila un canal; Aval Pro, hasta 50.</li>
+          <li>Conserva solo tus propias emisiones o aquellas cuyo autor lo permita.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section container" aria-labelledby="faq-title">
       <h2 id="faq-title">Preguntas sobre Kick</h2>
       <div class="faq-list">
-        <details>
+        <details open>
           <summary>¿Puedo grabar un directo de Kick que ya ha empezado?</summary>
           <p>Sí. Pega el enlace del canal mientras está en directo: Aval graba desde ese momento.</p>
         </details>
@@ -115,9 +161,9 @@
       <div class="cta-band">
         <h2>Guarda tus emisiones de Kick</h2>
         <p>Prueba Pro de 14 días, luego gratis. Sin necesidad de cuenta.</p>
-        <a class="btn btn-primary" href="../../es/descargar/"><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span></a>
+        <a class="btn btn-primary" href="../../es/descargar/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Descargar para Windows</span><span class="only-mac">Descargar para Mac</span><span class="only-linux">Descargar para Linux</span><span class="only-mobile">Ver las versiones de escritorio</span></a>
       </div>
-      <h2 class="h-small">También con Aval</h2>
+      <h2 class="h-small">Otras guías</h2>
       <ul class="more-list">
         <li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch<span aria-hidden="true"> →</span></a></li>
         <li><a href="../../es/grabar-directos/">Grabar directos automáticamente<span aria-hidden="true"> →</span></a></li>
@@ -133,8 +179,9 @@
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
           <p>Windows 10 y 11 · macOS 12 o posterior · Linux (64 bits)</p>
+          <p><a href="../../es/novedades/">Versión 1.7.7</a> · <time datetime="2026-12-22">22 de diciembre de 2026</time></p>
         </div>
-        <nav aria-label="Guías por sitio"><ul><li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch</a></li><li><a href="../../es/grabar-directos/">Grabar directos automáticamente</a></li><li><a href="../../es/alternativa-idm/">Una alternativa a IDM</a></li><li><a href="../../es/descargar-video-youtube/">Descargar vídeos de YouTube</a></li><li><a href="../../es/descargar-vod-kick/">Descargar VOD de Kick</a></li><li><a href="../../es/descargar-video-tiktok-instagram-x/">Descargar vídeos de redes sociales</a></li></ul></nav>
+        <nav aria-label="Guías"><ul><li><a href="../../es/descargar-vod-twitch/">Descargar VOD de Twitch</a></li><li><a href="../../es/grabar-directos/">Grabar directos automáticamente</a></li><li><a href="../../es/alternativa-idm/">Una alternativa a IDM</a></li><li><a href="../../es/descargar-video-youtube/">Descargar vídeos de YouTube</a></li><li><a href="../../es/descargar-vod-kick/">Descargar VOD de Kick</a></li><li><a href="../../es/descargar-video-tiktok-instagram-x/">Descargar vídeos de redes sociales</a></li></ul></nav>
         <ul><li><a href="../../es/descargar/">Descargar</a></li><li><a href="../../es/novedades/">Novedades</a></li><li><a href="../../privacy.html">Privacidad</a></li></ul>
         <ul class="footer-langs"><li><a href="../../kick-vod-downloader/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/telecharger-vod-kick/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/kick-vod-herunterladen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/descargar-vod-kick/" lang="es" hreflang="es">Español</a></li><li><a href="../../pt-br/baixar-vod-kick/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul>
       </div>
