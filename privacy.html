@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy | Aval</title>
-  <meta name="description" content="Privacy policy of the Aval app and browser extension: nothing leaves your computer.">
+  <meta name="description" content="Privacy policy of the Aval app and the Aval browser extension: what they handle, why, where it goes, how long it is kept, and how to delete it.">
   <link rel="canonical" href="https://avaldownloader.com/privacy.html">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -20,65 +20,160 @@
   <main id="main">
     <section class="section container" id="en">
       <h1>Privacy policy</h1>
-      <p class="lead" style="margin-left:0">Aval app and Aval browser extension.</p>
-      <div class="prose" style="margin-top:40px">
+      <p class="lead" style="margin-left:0">Aval desktop app and Aval browser extension (Chrome, Edge, Firefox, Safari). Effective 22 December 2026.</p>
+      <div class="prose legal" style="margin-top:40px">
+
       <div class="block">
-        <h2>In short</h2>
-        <p>Aval has no account, no analytics and no advertising. Your downloads, your history and your settings stay on your computer. We run no server that receives them.</p>
+        <h2>1. Who we are and how to reach us</h2>
+        <p>Aval is made and published by an independent developer, the publisher of the "Aval" item on the Chrome Web Store and of the website avaldownloader.com. For any question about this policy or your data, contact us by direct message on X: <a href="https://x.com/avaldownloader" rel="noopener">@avaldownloader</a>. We answer within 7 days.</p>
       </div>
+
       <div class="block">
-        <h2>The browser extension</h2>
-        <p>The extension talks to one place only: the Aval app on your own computer, through the browser's channel for local apps (native messaging) and the address 127.0.0.1. It links to the app by itself; a one-time code shown in the app remains possible.</p>
-        <p>It sends the app what you ask it to download: the address and title of the page, the links and media addresses found on it and the cookies of one site, so the app can download content you are signed in to: only when a link needs an account and you agree in the extension's window (this time, or always for that site), or when you choose "Use my session on this site". Sites allowed for good are listed in the extension's window, where you can remove them. The app keeps these cookies only while it runs and deletes them when it closes.</p>
-        <p>None of this is sent to us or to any third party. The extension keeps the app's token and your choices (sites where the button is hidden, sites whose sign-in may be shared) in the browser's local storage.</p>
+        <h2>2. In short</h2>
+        <ul>
+          <li>The extension sends data to <strong>one place only: the Aval app installed on your own computer</strong>. It sends nothing to us or to any other server.</li>
+          <li>We have no account system, no analytics, no advertising and no tracker, in the extension, the app or this website.</li>
+          <li>We do not sell, rent or share your data, and we do not use it for anything other than downloading what you ask for.</li>
+          <li>Site cookies are only passed to the app when you allow it, for one site at a time.</li>
+        </ul>
       </div>
+
       <div class="block">
-        <h2>The app</h2>
-        <p>To download, the app connects to the sites you give it, like a browser would. Those sites see your IP address and apply their own privacy policy.</p>
-        <p>To check for updates, the app asks GitHub for the latest version. GitHub sees your IP address.</p>
-        <p>If you activate a licence, the app sends your licence key and the name of your PC to Lemon Squeezy, our payment provider, to check the key and count the PCs it is used on. Payments are handled by Lemon Squeezy; we never see your card.</p>
-        <p>Site sessions you add in the app (cookies) are stored on your computer and are only sent to the site they belong to.</p>
+        <h2>3. What the browser extension handles</h2>
+        <p>The extension has one purpose: hand the downloads, links and media you choose in the browser to the Aval app on the same computer, which downloads them. To do that it handles the following data. All of it goes only to the app on your computer, through the browser's channel for local apps (native messaging) or the local address 127.0.0.1.</p>
+        <ul>
+          <li><strong>Address and title of the page you act on</strong> (web history): read when you click the Download button, use the right-click menu or the extension's window, so the app knows what to download and how to name the file.</li>
+          <li><strong>Links and media addresses found on that page</strong> (website content): sent when you choose "Download link with Aval" or "Download everything on this page", or click the button on a video or image.</li>
+          <li><strong>Media requests of the current tab</strong>: to list the video streams of a page in the button's menu, the extension observes the network requests that load media (HLS, DASH, video files). It only reads them; it never blocks or changes them. It keeps their addresses and some request headers (referrer, origin, browser identification, cookie header) in memory, inside the browser. When you send a stream, only the referrer, origin and browser identification go to the app. This memory is cleared every minute, and stream addresses are dropped after 5 minutes.</li>
+          <li><strong>Downloads started in the browser</strong>: when "Send browser downloads to the app" is on (it is on by default and can be turned off in the extension's window), the extension looks at each new download. For programs, archives, disk images, videos, audio files and documents (PDF, EPUB), or files over the minimum size (10 MB by default), it sends the app the file's address, name, size and the page it came from, then cancels the browser's copy once the app has it. Other downloads are left to the browser untouched.</li>
+          <li><strong>Cookies of one site</strong> (authentication information): some files can only be downloaded while signed in. The extension reads a site's cookies and passes them to the app only: when you tick "Send the site's cookies" (off by default); when the app needs a sign-in and you accept in the extension's window, for this time or always for that site; or when you choose "Use my session on this site" (in Safari: "Share my sign-in with Aval"). Only the cookies of that site are read. Sites you allowed for good are listed in the extension's window, where you can remove them.</li>
+        </ul>
       </div>
+
       <div class="block">
-        <h2>This website</h2>
-        <p>The site is hosted by GitHub Pages, which receives your IP address to serve the pages. It sets no cookie and uses no tracker.</p>
+        <h2>4. What the extension stores</h2>
+        <p>In the browser's local storage, on your computer only: the connection token and port of the Aval app, your settings (download capture, cookie option, minimum size, button on videos), the sites where you hid the button, the sites whose sign-in you allowed for good, and the app's language. Nothing is synced to an online account.</p>
       </div>
+
       <div class="block">
-        <h2>Your choices</h2>
-        <p>Uninstalling the extension and the app removes what they stored. In the app, "Remove the licence from this PC" frees your licence.</p>
-        <p>Last updated: 21 December 2026.</p>
+        <h2>5. What the Aval app does with it</h2>
+        <ul>
+          <li>The app downloads what you send it, by connecting to the sites concerned like a browser would. Those sites see your IP address and apply their own privacy policy.</li>
+          <li>Your download history, settings and followed channels are stored on your computer only, until you delete them.</li>
+          <li>Cookies received from the extension are kept in the app's memory and deleted when the app closes. Site sessions you add yourself in the app are stored on your computer and only sent to the site they belong to.</li>
+          <li><strong>Updates</strong>: the app asks GitHub for the latest version. GitHub sees your IP address.</li>
+          <li><strong>Licence</strong>: if you buy Aval Pro, the app sends your licence key and the product identifier to Gumroad, our seller, to check the key and count its activations. Gumroad handles the payment; we never see your card.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>6. Sharing, sale and use of data</h2>
+        <p>We receive none of the data above. It is not sold, not transferred to third parties, not used for advertising, not used to decide creditworthiness or for lending, and not used for any purpose other than the download you asked for. The use of data handled by the extension complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+      </div>
+
+      <div class="block">
+        <h2>7. Security</h2>
+        <p>The extension only talks to the app on your computer. The app accepts it only after a pairing (automatic through native messaging, or a one-time code shown in the app) and checks its token on each request. Data never travels over the internet between the extension and the app.</p>
+      </div>
+
+      <div class="block">
+        <h2>8. Your choices and deleting your data</h2>
+        <ul>
+          <li>Turn off download capture, the cookie option or the video button at any time in the extension's window, and remove the sites allowed to share their sign-in.</li>
+          <li>Uninstalling the extension deletes everything it stored. On Windows, uninstalling the app deletes its data, history included; on Mac and Linux, delete the app and its LiveAndVODDownloader folder (in ~/Library/Application Support on Mac, ~/.config on Linux).</li>
+          <li>In the app, "Remove the licence from this PC" frees your licence.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>9. This website</h2>
+        <p>avaldownloader.com is hosted by GitHub Pages, which receives your IP address to serve the pages. It sets no cookie and uses no tracker.</p>
+      </div>
+
+      <div class="block">
+        <h2>10. Children and changes</h2>
+        <p>Aval is not directed at children under 13 and collects no data about them. If this policy changes, we update this page and its date; an important change is also announced in the app's release notes.</p>
+        <p>Last updated: 22 December 2026.</p>
       </div>
       </div>
     </section>
+
     <section class="section container" id="fr" lang="fr">
       <h2>Politique de confidentialité</h2>
-      <p class="lead" style="margin-left:0">App Aval et extension navigateur Aval.</p>
-      <div class="prose" style="margin-top:40px">
+      <p class="lead" style="margin-left:0">App de bureau Aval et extension navigateur Aval (Chrome, Edge, Firefox, Safari). En vigueur le 22 décembre 2026.</p>
+      <div class="prose legal" style="margin-top:40px">
+
       <div class="block">
-        <h2>En bref</h2>
-        <p>Aval n'a ni compte, ni mesure d'audience, ni publicité. Vos téléchargements, votre historique et vos réglages restent sur votre ordinateur. Nous n'avons aucun serveur qui les reçoit.</p>
+        <h2>1. Qui nous sommes et comment nous joindre</h2>
+        <p>Aval est développé et publié par un développeur indépendant, éditeur de l'élément « Aval » sur le Chrome Web Store et du site avaldownloader.com. Pour toute question sur cette politique ou vos données, écrivez-nous en message privé sur X : <a href="https://x.com/avaldownloader" rel="noopener">@avaldownloader</a>. Nous répondons sous 7 jours.</p>
       </div>
+
       <div class="block">
-        <h2>L'extension navigateur</h2>
-        <p>L'extension ne parle qu'à un seul endroit : l'app Aval sur votre propre ordinateur, par le canal du navigateur réservé aux applications locales (native messaging) et l'adresse 127.0.0.1. Elle se relie à l'app toute seule ; un code à usage unique affiché dans l'app reste possible.</p>
-        <p>Elle envoie à l'app ce que vous lui demandez de télécharger : l'adresse et le titre de la page, les liens et les adresses des médias qui s'y trouvent et les cookies d'un seul site, pour télécharger un contenu auquel vous êtes connecté : seulement quand un lien demande un compte et que vous acceptez dans la fenêtre de l'extension (cette fois, ou toujours pour ce site), ou quand vous choisissez « Utiliser ma session sur ce site ». Les sites autorisés pour de bon sont listés dans la fenêtre de l'extension, où vous pouvez les retirer. L'app ne garde ces cookies que pendant qu'elle tourne et les supprime à sa fermeture.</p>
-        <p>Rien de tout cela n'est envoyé à nous ni à un tiers. L'extension garde le jeton de l'app et vos choix (sites où le bouton est masqué, sites dont la connexion peut être partagée) dans le stockage local du navigateur.</p>
+        <h2>2. En bref</h2>
+        <ul>
+          <li>L'extension envoie des données à <strong>un seul endroit : l'app Aval installée sur votre propre ordinateur</strong>. Elle n'envoie rien à nous ni à aucun autre serveur.</li>
+          <li>Ni l'extension, ni l'app, ni ce site n'ont de compte utilisateur, de mesure d'audience, de publicité ou de traceur.</li>
+          <li>Nous ne vendons, ne louons et ne partageons pas vos données, et nous ne les utilisons que pour télécharger ce que vous demandez.</li>
+          <li>Les cookies d'un site ne sont transmis à l'app que si vous l'autorisez, un site à la fois.</li>
+        </ul>
       </div>
+
       <div class="block">
-        <h2>L'app</h2>
-        <p>Pour télécharger, l'app se connecte aux sites que vous lui indiquez, comme le ferait un navigateur. Ces sites voient votre adresse IP et appliquent leur propre politique de confidentialité.</p>
-        <p>Pour vérifier les mises à jour, l'app demande la dernière version à GitHub. GitHub voit votre adresse IP.</p>
-        <p>Si vous activez une licence, l'app envoie votre clé de licence et le nom de votre PC à Lemon Squeezy, notre prestataire de paiement, pour vérifier la clé et compter les PC qui l'utilisent. Les paiements sont gérés par Lemon Squeezy ; nous ne voyons jamais votre carte.</p>
-        <p>Les sessions de site que vous ajoutez dans l'app (cookies) sont stockées sur votre ordinateur et ne sont envoyées qu'au site auquel elles appartiennent.</p>
+        <h2>3. Ce que l'extension traite</h2>
+        <p>L'extension a un seul but : transmettre les téléchargements, liens et médias que vous choisissez dans le navigateur à l'app Aval sur le même ordinateur, qui les télécharge. Pour cela, elle traite les données ci-dessous. Elles ne vont qu'à l'app sur votre ordinateur, par le canal du navigateur réservé aux applications locales (native messaging) ou l'adresse locale 127.0.0.1.</p>
+        <ul>
+          <li><strong>Adresse et titre de la page où vous agissez</strong> (historique de navigation) : lus quand vous cliquez sur le bouton Télécharger, le menu clic droit ou la fenêtre de l'extension, pour que l'app sache quoi télécharger et comment nommer le fichier.</li>
+          <li><strong>Liens et adresses des médias de cette page</strong> (contenu du site) : envoyés quand vous choisissez « Télécharger le lien avec Aval » ou « Tout télécharger sur cette page », ou cliquez sur le bouton d'une vidéo ou d'une image.</li>
+          <li><strong>Requêtes médias de l'onglet en cours</strong> : pour lister les flux vidéo d'une page dans le menu du bouton, l'extension observe les requêtes réseau qui chargent des médias (HLS, DASH, fichiers vidéo). Elle les lit seulement, sans jamais les bloquer ni les modifier. Elle garde en mémoire, dans le navigateur, leurs adresses et quelques en-têtes (référent, origine, identification du navigateur, en-tête de cookies). Quand vous envoyez un flux, seuls le référent, l'origine et l'identification du navigateur vont à l'app. Cette mémoire est vidée chaque minute, et les adresses de flux sont effacées au bout de 5 minutes.</li>
+          <li><strong>Téléchargements lancés dans le navigateur</strong> : quand « Envoyer les téléchargements du navigateur à l'app » est activé (par défaut, désactivable dans la fenêtre de l'extension), l'extension regarde chaque nouveau téléchargement. Pour les programmes, archives, images disque, vidéos, fichiers audio et documents (PDF, EPUB), ou les fichiers au-dessus de la taille minimale (10 Mo par défaut), elle envoie à l'app l'adresse, le nom, la taille du fichier et la page d'origine, puis annule la copie du navigateur une fois que l'app l'a prise. Les autres téléchargements restent au navigateur, sans changement.</li>
+          <li><strong>Cookies d'un site</strong> (informations d'authentification) : certains fichiers ne se téléchargent qu'en étant connecté. L'extension lit les cookies d'un site et les transmet à l'app seulement : si vous cochez « Envoyer les cookies du site » (décoché par défaut) ; si l'app a besoin d'une connexion et que vous acceptez dans la fenêtre de l'extension, pour cette fois ou toujours pour ce site ; ou si vous choisissez « Utiliser ma session sur ce site » (dans Safari : « Partager ma connexion avec Aval »). Seuls les cookies de ce site sont lus. Les sites autorisés pour de bon sont listés dans la fenêtre de l'extension, où vous pouvez les retirer.</li>
+        </ul>
       </div>
+
       <div class="block">
-        <h2>Ce site</h2>
-        <p>Le site est hébergé par GitHub Pages, qui reçoit votre adresse IP pour servir les pages. Il ne dépose aucun cookie et n'utilise aucun traceur.</p>
+        <h2>4. Ce que l'extension enregistre</h2>
+        <p>Dans le stockage local du navigateur, sur votre ordinateur uniquement : le jeton et le port de connexion à l'app Aval, vos réglages (capture des téléchargements, option cookies, taille minimale, bouton sur les vidéos), les sites où vous avez masqué le bouton, les sites dont vous avez autorisé la connexion pour de bon, et la langue de l'app. Rien n'est synchronisé avec un compte en ligne.</p>
       </div>
+
       <div class="block">
-        <h2>Vos choix</h2>
-        <p>Désinstaller l'extension et l'app supprime ce qu'elles ont stocké. Dans l'app, « Retirer la licence de ce PC » libère votre licence.</p>
-        <p>Dernière mise à jour : 21 décembre 2026.</p>
+        <h2>5. Ce qu'en fait l'app Aval</h2>
+        <ul>
+          <li>L'app télécharge ce que vous lui envoyez en se connectant aux sites concernés, comme le ferait un navigateur. Ces sites voient votre adresse IP et appliquent leur propre politique de confidentialité.</li>
+          <li>Votre historique de téléchargements, vos réglages et vos chaînes suivies restent sur votre ordinateur, jusqu'à ce que vous les supprimiez.</li>
+          <li>Les cookies reçus de l'extension restent dans la mémoire de l'app et sont supprimés à sa fermeture. Les sessions de site que vous ajoutez vous-même dans l'app sont stockées sur votre ordinateur et envoyées seulement au site auquel elles appartiennent.</li>
+          <li><strong>Mises à jour</strong> : l'app demande la dernière version à GitHub. GitHub voit votre adresse IP.</li>
+          <li><strong>Licence</strong> : si vous achetez Aval Pro, l'app envoie votre clé de licence et l'identifiant du produit à Gumroad, notre plateforme de vente, pour vérifier la clé et compter ses activations. Gumroad gère le paiement ; nous ne voyons jamais votre carte.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>6. Partage, vente et usage des données</h2>
+        <p>Nous ne recevons aucune des données ci-dessus. Elles ne sont ni vendues, ni transmises à des tiers, ni utilisées pour la publicité, ni pour évaluer une solvabilité ou accorder un crédit, ni pour un autre usage que le téléchargement que vous avez demandé. L'usage des données traitées par l'extension respecte le règlement du Chrome Web Store sur les données utilisateur, y compris les exigences d'usage limité (Limited Use).</p>
+      </div>
+
+      <div class="block">
+        <h2>7. Sécurité</h2>
+        <p>L'extension ne parle qu'à l'app sur votre ordinateur. L'app ne l'accepte qu'après un appairage (automatique par native messaging, ou par un code à usage unique affiché dans l'app) et vérifie son jeton à chaque requête. Les données ne passent jamais par internet entre l'extension et l'app.</p>
+      </div>
+
+      <div class="block">
+        <h2>8. Vos choix et la suppression de vos données</h2>
+        <ul>
+          <li>Désactivez à tout moment la capture des téléchargements, l'option cookies ou le bouton sur les vidéos dans la fenêtre de l'extension, et retirez les sites autorisés à partager leur connexion.</li>
+          <li>Désinstaller l'extension supprime tout ce qu'elle a enregistré. Sous Windows, désinstaller l'app supprime ses données, historique compris ; sur Mac et Linux, supprimez l'app et son dossier LiveAndVODDownloader (dans ~/Library/Application Support sur Mac, ~/.config sur Linux).</li>
+          <li>Dans l'app, « Retirer la licence de ce PC » libère votre licence.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>9. Ce site</h2>
+        <p>avaldownloader.com est hébergé par GitHub Pages, qui reçoit votre adresse IP pour servir les pages. Il ne dépose aucun cookie et n'utilise aucun traceur.</p>
+      </div>
+
+      <div class="block">
+        <h2>10. Enfants et modifications</h2>
+        <p>Aval ne s'adresse pas aux enfants de moins de 13 ans et ne collecte aucune donnée les concernant. Si cette politique change, nous mettons à jour cette page et sa date ; un changement important est aussi annoncé dans les notes de version de l'app.</p>
+        <p>Dernière mise à jour : 22 décembre 2026.</p>
       </div>
       </div>
     </section>
