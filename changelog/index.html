@@ -54,21 +54,21 @@
       <h1>What's new in Aval</h1>
       <p class="lead">Aval updates itself: it tells you when a new version is out. Here is what each version brought.</p>
       <div class="callout checksum" id="checksum">
-        <p class="tag">Latest version · 1.7.5</p>
+        <p class="tag">Latest version · 1.7.6</p>
         <p><strong>SHA-256 of Aval_Setup.exe</strong></p>
-        <p><code class="hash">b0aaf68ff94a87b8bb31ec9de1a61e3b8b32b640929ebc97c9150953cb28a3d3</code></p>
+        <p><code class="hash">f678ad9a2b44cbeb88698cf6dfdd0c23740e36d9cf08867bcf872825d2f11bcb</code></p>
         <p class="small">To check your file, open PowerShell in your Downloads folder and type: Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 of the Mac disk images</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">311b654acce768fcdb622f702ed2d434bba661603e621d7b847c5e57b78a5c69</code></p>
+        <p><code class="hash">f8c8f3b15415fcfece57ba918218d16e591e724637b7f32e2d629d27785094dd</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">1c28ddf24f6d780fa4f300ef3aebd0d063c1a75923b21b6a2bc731bf41bc818c</code></p>
+        <p><code class="hash">f75534472b648f12ffba1dc5a54cea8f4bdec1599e0a672c8bd9ef3878c5b84b</code></p>
         <p class="small">On a Mac, open Terminal in your Downloads folder and type: shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 of the Linux packages</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">3caa36e136c91201c035b73757bdf918cb7c5c015319470cb2bfd53e80ccaf6e</code></p>
+        <p><code class="hash">4d25e292a2be1e5c0cc16dda648cb7dad6379bc26379294e4aa8218a3e37e6f6</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">dc48b4bcf983ab811d3c6ef8f5b5d6418b034bc63793ba10bb0ae77145650753</code></p>
+        <p><code class="hash">478a537a8447cf83bca64815f4ecfff97543d59b705e365bcf223022b600dedf</code></p>
         <p class="small">In a terminal, in your Downloads folder: sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../download/"><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span></a></p>
@@ -76,6 +76,15 @@
     </section>
 
     <section class="section container prose changelog">
+      <article class="block" id="v1-7-6">
+        <h2>1.7.6 <span class="date">December 22, 2026</span></h2>
+        <div class="notes">
+          <h3>Changed</h3>
+          <ul class="ticks">
+          <li>The Aval extension for Microsoft Edge and Firefox, now sent to their add-on stores, links to the app by itself, like the Chrome one: no pairing code to type.</li>
+          </ul>
+        </div>
+      </article>
       <article class="block" id="v1-7-5">
         <h2>1.7.5 <span class="date">December 21, 2026</span></h2>
         <div class="notes">
@@ -211,20 +220,6 @@
           <li><strong>&quot;Restart &amp; install&quot; crashed</strong> with an error window (spawn EACCES) instead of starting the update. The installer is now started with the Windows administrator prompt. If it still cannot start, the app says so and opens the installer's folder.</li>
           </ul>
           <p>Versions up to 1.6.2 have this bug: to move to 1.6.3, download the installer from the website and run it once. It replaces the installed version and keeps the list, the settings and the licence.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-6-2">
-        <h2>1.6.2 <span class="date">December 20, 2026</span></h2>
-        <div class="notes">
-          <h3>Fixed</h3>
-          <ul class="ticks">
-          <li><strong>A public video was refused with &quot;The browser's cookies could not be read&quot;</strong> once a browser had been chosen for cookies: the choice stayed for every later link. The link is now checked again without cookies, and the choice is dropped when that works.</li>
-          <li>The advice to turn on Chrome/Firefox cookies, shown under every YouTube, TikTok and Facebook video, is removed: it led to that error. Cookies are only needed for content reserved for a signed-in account.</li>
-          </ul>
-          <h3>Changed</h3>
-          <ul class="ticks">
-          <li>The bundled browser extension (3.2.1) has its icon, and its name and description in five languages.</li>
-          </ul>
         </div>
       </article>
     </section>

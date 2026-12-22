@@ -54,21 +54,21 @@
       <h1>Les nouveautés d'Aval</h1>
       <p class="lead">Aval se met à jour tout seul : il vous prévient quand une nouvelle version sort. Voici ce que chaque version a apporté.</p>
       <div class="callout checksum" id="checksum">
-        <p class="tag">Dernière version · 1.7.5</p>
+        <p class="tag">Dernière version · 1.7.6</p>
         <p><strong>SHA-256 de Aval_Setup.exe</strong></p>
-        <p><code class="hash">b0aaf68ff94a87b8bb31ec9de1a61e3b8b32b640929ebc97c9150953cb28a3d3</code></p>
+        <p><code class="hash">f678ad9a2b44cbeb88698cf6dfdd0c23740e36d9cf08867bcf872825d2f11bcb</code></p>
         <p class="small">Pour vérifier votre fichier, ouvrez PowerShell dans votre dossier Téléchargements et tapez : Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 des images disque Mac</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">311b654acce768fcdb622f702ed2d434bba661603e621d7b847c5e57b78a5c69</code></p>
+        <p><code class="hash">f8c8f3b15415fcfece57ba918218d16e591e724637b7f32e2d629d27785094dd</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">1c28ddf24f6d780fa4f300ef3aebd0d063c1a75923b21b6a2bc731bf41bc818c</code></p>
+        <p><code class="hash">f75534472b648f12ffba1dc5a54cea8f4bdec1599e0a672c8bd9ef3878c5b84b</code></p>
         <p class="small">Sur Mac, ouvrez le Terminal dans votre dossier Téléchargements et tapez : shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 des paquets Linux</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">3caa36e136c91201c035b73757bdf918cb7c5c015319470cb2bfd53e80ccaf6e</code></p>
+        <p><code class="hash">4d25e292a2be1e5c0cc16dda648cb7dad6379bc26379294e4aa8218a3e37e6f6</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">dc48b4bcf983ab811d3c6ef8f5b5d6418b034bc63793ba10bb0ae77145650753</code></p>
+        <p><code class="hash">478a537a8447cf83bca64815f4ecfff97543d59b705e365bcf223022b600dedf</code></p>
         <p class="small">Dans un terminal, dans votre dossier Téléchargements : sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a></p>
@@ -76,6 +76,15 @@
     </section>
 
     <section class="section container prose changelog">
+      <article class="block" id="v1-7-6">
+        <h2>1.7.6 <span class="date">22 décembre 2026</span></h2>
+        <div class="notes">
+          <h3>Modifié</h3>
+          <ul class="ticks">
+          <li>L'extension Aval pour Microsoft Edge et Firefox, désormais envoyée sur leurs boutiques d'extensions, se relie toute seule à l'app, comme celle de Chrome : plus de code d'appairage à saisir.</li>
+          </ul>
+        </div>
+      </article>
       <article class="block" id="v1-7-5">
         <h2>1.7.5 <span class="date">21 décembre 2026</span></h2>
         <div class="notes">
@@ -211,20 +220,6 @@
           <li><strong>« Redémarrer et installer » plantait</strong> avec une fenêtre d'erreur (spawn EACCES) au lieu de lancer la mise à jour. L'installeur est maintenant lancé avec la demande d'autorisation administrateur de Windows. S'il ne peut toujours pas démarrer, l'app l'indique et ouvre le dossier de l'installeur.</li>
           </ul>
           <p>Les versions jusqu'à la 1.6.2 ont ce bug : pour passer en 1.6.3, téléchargez l'installeur depuis le site et lancez-le une fois. Il remplace la version installée et conserve la liste, les réglages et la licence.</p>
-        </div>
-      </article>
-      <article class="block" id="v1-6-2">
-        <h2>1.6.2 <span class="date">20 décembre 2026</span></h2>
-        <div class="notes">
-          <h3>Corrigé</h3>
-          <ul class="ticks">
-          <li><strong>Une vidéo publique était refusée avec « Impossible de lire les cookies du navigateur »</strong> dès qu'un navigateur avait été choisi pour les cookies : ce choix restait pour tous les liens suivants. Le lien est maintenant revérifié sans cookies, et le choix est abandonné quand cela fonctionne.</li>
-          <li>Le conseil d'activer les cookies de Chrome/Firefox, affiché sous chaque vidéo YouTube, TikTok et Facebook, est supprimé : il menait à cette erreur. Les cookies ne servent que pour un contenu réservé à un compte connecté.</li>
-          </ul>
-          <h3>Modifié</h3>
-          <ul class="ticks">
-          <li>L'extension navigateur fournie (3.2.1) a son icône, et son nom et sa description en cinq langues.</li>
-          </ul>
         </div>
       </article>
     </section>
