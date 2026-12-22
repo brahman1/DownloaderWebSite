@@ -54,21 +54,21 @@
       <h1>Neuigkeiten in Aval</h1>
       <p class="lead">Aval aktualisiert sich selbst: Es sagt dir Bescheid, wenn eine neue Version erscheint. Hier steht, was jede Version gebracht hat.</p>
       <div class="callout checksum" id="checksum">
-        <p class="tag">Neueste Version · 1.7.6</p>
+        <p class="tag">Neueste Version · 1.7.7</p>
         <p><strong>SHA-256 von Aval_Setup.exe</strong></p>
-        <p><code class="hash">f678ad9a2b44cbeb88698cf6dfdd0c23740e36d9cf08867bcf872825d2f11bcb</code></p>
+        <p><code class="hash">606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024</code></p>
         <p class="small">Um deine Datei zu prüfen, öffne PowerShell in deinem Ordner „Downloads“ und gib ein: Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 der Mac-Disk-Images</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">f8c8f3b15415fcfece57ba918218d16e591e724637b7f32e2d629d27785094dd</code></p>
+        <p><code class="hash">5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">f75534472b648f12ffba1dc5a54cea8f4bdec1599e0a672c8bd9ef3878c5b84b</code></p>
+        <p><code class="hash">cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470</code></p>
         <p class="small">Öffne auf dem Mac das Terminal in deinem Download-Ordner und gib ein: shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 der Linux-Pakete</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">4d25e292a2be1e5c0cc16dda648cb7dad6379bc26379294e4aa8218a3e37e6f6</code></p>
+        <p><code class="hash">b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">478a537a8447cf83bca64815f4ecfff97543d59b705e365bcf223022b600dedf</code></p>
+        <p><code class="hash">32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376</code></p>
         <p class="small">Im Terminal, in deinem Download-Ordner: sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../../de/herunterladen/"><span class="only-win">Für Windows herunterladen</span><span class="only-mac">Für Mac herunterladen</span><span class="only-linux">Für Linux herunterladen</span></a></p>
@@ -77,6 +77,53 @@
 
     <section class="section container prose changelog" lang="en">
       <p class="note" lang="de">Die Versionshinweise unten sind auf Englisch.</p>
+      <article class="block" id="v1-7-7">
+        <h2>1.7.7 <span class="date">22. Dezember 2026</span></h2>
+        <div class="notes">
+          <h3>Security</h3>
+          <ul class="ticks">
+          <li>Downloaded files now carry Windows' and macOS' &quot;downloaded from the internet&quot; mark, so the system checks a downloaded program before it runs. Opening a program or a shortcut from Aval asks first.</li>
+          <li>A settings file left in the download folder can no longer change how Aval runs its downloads.</li>
+          <li>The cookies Aval passes to its download engines, and the engines' own access key, no longer appear in the list of running programs.</li>
+          <li>Cookies sent with a download only go to the site they belong to, even when the link redirects elsewhere.</li>
+          <li>A new download never writes over a file you already have, and a torrent whose files have the same names goes to a folder of its own.</li>
+          <li>The sign-in windows (Twitch, YouTube...) only show the site and the accounts it signs in with, and always show which address is open.</li>
+          <li>Settings and history files can only be read by your own user account.</li>
+          <li>File names can no longer hide their real type, and the log hides more kinds of signed addresses.</li>
+          <li>The site grabber stays responsive on oversized or malformed pages.</li>
+          <li>Every file of a metalink now waits for your choice of files, like a torrent's.</li>
+          <li>Deleting a download only removes the files it wrote, never a file of the same name that was already there.</li>
+          <li>The download history no longer keeps signed addresses of finished downloads.</li>
+          <li>Another account on the same computer can no longer block the browser link or tamper with the shared trial file.</li>
+          <li>Updates are now signed: Aval only installs an update that carries its publisher's signature, and never an older version presented as a new one.</li>
+          <li>The app only writes to folders, and only reads cookies or torrent files, that you picked yourself.</li>
+          <li>Pictures from websites (thumbnails, avatars) can only be web addresses.</li>
+          <li>The browser extension and the app now prove to each other that they are paired, without ever sending the pairing key. Another program on the computer that takes Aval's place receives no link and no cookie.</li>
+          <li>Cookies from your browser only go with a download from the site you are on: a video hosted elsewhere, or a link to another site, gets none. Nothing is taken from a private window.</li>
+          <li>&quot;Use my session on this site&quot; now counts for that site only, not for every site.</li>
+          <li>A web page can no longer read the extension's settings or act as its window, and a click made by a page's own script on Aval's button is ignored.</li>
+          <li>The pairing key, your licence key and the cookies of the accounts you signed in to from Aval are now encrypted on your disk, with a key your system keeps for your account. A copy of these files (a backup, a synchronised folder) cannot be read elsewhere.</li>
+          <li>Windows and Linux: Aval now updates yt-dlp itself and only installs a version that carries yt-dlp's own signature. At each start, the download engines are checked before they are used.</li>
+          <li>With a proxy set, thumbnails, avatars, the sign-in windows and the list of followed Twitch channels now go through it too. So do the checks for updates (of Aval and of yt-dlp, on every system), the update's download and TikTok photo posts. Two things still go direct: updates when the proxy is a SOCKS proxy with a password, and the licence check.</li>
+          <li>A proxy's password no longer shows in the computer's list of running programs: yt-dlp reads the proxy address from a private file.</li>
+          <li>Mac: an update is installed only if it is signed by Aval's developer and is the version that was announced. Anything else is deleted instead of being opened.</li>
+          <li>Mac: other programs can no longer load their own code into Aval.</li>
+          <li>Mac: when Aval updates yt-dlp, its download engine, it now checks the publisher's signature, and checks before each use that the engine is still the one it installed.</li>
+          <li>Mac: Aval no longer declares access to the camera, the microphone and Bluetooth, which it never used.</li>
+          </ul>
+          <h3>Changed</h3>
+          <ul class="ticks">
+          <li>A video or a live sent from the browser extension now opens in the add bar with the same choices as a pasted link: format, quality, video or live, destination folder. It used to start at once in the best quality.</li>
+          </ul>
+          <h3>Fixed</h3>
+          <ul class="ticks">
+          <li>The Channels tab only imported the first 100 channels you follow on Twitch. It now reads up to 200, and says how many are left when you follow more.</li>
+          <li>A download taken over from the browser could end as a tiny file that would not open, when the site answered with a waiting page or an anti-robot check instead of the file (seen with VLC's download page and one of its mirrors). Aval now fetches the file from the address the browser was really receiving it from, or asks again in a way such sites accept, and never shows a web page as a finished download.</li>
+          <li>Chrome, Brave and Edge no longer open their own &quot;Save as&quot; box for a download that Aval takes over: there is one question, in Aval. If you answer no within a few seconds, the browser goes on with the download itself.</li>
+          </ul>
+          <p>Extension 3.5.0: it comes with the app. Restart your browser (or reload the extension) after updating Aval.</p>
+        </div>
+      </article>
       <article class="block" id="v1-7-6">
         <h2>1.7.6 <span class="date">22. Dezember 2026</span></h2>
         <div class="notes">
@@ -211,16 +258,6 @@
           <ul class="ticks">
           <li>When a link needs an account, the error offers to sign in from the app, then Firefox if it is installed, then a cookies.txt file. Chrome, Edge and Brave are no longer offered: they no longer let other apps read their cookies.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-6-3">
-        <h2>1.6.3 <span class="date">20. Dezember 2026</span></h2>
-        <div class="notes">
-          <h3>Fixed</h3>
-          <ul class="ticks">
-          <li><strong>&quot;Restart &amp; install&quot; crashed</strong> with an error window (spawn EACCES) instead of starting the update. The installer is now started with the Windows administrator prompt. If it still cannot start, the app says so and opens the installer's folder.</li>
-          </ul>
-          <p>Versions up to 1.6.2 have this bug: to move to 1.6.3, download the installer from the website and run it once. It replaces the installed version and keeps the list, the settings and the licence.</p>
         </div>
       </article>
     </section>

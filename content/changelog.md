@@ -1,5 +1,93 @@
 # Changelog
 
+## 1.7.7
+
+### Security
+- Downloaded files now carry Windows' and macOS' "downloaded from the internet" mark, so the system checks a downloaded program before it runs. Opening a program or a shortcut from Aval asks first.
+- A settings file left in the download folder can no longer change how Aval runs its downloads.
+- The cookies Aval passes to its download engines, and the engines' own access key, no longer appear in the list of running programs.
+- Cookies sent with a download only go to the site they belong to, even when the link redirects elsewhere.
+- A new download never writes over a file you already have, and a torrent whose files have the same names goes to a folder of its own.
+- The sign-in windows (Twitch, YouTube...) only show the site and the accounts it signs in with, and always show which address is open.
+- Settings and history files can only be read by your own user account.
+- File names can no longer hide their real type, and the log hides more kinds of signed addresses.
+- The site grabber stays responsive on oversized or malformed pages.
+- Every file of a metalink now waits for your choice of files, like a torrent's.
+- Deleting a download only removes the files it wrote, never a file of the same name that was already there.
+- The download history no longer keeps signed addresses of finished downloads.
+- Another account on the same computer can no longer block the browser link or tamper with the shared trial file.
+- Updates are now signed: Aval only installs an update that carries its publisher's signature, and never an older version presented as a new one.
+- The app only writes to folders, and only reads cookies or torrent files, that you picked yourself.
+- Pictures from websites (thumbnails, avatars) can only be web addresses.
+- The browser extension and the app now prove to each other that they are paired, without ever sending the pairing key. Another program on the computer that takes Aval's place receives no link and no cookie.
+- Cookies from your browser only go with a download from the site you are on: a video hosted elsewhere, or a link to another site, gets none. Nothing is taken from a private window.
+- "Use my session on this site" now counts for that site only, not for every site.
+- A web page can no longer read the extension's settings or act as its window, and a click made by a page's own script on Aval's button is ignored.
+- The pairing key, your licence key and the cookies of the accounts you signed in to from Aval are now encrypted on your disk, with a key your system keeps for your account. A copy of these files (a backup, a synchronised folder) cannot be read elsewhere.
+- Windows and Linux: Aval now updates yt-dlp itself and only installs a version that carries yt-dlp's own signature. At each start, the download engines are checked before they are used.
+- With a proxy set, thumbnails, avatars, the sign-in windows and the list of followed Twitch channels now go through it too. So do the checks for updates (of Aval and of yt-dlp, on every system), the update's download and TikTok photo posts. Two things still go direct: updates when the proxy is a SOCKS proxy with a password, and the licence check.
+- A proxy's password no longer shows in the computer's list of running programs: yt-dlp reads the proxy address from a private file.
+- Mac: an update is installed only if it is signed by Aval's developer and is the version that was announced. Anything else is deleted instead of being opened.
+- Mac: other programs can no longer load their own code into Aval.
+- Mac: when Aval updates yt-dlp, its download engine, it now checks the publisher's signature, and checks before each use that the engine is still the one it installed.
+- Mac: Aval no longer declares access to the camera, the microphone and Bluetooth, which it never used.
+
+### Changed
+- A video or a live sent from the browser extension now opens in the add bar with the same choices as a pasted link: format, quality, video or live, destination folder. It used to start at once in the best quality.
+
+### Fixed
+- The Channels tab only imported the first 100 channels you follow on Twitch. It now reads up to 200, and says how many are left when you follow more.
+- A download taken over from the browser could end as a tiny file that would not open, when the site answered with a waiting page or an anti-robot check instead of the file (seen with VLC's download page and one of its mirrors). Aval now fetches the file from the address the browser was really receiving it from, or asks again in a way such sites accept, and never shows a web page as a finished download.
+- Chrome, Brave and Edge no longer open their own "Save as" box for a download that Aval takes over: there is one question, in Aval. If you answer no within a few seconds, the browser goes on with the download itself.
+
+Extension 3.5.0: it comes with the app. Restart your browser (or reload the extension) after updating Aval.
+
+---
+
+## 1.7.7 (français)
+
+### Sécurité
+- Les fichiers téléchargés portent maintenant la marque « téléchargé depuis Internet » de Windows et de macOS : le système vérifie un programme téléchargé avant qu'il ne se lance. Ouvrir un programme ou un raccourci depuis Aval demande d'abord une confirmation.
+- Un fichier de réglages déposé dans le dossier de téléchargement ne peut plus changer la façon dont Aval lance ses téléchargements.
+- Les cookies qu'Aval transmet à ses moteurs de téléchargement, et la clé d'accès de ces moteurs, n'apparaissent plus dans la liste des programmes en cours.
+- Les cookies envoyés avec un téléchargement ne vont qu'au site auquel ils appartiennent, même si le lien redirige ailleurs.
+- Un nouveau téléchargement n'écrase jamais un fichier que vous avez déjà, et un torrent dont les fichiers portent les mêmes noms va dans un dossier à part.
+- Les fenêtres de connexion (Twitch, YouTube…) n'affichent que le site et les comptes avec lesquels il permet de se connecter, et indiquent toujours l'adresse ouverte.
+- Les fichiers de réglages et d'historique ne sont lisibles que par votre propre compte.
+- Un nom de fichier ne peut plus masquer son vrai type, et le journal masque davantage d'adresses signées.
+- L'aspirateur de site reste réactif face aux pages énormes ou mal formées.
+- Tous les fichiers d'un metalink attendent maintenant votre choix de fichiers, comme ceux d'un torrent.
+- Supprimer un téléchargement n'efface que les fichiers qu'il a écrits, jamais un fichier du même nom déjà présent.
+- L'historique ne garde plus les adresses signées des téléchargements terminés.
+- Un autre compte du même ordinateur ne peut plus bloquer la liaison avec le navigateur ni modifier le fichier d'essai partagé.
+- Les mises à jour sont maintenant signées : Aval n'installe qu'une mise à jour portant la signature de son éditeur, et jamais une ancienne version présentée comme nouvelle.
+- L'app n'écrit que dans les dossiers, et ne lit que les fichiers de cookies ou de torrent, que vous avez choisis vous-même.
+- Les images venant des sites (miniatures, avatars) ne peuvent être que des adresses web.
+- L'extension du navigateur et l'app se prouvent maintenant qu'elles sont appairées, sans jamais envoyer la clé d'appairage. Un autre programme de l'ordinateur qui prendrait la place d'Aval ne reçoit ni lien ni cookie.
+- Les cookies de votre navigateur n'accompagnent qu'un téléchargement du site où vous êtes : une vidéo hébergée ailleurs, ou un lien vers un autre site, n'en reçoit aucun. Rien n'est pris dans une fenêtre de navigation privée.
+- « Utiliser ma session sur ce site » ne vaut plus que pour ce site, et non pour tous.
+- Une page web ne peut plus lire les réglages de l'extension ni se faire passer pour sa fenêtre, et un clic fait par le script d'une page sur le bouton d'Aval est ignoré.
+- La clé d'appairage, votre clé de licence et les cookies des comptes connectés depuis Aval sont maintenant chiffrés sur votre disque, avec une clé que votre système garde pour votre compte. Une copie de ces fichiers (sauvegarde, dossier synchronisé) est illisible ailleurs.
+- Windows et Linux : Aval met maintenant yt-dlp à jour lui-même et n'installe qu'une version qui porte la signature de yt-dlp. À chaque démarrage, les moteurs de téléchargement sont vérifiés avant d'être utilisés.
+- Avec un proxy, les miniatures, les avatars, les fenêtres de connexion et la liste des chaînes Twitch suivies passent maintenant par lui aussi. Il en va de même pour la recherche de mises à jour (d'Aval et de yt-dlp, sur tous les systèmes), le téléchargement de la mise à jour et les publications photo TikTok. Deux choses restent en direct : les mises à jour quand le proxy est un proxy SOCKS avec mot de passe, et la vérification de la licence.
+- Le mot de passe d'un proxy n'apparaît plus dans la liste des programmes en cours de l'ordinateur : yt-dlp lit l'adresse du proxy dans un fichier privé.
+- Mac : une mise à jour n'est installée que si elle est signée par le développeur d'Aval et si c'est bien la version annoncée. Sinon elle est supprimée au lieu d'être ouverte.
+- Mac : un autre programme ne peut plus charger son propre code dans Aval.
+- Mac : quand Aval met à jour yt-dlp, son moteur de téléchargement, il vérifie maintenant la signature de l'éditeur, et contrôle avant chaque utilisation que le moteur est bien celui qu'il a installé.
+- Mac : Aval ne déclare plus d'accès à la caméra, au micro et au Bluetooth, qu'il n'a jamais utilisés.
+
+### Modifié
+- Une vidéo ou un live envoyé depuis l'extension du navigateur s'ouvre maintenant dans la barre d'ajout, avec les mêmes choix qu'un lien collé : format, qualité, vidéo ou live, dossier de destination. Avant, le téléchargement partait tout de suite en meilleure qualité.
+
+### Corrigé
+- L'onglet Chaînes n'importait que les 100 premières chaînes suivies sur Twitch. Il en lit maintenant jusqu'à 200, et dit combien il en reste quand vous en suivez davantage.
+- Un téléchargement repris depuis le navigateur pouvait finir en un tout petit fichier impossible à ouvrir, quand le site répondait par une page d'attente ou une vérification anti-robot au lieu du fichier (vu sur la page de téléchargement de VLC et l'un de ses miroirs). Aval récupère maintenant le fichier à l'adresse d'où le navigateur le recevait vraiment, ou le redemande d'une façon que ces sites acceptent, et ne présente jamais une page web comme un téléchargement terminé.
+- Chrome, Brave et Edge n'ouvrent plus leur propre boîte « Enregistrer sous » pour un téléchargement qu'Aval reprend : une seule question, dans Aval. Si vous répondez non dans les secondes qui suivent, le navigateur reprend le téléchargement lui-même.
+
+Extension 3.5.0 : elle est fournie avec l'app. Redémarrez votre navigateur (ou rechargez l'extension) après la mise à jour d'Aval.
+
+---
+
 ## 1.7.6
 
 ### Changed

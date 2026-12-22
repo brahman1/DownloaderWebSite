@@ -54,21 +54,21 @@
       <h1>Les nouveautés d'Aval</h1>
       <p class="lead">Aval se met à jour tout seul : il vous prévient quand une nouvelle version sort. Voici ce que chaque version a apporté.</p>
       <div class="callout checksum" id="checksum">
-        <p class="tag">Dernière version · 1.7.6</p>
+        <p class="tag">Dernière version · 1.7.7</p>
         <p><strong>SHA-256 de Aval_Setup.exe</strong></p>
-        <p><code class="hash">f678ad9a2b44cbeb88698cf6dfdd0c23740e36d9cf08867bcf872825d2f11bcb</code></p>
+        <p><code class="hash">606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024</code></p>
         <p class="small">Pour vérifier votre fichier, ouvrez PowerShell dans votre dossier Téléchargements et tapez : Get-FileHash Aval_Setup.exe</p>
         <p><strong>SHA-256 des images disque Mac</strong></p>
         <p class="small">Aval_macOS_arm64.dmg</p>
-        <p><code class="hash">f8c8f3b15415fcfece57ba918218d16e591e724637b7f32e2d629d27785094dd</code></p>
+        <p><code class="hash">5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3</code></p>
         <p class="small">Aval_macOS_x64.dmg</p>
-        <p><code class="hash">f75534472b648f12ffba1dc5a54cea8f4bdec1599e0a672c8bd9ef3878c5b84b</code></p>
+        <p><code class="hash">cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470</code></p>
         <p class="small">Sur Mac, ouvrez le Terminal dans votre dossier Téléchargements et tapez : shasum -a 256 Aval_macOS_arm64.dmg</p>
         <p><strong>SHA-256 des paquets Linux</strong></p>
         <p class="small">Aval_Linux_x86_64.AppImage</p>
-        <p><code class="hash">4d25e292a2be1e5c0cc16dda648cb7dad6379bc26379294e4aa8218a3e37e6f6</code></p>
+        <p><code class="hash">b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e</code></p>
         <p class="small">Aval_Linux_amd64.deb</p>
-        <p><code class="hash">478a537a8447cf83bca64815f4ecfff97543d59b705e365bcf223022b600dedf</code></p>
+        <p><code class="hash">32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376</code></p>
         <p class="small">Dans un terminal, dans votre dossier Téléchargements : sha256sum Aval_Linux_x86_64.AppImage</p>
 
         <p class="callout-action"><a class="btn btn-primary" href="../../fr/telecharger/"><span class="only-win">Télécharger pour Windows</span><span class="only-mac">Télécharger pour Mac</span><span class="only-linux">Télécharger pour Linux</span></a></p>
@@ -76,6 +76,53 @@
     </section>
 
     <section class="section container prose changelog">
+      <article class="block" id="v1-7-7">
+        <h2>1.7.7 <span class="date">22 décembre 2026</span></h2>
+        <div class="notes">
+          <h3>Sécurité</h3>
+          <ul class="ticks">
+          <li>Les fichiers téléchargés portent maintenant la marque « téléchargé depuis Internet » de Windows et de macOS : le système vérifie un programme téléchargé avant qu'il ne se lance. Ouvrir un programme ou un raccourci depuis Aval demande d'abord une confirmation.</li>
+          <li>Un fichier de réglages déposé dans le dossier de téléchargement ne peut plus changer la façon dont Aval lance ses téléchargements.</li>
+          <li>Les cookies qu'Aval transmet à ses moteurs de téléchargement, et la clé d'accès de ces moteurs, n'apparaissent plus dans la liste des programmes en cours.</li>
+          <li>Les cookies envoyés avec un téléchargement ne vont qu'au site auquel ils appartiennent, même si le lien redirige ailleurs.</li>
+          <li>Un nouveau téléchargement n'écrase jamais un fichier que vous avez déjà, et un torrent dont les fichiers portent les mêmes noms va dans un dossier à part.</li>
+          <li>Les fenêtres de connexion (Twitch, YouTube…) n'affichent que le site et les comptes avec lesquels il permet de se connecter, et indiquent toujours l'adresse ouverte.</li>
+          <li>Les fichiers de réglages et d'historique ne sont lisibles que par votre propre compte.</li>
+          <li>Un nom de fichier ne peut plus masquer son vrai type, et le journal masque davantage d'adresses signées.</li>
+          <li>L'aspirateur de site reste réactif face aux pages énormes ou mal formées.</li>
+          <li>Tous les fichiers d'un metalink attendent maintenant votre choix de fichiers, comme ceux d'un torrent.</li>
+          <li>Supprimer un téléchargement n'efface que les fichiers qu'il a écrits, jamais un fichier du même nom déjà présent.</li>
+          <li>L'historique ne garde plus les adresses signées des téléchargements terminés.</li>
+          <li>Un autre compte du même ordinateur ne peut plus bloquer la liaison avec le navigateur ni modifier le fichier d'essai partagé.</li>
+          <li>Les mises à jour sont maintenant signées : Aval n'installe qu'une mise à jour portant la signature de son éditeur, et jamais une ancienne version présentée comme nouvelle.</li>
+          <li>L'app n'écrit que dans les dossiers, et ne lit que les fichiers de cookies ou de torrent, que vous avez choisis vous-même.</li>
+          <li>Les images venant des sites (miniatures, avatars) ne peuvent être que des adresses web.</li>
+          <li>L'extension du navigateur et l'app se prouvent maintenant qu'elles sont appairées, sans jamais envoyer la clé d'appairage. Un autre programme de l'ordinateur qui prendrait la place d'Aval ne reçoit ni lien ni cookie.</li>
+          <li>Les cookies de votre navigateur n'accompagnent qu'un téléchargement du site où vous êtes : une vidéo hébergée ailleurs, ou un lien vers un autre site, n'en reçoit aucun. Rien n'est pris dans une fenêtre de navigation privée.</li>
+          <li>« Utiliser ma session sur ce site » ne vaut plus que pour ce site, et non pour tous.</li>
+          <li>Une page web ne peut plus lire les réglages de l'extension ni se faire passer pour sa fenêtre, et un clic fait par le script d'une page sur le bouton d'Aval est ignoré.</li>
+          <li>La clé d'appairage, votre clé de licence et les cookies des comptes connectés depuis Aval sont maintenant chiffrés sur votre disque, avec une clé que votre système garde pour votre compte. Une copie de ces fichiers (sauvegarde, dossier synchronisé) est illisible ailleurs.</li>
+          <li>Windows et Linux : Aval met maintenant yt-dlp à jour lui-même et n'installe qu'une version qui porte la signature de yt-dlp. À chaque démarrage, les moteurs de téléchargement sont vérifiés avant d'être utilisés.</li>
+          <li>Avec un proxy, les miniatures, les avatars, les fenêtres de connexion et la liste des chaînes Twitch suivies passent maintenant par lui aussi. Il en va de même pour la recherche de mises à jour (d'Aval et de yt-dlp, sur tous les systèmes), le téléchargement de la mise à jour et les publications photo TikTok. Deux choses restent en direct : les mises à jour quand le proxy est un proxy SOCKS avec mot de passe, et la vérification de la licence.</li>
+          <li>Le mot de passe d'un proxy n'apparaît plus dans la liste des programmes en cours de l'ordinateur : yt-dlp lit l'adresse du proxy dans un fichier privé.</li>
+          <li>Mac : une mise à jour n'est installée que si elle est signée par le développeur d'Aval et si c'est bien la version annoncée. Sinon elle est supprimée au lieu d'être ouverte.</li>
+          <li>Mac : un autre programme ne peut plus charger son propre code dans Aval.</li>
+          <li>Mac : quand Aval met à jour yt-dlp, son moteur de téléchargement, il vérifie maintenant la signature de l'éditeur, et contrôle avant chaque utilisation que le moteur est bien celui qu'il a installé.</li>
+          <li>Mac : Aval ne déclare plus d'accès à la caméra, au micro et au Bluetooth, qu'il n'a jamais utilisés.</li>
+          </ul>
+          <h3>Modifié</h3>
+          <ul class="ticks">
+          <li>Une vidéo ou un live envoyé depuis l'extension du navigateur s'ouvre maintenant dans la barre d'ajout, avec les mêmes choix qu'un lien collé : format, qualité, vidéo ou live, dossier de destination. Avant, le téléchargement partait tout de suite en meilleure qualité.</li>
+          </ul>
+          <h3>Corrigé</h3>
+          <ul class="ticks">
+          <li>L'onglet Chaînes n'importait que les 100 premières chaînes suivies sur Twitch. Il en lit maintenant jusqu'à 200, et dit combien il en reste quand vous en suivez davantage.</li>
+          <li>Un téléchargement repris depuis le navigateur pouvait finir en un tout petit fichier impossible à ouvrir, quand le site répondait par une page d'attente ou une vérification anti-robot au lieu du fichier (vu sur la page de téléchargement de VLC et l'un de ses miroirs). Aval récupère maintenant le fichier à l'adresse d'où le navigateur le recevait vraiment, ou le redemande d'une façon que ces sites acceptent, et ne présente jamais une page web comme un téléchargement terminé.</li>
+          <li>Chrome, Brave et Edge n'ouvrent plus leur propre boîte « Enregistrer sous » pour un téléchargement qu'Aval reprend : une seule question, dans Aval. Si vous répondez non dans les secondes qui suivent, le navigateur reprend le téléchargement lui-même.</li>
+          </ul>
+          <p>Extension 3.5.0 : elle est fournie avec l'app. Redémarrez votre navigateur (ou rechargez l'extension) après la mise à jour d'Aval.</p>
+        </div>
+      </article>
       <article class="block" id="v1-7-6">
         <h2>1.7.6 <span class="date">22 décembre 2026</span></h2>
         <div class="notes">
@@ -210,16 +257,6 @@
           <ul class="ticks">
           <li>Quand un lien demande un compte, l'erreur propose de se connecter depuis l'app, puis Firefox s'il est installé, puis un fichier cookies.txt. Chrome, Edge et Brave ne sont plus proposés : ils ne laissent plus les autres applications lire leurs cookies.</li>
           </ul>
-        </div>
-      </article>
-      <article class="block" id="v1-6-3">
-        <h2>1.6.3 <span class="date">20 décembre 2026</span></h2>
-        <div class="notes">
-          <h3>Corrigé</h3>
-          <ul class="ticks">
-          <li><strong>« Redémarrer et installer » plantait</strong> avec une fenêtre d'erreur (spawn EACCES) au lieu de lancer la mise à jour. L'installeur est maintenant lancé avec la demande d'autorisation administrateur de Windows. S'il ne peut toujours pas démarrer, l'app l'indique et ouvre le dossier de l'installeur.</li>
-          </ul>
-          <p>Les versions jusqu'à la 1.6.2 ont ce bug : pour passer en 1.6.3, téléchargez l'installeur depuis le site et lancez-le une fois. Il remplace la version installée et conserve la liste, les réglages et la licence.</p>
         </div>
       </article>
     </section>
