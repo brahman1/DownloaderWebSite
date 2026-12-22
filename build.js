@@ -217,7 +217,6 @@ function homePage(all, content) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'Aval',
-    alternateName: 'Live & VOD Downloader',
     description: h.description,
     url: urlOf(content, 'home'),
     image: `${BASE}assets/og.png`,
@@ -248,9 +247,8 @@ ${header(all, content, 'home')}
         <a class="btn btn-secondary only-linux" href="${downloadPage}#linux-deb">${esc(h.download.linuxDeb)}</a>
       </div>
       <p class="note">${esc(ui.ctaNote)}</p>
-      <p class="note"><a href="#download">${esc(ui.allPlatforms)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)} · <a href="${up}${dirOf(content, 'changelog')}">${esc(ui.changelog)}</a></p>
+      <p class="note"><a href="#download">${esc(ui.allPlatforms)}</a> · ${esc(content.download.version)} ${esc(LATEST.version)}<span class="only-win"> · ${esc(content.download.size)} ${Math.round(LATEST.size / 1048576)} MB · <a href="${up}${dirOf(content, 'changelog')}#checksum">SHA-256</a></span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(ui.changelog)}</a></p>
       ${shot(content, 'downloads', up, ui.shotDownloadsAlt, true)}
-      <p class="rename">${esc(h.rename)}</p>
       <ul class="chips" aria-label="${esc(h.platformsLabel)}">
 ${h.platforms.map((name, index) => (CHIP_PAGES[index]
     ? `        <li><a href="${up}${dirOf(content, CHIP_PAGES[index])}">${esc(name)}</a></li>`
@@ -497,6 +495,7 @@ ${header(all, content, 'download')}
       <p class="note only-mac">${esc(home.download.macHelp)}</p>
       <p class="note only-linux">${esc(home.download.linuxHelp)}</p>
       <p class="note">${esc(page.version)} ${esc(LATEST.version)} · <span class="only-win">${esc(page.size)} ${sizeMb} MB · Windows 10 / 11 (64-bit)</span><span class="only-mac">${esc(home.download.macSub)}</span><span class="only-linux">${esc(home.download.linuxSub)}</span> · <a href="${up}${dirOf(content, 'changelog')}">${esc(home.download.notes)}</a></p>
+      <p class="note only-win">${esc(page.trust)} <a href="${up}${dirOf(content, 'changelog')}#checksum">${esc(page.checksumLink)}</a></p>
     </section>
 
     <section class="section container" aria-labelledby="steps-title">
@@ -578,7 +577,7 @@ ${header(all, content, 'changelog')}
     <section class="hero hero-page container">
       <h1>${esc(page.h1)}</h1>
       <p class="lead">${esc(page.lead)}</p>
-      <div class="callout checksum">
+      <div class="callout checksum" id="checksum">
         <p class="tag">${esc(page.latest)} · ${esc(LATEST.version)}</p>
         <p><strong>${esc(page.checksum)}</strong></p>
         <p><code class="hash">${esc(LATEST.sha256)}</code></p>

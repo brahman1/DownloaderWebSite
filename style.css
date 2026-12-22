@@ -200,8 +200,9 @@ svg { flex: none; }
 .btn-disabled { border-color: var(--line); color: var(--ink2); background: transparent; }
 
 /* Hero */
-.hero { padding-top: 72px; padding-bottom: 24px; text-align: center; }
-.hero h1 { max-width: 20ch; margin: 0 auto; }
+.hero { padding-top: 44px; padding-bottom: 24px; text-align: center; }
+.hero h1 { max-width: 30ch; margin: 0 auto; }
+.hero .note + .note { margin-top: 6px; }
 .hero-page h1 { max-width: 26ch; }
 .lead {
   max-width: 62ch;
@@ -229,7 +230,7 @@ svg { flex: none; }
 }
 .note { margin-top: 14px; font-size: 0.9375rem; }
 
-.shot { display: block; margin-top: 48px; }
+.shot { display: block; margin-top: 28px; }
 .shot img {
   display: block;
   width: 100%;
@@ -239,15 +240,6 @@ svg { flex: none; }
   box-shadow: var(--shadow);
 }
 
-.rename {
-  max-width: 70ch;
-  margin: 32px auto 0;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--panel);
-  font-size: 0.9375rem;
-}
 
 .chips {
   display: flex;

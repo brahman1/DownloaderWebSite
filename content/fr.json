@@ -37,7 +37,6 @@
     "h1": "Un seul gestionnaire de téléchargement pour vos vidéos, lives, fichiers et torrents",
     "lead": "Collez n'importe quel lien. Aval l'envoie au bon moteur : sites vidéo, téléchargement de fichiers en multi-connexion ou torrents. Il enregistre aussi vos chaînes préférées dès qu'elles passent en direct.",
     "secondaryCta": "Voir les fonctions",
-    "rename": "Aval est le nouveau nom de Live & VOD Downloader. C'est la même app : la mise à jour conserve vos téléchargements, vos réglages et votre licence.",
     "platformsLabel": "Plateformes prises en charge",
     "platforms": ["Twitch", "YouTube", "Kick", "TikTok", "X (Twitter)", "Instagram", "Facebook", "Reddit", "Plus de 1000 autres sites"],
     "engines": {
@@ -96,6 +95,7 @@
       "intro": "Toutes les fonctions sont débloquées pendant 14 jours. Ensuite Aval reste gratuit, avec les limites ci-dessous, et une licence débloque tout. Aucun compte à créer.",
       "head": ["", "Gratuit", "Aval Pro"],
       "rows": [
+        ["Prix", "Gratuit", "19 € pour 1 an (sans renouvellement automatique) ou 39 € à vie · 2 ordinateurs"],
         ["Qualité vidéo", "Jusqu'en 1080p", "Qualité d'origine, 4K et plus"],
         ["Téléchargements en même temps", "2", "Jusqu'à 10"],
         ["Lives enregistrés en même temps", "1", "Sans limite"],
@@ -151,7 +151,6 @@
       "intro": "Des réponses courtes aux questions les plus posées.",
       "items": [
         { "q": "Aval est-il gratuit ?", "a": "Oui. Tout est débloqué pendant les 14 premiers jours, puis la version gratuite continue de fonctionner : jusqu'en 1080p, 2 téléchargements à la fois, 1 live enregistré à la fois. Aval Pro ajoute la qualité d'origine jusqu'en 4K, les lives et les chaînes sans limite, l'ajout en lot et plus encore. Une licence est vérifiée en ligne de temps en temps et continue de fonctionner hors ligne pendant 7 jours." },
-        { "q": "J'avais Live & VOD Downloader. Qu'est-ce qui change ?", "a": "Seulement le nom et l'interface. Aval s'installe par-dessus l'ancienne version et conserve votre liste de téléchargements, vos réglages et votre licence." },
         { "q": "Quels sites fonctionnent ?", "a": "Les pages vidéo de plus de 1000 sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit et bien d'autres), n'importe quel lien direct vers un fichier, et les torrents. Les sites changent souvent : Aval met à jour son moteur vidéo tout seul pour suivre." },
         { "q": "Faut-il installer autre chose ?", "a": "Non. Le moteur vidéo, aria2 et FFmpeg sont inclus dans l'installeur." },
         { "q": "En quelles langues est l'app ?", "a": "L'interface est disponible en français et en anglais. La langue se choisit dans les paramètres." },
@@ -355,6 +354,8 @@
     "manual": "Le téléchargement ne démarre pas ? Cliquez ici.",
     "version": "Version",
     "size": "Taille",
+    "trust": "L'installeur n'est pas encore signé : Windows peut afficher une fenêtre bleue SmartScreen, voir l'étape 2.",
+    "checksumLink": "Vérifier son SHA-256",
     "stepsTitle": "Installer Aval en trois étapes",
     "steps": [
       { "t": "Ouvrez Aval_Setup.exe", "d": "Depuis la barre des téléchargements de votre navigateur, ou depuis votre dossier Téléchargements." },

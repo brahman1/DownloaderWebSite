@@ -37,7 +37,6 @@
     "h1": "One download manager for videos, live streams, files and torrents",
     "lead": "Paste any link. Aval sends it to the right engine: video sites, multi-connection file downloads or torrents. It also records your favourite channels the moment they go live.",
     "secondaryCta": "See the features",
-    "rename": "Aval is the new name of Live & VOD Downloader. It is the same app: the update keeps your downloads, your settings and your licence.",
     "platformsLabel": "Supported platforms",
     "platforms": ["Twitch", "YouTube", "Kick", "TikTok", "X (Twitter)", "Instagram", "Facebook", "Reddit", "1000+ more sites"],
     "engines": {
@@ -96,6 +95,7 @@
       "intro": "Every feature is unlocked for the first 14 days. Then Aval stays free, with the limits below, and a licence unlocks everything. No account needed.",
       "head": ["", "Free", "Aval Pro"],
       "rows": [
+        ["Price", "Free", "€19 for 1 year (no auto-renewal) or €39 for life · 2 computers"],
         ["Video quality", "Up to 1080p", "Original quality, 4K and beyond"],
         ["Downloads at the same time", "2", "Up to 10"],
         ["Lives recorded at the same time", "1", "No limit"],
@@ -151,7 +151,6 @@
       "intro": "Short answers to the most common questions.",
       "items": [
         { "q": "Is Aval free?", "a": "Yes. Everything is unlocked for the first 14 days, then the free version keeps working: up to 1080p, 2 downloads at a time, 1 live recording at a time. Aval Pro adds the original quality up to 4K, unlimited lives and channels, batch add and more. A licence is checked online from time to time and keeps working offline for 7 days." },
-        { "q": "I had Live & VOD Downloader. What changes?", "a": "Only the name and the interface. Aval installs over the previous version and keeps your download list, your settings and your licence." },
         { "q": "Which sites work?", "a": "Video pages from 1000+ sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit and many more), any direct link to a file, and torrents. Sites change often: Aval updates its video engine by itself to keep up." },
         { "q": "Do I need to install anything else?", "a": "No. The video engine, aria2 and FFmpeg are included in the installer." },
         { "q": "Which languages does the app speak?", "a": "The interface is available in English and French. You choose the language in the settings." },
@@ -355,6 +354,8 @@
     "manual": "Download not starting? Click here.",
     "version": "Version",
     "size": "Size",
+    "trust": "The installer is not signed yet, so Windows may show a blue SmartScreen window: see step 2.",
+    "checksumLink": "Check its SHA-256",
     "stepsTitle": "Install Aval in three steps",
     "steps": [
       { "t": "Open Aval_Setup.exe", "d": "From the downloads bar of your browser, or from your Downloads folder." },
