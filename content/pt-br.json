@@ -63,7 +63,24 @@
     "demo": {
       "label": "Demonstração: duas telas do Aval",
       "queue": { "tab": "Fila de downloads", "caption": "NovaPlays acabou de entrar ao vivo: a gravação começou sem você. Ela divide a fila com um torrent, uma imagem ISO com 16 conexões e dois vídeos." },
-      "channels": { "tab": "Canais monitorados", "caption": "O mesmo canal, visto pelo lado do monitoramento. O Aval verifica a lista em intervalos regulares e grava os canais que você marcou." }
+      "channels": { "tab": "Canais monitorados", "caption": "O mesmo canal, visto pelo lado do monitoramento. O Aval verifica a lista em intervalos regulares e grava os canais que você marcou." },
+      "video": {
+        "play": "Ver a demo",
+        "playHint": "vídeo sem som, interface em inglês",
+        "title": "Aval em {seconds} segundos",
+        "note": "Vídeo sem som. A interface e as legendas na tela estão em inglês. Gravado com dados de demonstração, durante o teste do Pro. O Aval funciona no Windows, macOS e Linux.",
+        "stepsTitle": "O que o vídeo mostra",
+        "steps": [
+          "Uma única lista para vídeos, lives, arquivos e torrents.",
+          "Um link de vídeo é colado e verificado, a qualidade é escolhida e o download entra na fila.",
+          "Um arquivo é baixado por 16 conexões; o painel mostra cada conexão e a velocidade.",
+          "Um canal é adicionado com “Record its lives” (gravar as lives) marcado: ele entra ao vivo, a gravação começa e aparece na fila.",
+          "A última legenda cita a extensão para Chrome, Edge, Brave e Safari."
+        ],
+        "seek": "Ir para {time}",
+        "fail": "Não foi possível reproduzir o vídeo aqui.",
+        "failLink": "Abrir o arquivo de vídeo"
+      }
     },
     "uses": {
       "h2": "Três motivos para abrir o Aval",
@@ -142,12 +159,13 @@
         { "t": "Clique em \"Carregar sem compactação\"", "d": "Escolha a pasta \"Aval-extension\". Com o Aval aberto, a extensão se conecta sozinha." }
       ]
     },
+    "mentions": { "h2": "O Aval em outros lugares", "item": "Apresentado no {source} por {author}, em {date}.", "link": "Ler a publicação original" },
     "pricing": {
       "h2": "14 dias de Pro e, depois, o Aval continua grátis",
-      "intro": "Durante 14 dias, tudo fica liberado. Depois, o Aval continua funcionando sem conta e sem limite de tempo, com os limites abaixo. Uma licença os remove.",
+      "intro": "Durante 14 dias, tudo fica liberado. Depois, o Aval continua funcionando sem conta e sem limite de tempo, com os limites abaixo. Com o Pro, você pode monitorar mais canais e iniciar mais downloads ao mesmo tempo.",
       "trial": { "when": "Primeiro", "name": "14 dias", "p": "Todo o Aval Pro, sem criar conta." },
-      "free": { "when": "Depois, sem fazer nada", "name": "Grátis", "term": "Sem limite de tempo, sem conta", "points": ["Vídeos até 1080p", "2 downloads por vez", "1 canal monitorado, 1 live gravada por vez", "Arquivos em 16 conexões, torrents, extensão"] },
-      "pro": { "when": "Ou com uma licença", "name": "Aval Pro", "yearTerm": "por 1 ano, sem renovação automática", "lifeTerm": "vitalício", "seats": "Uma licença para 2 computadores", "points": ["Qualidade original: 4K ou mais quando a fonte tem", "Até 10 downloads por vez", "Até 50 canais monitorados, lives gravadas ao mesmo tempo sem limite", "Adição em lote, captura de sites, faixa de horário, formato “Ready for Twitch”"] },
+      "free": { "when": "Depois, sem fazer nada", "name": "Grátis", "term": "Sem limite de tempo, sem conta", "points": ["Vídeos até 1080p", "2 downloads por vez", "1 canal monitorado, 1 live gravada por vez", "Arquivos em 16 conexões, torrents, extensão"], "cta": "Baixar grátis", "ctaNote": "Pro por 14 dias e, depois, grátis sem limite de tempo." },
+      "pro": { "when": "Ou com uma licença", "name": "Aval Pro", "yearTerm": "por 1 ano, sem renovação automática", "lifeTerm": "vitalício", "seats": "Uma licença para 2 computadores", "points": ["Qualidade original: 4K ou mais quando a fonte tem", "Até 10 downloads por vez", "Até 50 canais monitorados, lives gravadas ao mesmo tempo sem limite", "Adição em lote, captura de sites, faixa de horário, formato “Ready for Twitch”"], "cta": "Obter o Aval Pro", "ctaNote": "Abre a página do Aval Pro no Gumroad, onde você escolhe 1 ano ou vitalício. A chave de licença chega após a compra: cole-a no Aval, na janela “Licence” (Licença)." },
       "explain": { "h3": "Canal monitorado ou live gravada: a diferença", "p": "Um canal monitorado é um canal que o Aval verifica para você e grava assim que o vê ao vivo. Uma live gravada é uma gravação em andamento. Exemplo: na versão gratuita, o Aval monitora um canal e grava uma live por vez; com o Aval Pro, ele pode monitorar 50 canais e gravar vários no mesmo momento." },
       "compareTitle": "Grátis e Aval Pro, linha por linha",
       "head": ["", "Grátis", "Aval Pro"],
@@ -179,13 +197,13 @@
           ]
         }
       ],
-      "note": "O Aval Pro é comprado no app, na janela “Licence” (Licença): {year} por 1 ano ou {life} vitalício, para 2 computadores. A licença é verificada online de tempos em tempos e continua funcionando offline por 7 dias."
+      "note": "O Aval Pro é vendido no Gumroad, a partir deste site ou da janela “Licence” (Licença) do app: {year} por 1 ano ou {life} vitalício, para 2 computadores. A licença é verificada online de tempos em tempos e continua funcionando offline por 7 dias."
     },
     "faq": {
       "h2": "Perguntas frequentes",
       "guidesTitle": "Guias passo a passo",
       "items": [
-        { "q": "O Aval é gratuito?", "a": "Sim. Durante 14 dias, tudo fica liberado. Depois a versão gratuita continua funcionando, sem conta e sem limite de tempo: até 1080p, 2 downloads por vez, 1 canal monitorado e 1 live gravada por vez. O Aval Pro remove esses limites e adiciona os downloads em lote, a captura de sites e a faixa de horário." },
+        { "q": "O Aval é gratuito?", "a": "Sim. Durante 14 dias, tudo fica liberado. Depois a versão gratuita continua funcionando, sem conta e sem limite de tempo: até 1080p, 2 downloads por vez, 1 canal monitorado e 1 live gravada por vez. O Aval Pro amplia esses limites e adiciona os downloads em lote, a captura de sites e a faixa de horário." },
         { "q": "O que acontece se o meu computador estiver desligado?", "a": "Nada é gravado. Os canais são monitorados pelo seu computador, não por um servidor: ele precisa estar ligado, conectado e sem suspender, com o Aval em execução. A janela pode ficar fechada: o Aval continua ao lado do relógio ou na barra de menus. Uma live que começou com o computador desligado é gravada a partir do momento em que o Aval a detecta." },
         { "q": "Quais sites funcionam?", "a": "Páginas de vídeo de mais de 1.000 sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit e muitos outros), qualquer link direto para um arquivo e torrents. Os sites mudam com frequência: o Aval atualiza sozinho seu motor de vídeo para acompanhar." },
         { "q": "Preciso instalar mais alguma coisa?", "a": "Não. O yt-dlp, o aria2 e o FFmpeg, as ferramentas em que o Aval se apoia, já vêm no instalador." },
@@ -302,7 +320,7 @@
       },
       "faqTitle": "Dúvidas sobre a troca",
       "faq": [
-        { "q": "O Aval é gratuito?", "a": "Sim: 14 dias com tudo liberado e depois uma versão grátis com limites (1080p, 2 downloads por vez). O Aval Pro remove esses limites." },
+        { "q": "O Aval é gratuito?", "a": "Sim: 14 dias com tudo liberado e depois uma versão grátis com limites (1080p, 2 downloads por vez). O Aval Pro amplia esses limites." },
         { "q": "O Aval captura os downloads do meu navegador?", "a": "Sim, com a extensão para Chrome, Edge e Brave. Ela se conecta sozinha ao app, sem código. Enquanto não chega às lojas, ela é instalada manualmente em um minuto." },
         { "q": "Posso manter os dois programas?", "a": "Sim. O Aval é instalado separadamente. Se as duas extensões de navegador estiverem ativas, desative a captura de downloads em uma delas para que não peguem o mesmo arquivo." }
       ],

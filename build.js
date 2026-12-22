@@ -44,6 +44,18 @@ const FILES = [
 ];
 /** Aval Pro prices: the only place they are written. {year} and {life} in the pricing texts are replaced by them. */
 const PRICING = { year: 19, life: 39, currency: 'EUR' };
+/**
+ * The demonstration video of the home page. Its length is read from the file itself (see mp4Seconds),
+ * so replacing the file is enough. chapters: where each step listed under the player starts, in seconds,
+ * in the order of home.demo.video.steps. lang: the language of the interface shown in the video.
+ */
+const VIDEO = { file: 'assets/video/aval-demo-en.mp4', poster: 'assets/video/aval-demo-en-poster.webp', lang: 'en', chapters: [3, 6, 16, 21, 34] };
+/**
+ * Mentions of Aval by others, shown between the features and the downloads. Empty: the section is not
+ * generated at all. Add an entry only with the author's agreement, and nothing they did not write:
+ * { source: 'X', author: '@name', url: 'https://…', date: 'YYYY-MM-DD', approved: true }
+ */
+const MENTIONS = [];
 /** The three entries of the home "uses" section, each bound to the guide it opens. */
 const USE_ENTRIES = [{ id: 'live', page: 'live' }, { id: 'videos', page: 'twitch' }, { id: 'files', page: 'idm' }];
 /** Sites named under the "videos" entry, each with the guide that covers it. */
@@ -76,6 +88,7 @@ const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const svg = (inner, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const logo = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LOGO_PATH}"/></svg>`;
 const DOWN_ICON = svg(ICONS.down, 18);
+const PLAY_ICON = '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.3-4.8a.6.6 0 0 0 0-1l-7.3-4.8a.6.6 0 0 0-.92.5z"/></svg>';
 /** The download button's label: Windows by default, Mac on a Mac, Linux on Linux, and no installer on a phone. */
 const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span><span class="only-linux">${esc(ui.ctaLinux)}</span><span class="only-mobile">${esc(ui.ctaMobile)}</span>`;
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -86,6 +99,27 @@ const fill = (content, text) => text.replace(/\{year\}/g, money(content, PRICING
 const longDate = (content, date) => new Intl.DateTimeFormat(content.lang.hreflang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 /** A hash in groups of eight characters: easier to compare by eye, and still one word when copied. */
 const hashCode = hash => `<code class="hash">${hash.match(/.{1,8}/g).map(part => `<span>${esc(part)}</span>`).join('<wbr>')}</code>`;
+
+/** Length of an MP4 file in seconds, read from its "mvhd" box: the site shows it next to the play command. */
+function mp4Seconds(file) {
+  const data = fs.readFileSync(file);
+  const box = (type, from, to) => {
+    for (let at = from; at + 8 <= to;) {
+      let size = data.readUInt32BE(at);
+      const header = size === 1 ? 16 : 8;
+      if (size === 1) size = Number(data.readBigUInt64BE(at + 8));
+      if (size === 0) size = to - at;
+      if (data.toString('latin1', at + 4, at + 8) === type) return [at + header, at + size];
+      at += size;
+    }
+    throw new Error(`${file}: no "${type}" box, is it an MP4 file?`);
+  };
+  const [at] = box('mvhd', ...box('moov', 0, data.length));
+  const wide = data[at] === 1;
+  return (wide ? Number(data.readBigUInt64BE(at + 24)) : data.readUInt32BE(at + 16)) / data.readUInt32BE(at + (wide ? 20 : 12));
+}
+/** 42.3 seconds → "0:42". */
+const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
 /** File sizes: French writes "Mo", like the app does in that language. */
 const sizeUnit = content => (content.lang.code === 'fr' ? 'Mo' : 'MB');
@@ -369,6 +403,40 @@ function homePage(all, content) {
             <p>${esc(item.p)}</p>
           </li>`;
   const p = h.pricing;
+  // The video: nothing of it is fetched before the visitor asks. The link works alone (it opens the file);
+  // with the script it opens the dialog below, and only then is the player given its source.
+  const video = h.demo.video;
+  const videoSeconds = mp4Seconds(path.join(ROOT, VIDEO.file));
+  if (!fs.existsSync(path.join(ROOT, VIDEO.poster))) throw new Error(`${VIDEO.poster} is missing`);
+  if (video.steps.length !== VIDEO.chapters.length) throw new Error(`${content.lang.code}: home.demo.video.steps must have ${VIDEO.chapters.length} entries, one per chapter of VIDEO`);
+  const videoTitle = video.title.replace('{seconds}', Math.round(videoSeconds));
+  const videoDialog = `<dialog class="video-box" id="demo-video" aria-labelledby="demo-video-title">
+      <div class="video-head">
+        <h2 id="demo-video-title">${esc(videoTitle)}</h2>
+        <form method="dialog"><button class="btn btn-small">${esc(ui.close)}</button></form>
+      </div>
+      <div class="video-slot" data-src="${up}${VIDEO.file}" data-poster="${up}${VIDEO.poster}" data-label="${esc(videoTitle)}"></div>
+      <p class="video-fail" role="alert" hidden>${esc(video.fail)} <a href="${up}${VIDEO.file}">${esc(video.failLink)}</a></p>
+      <div class="video-about">
+        <p class="note">${esc(video.note)}</p>
+        <h3>${esc(video.stepsTitle)}</h3>
+        <ol class="video-steps">
+${video.steps.map((step, index) => `          <li><button type="button" class="seek" data-seek="${VIDEO.chapters[index]}" aria-label="${esc(video.seek.replace('{time}', clock(VIDEO.chapters[index])))}">${clock(VIDEO.chapters[index])}</button><span>${esc(step)}</span></li>`).join('\n')}
+        </ol>
+      </div>
+    </dialog>`;
+  // Mentions by others: only the approved ones, and no section at all without any.
+  const approved = MENTIONS.filter(mention => mention.approved && mention.url && mention.author);
+  const mentions = approved.length ? `
+    <aside class="mentions" aria-labelledby="mentions-title">
+      <div class="container">
+        <h2 id="mentions-title">${esc(h.mentions.h2)}</h2>
+        <ul>
+${approved.map(mention => `          <li>${esc(h.mentions.item.replace('{source}', mention.source).replace('{author}', mention.author).replace('{date}', longDate(content, mention.date)))} <a href="${esc(mention.url)}" rel="noopener noreferrer">${esc(h.mentions.link)}<span aria-hidden="true"> ↗</span></a></li>`).join('\n')}
+        </ul>
+      </div>
+    </aside>
+` : '';
   return `${head(all, content, 'home', h, [jsonLd(software), jsonLd(website), jsonLd(faqSchema(h.faq.items))])}
 ${header(all, content, 'home')}
   <main id="main">
@@ -397,15 +465,18 @@ ${header(all, content, 'home')}
         <label class="demo-tab" for="demo-queue">${esc(h.demo.queue.tab)}</label>
         <input class="demo-radio" type="radio" name="demo" id="demo-channels">
         <label class="demo-tab" for="demo-channels">${esc(h.demo.channels.tab)}</label>
+        <a class="demo-play" href="${up}${VIDEO.file}" type="video/mp4"${content.lang.code === VIDEO.lang ? '' : ` hreflang="${VIDEO.lang}"`} data-video="demo-video"><span class="play-mark">${PLAY_ICON}</span><span>${esc(video.play)}</span> <span class="play-time"><span aria-hidden="true">· </span><time datetime="PT${Math.round(videoSeconds)}S">${clock(videoSeconds)}</time></span><span class="sr-only"> (${esc(video.playHint)})</span></a>
         <div class="demo-stage">
-          <figure class="demo-view demo-view-queue">
+          <figure class="demo-view demo-view-queue" aria-describedby="demo-note-queue">
         ${crop(content, 'downloads', 'hero-queue', up, ui.alts.heroQueue, true)}
-            <figcaption><p>${esc(h.demo.queue.caption)}</p>${shotNote(content, 'downloads', up)}</figcaption>
           </figure>
-          <figure class="demo-view demo-view-channels">
+          <figure class="demo-view demo-view-channels" aria-describedby="demo-note-channels">
         ${crop(content, 'channels', 'hero-channels', up, ui.alts.heroChannels)}
-            <figcaption><p>${esc(h.demo.channels.caption)}</p>${shotNote(content, 'channels', up)}</figcaption>
           </figure>
+        </div>
+        <div class="demo-notes">
+          <div class="demo-note demo-note-queue" id="demo-note-queue"><p>${esc(h.demo.queue.caption)}</p>${shotNote(content, 'downloads', up)}</div>
+          <div class="demo-note demo-note-channels" id="demo-note-channels"><p>${esc(h.demo.channels.caption)}</p>${shotNote(content, 'channels', up)}</div>
         </div>
       </div>
     </section>
@@ -454,7 +525,7 @@ ${h.features.items.map(feature).join('\n')}
       </div>
     </section>
 
-    <section class="section band" id="download" aria-labelledby="download-title">
+${mentions}    <section class="section band" id="download" aria-labelledby="download-title">
       <div class="container">
         <h2 id="download-title">${esc(d.h2)}</h2>
         <p class="intro">${esc(d.intro)} <a href="${changelog}#checksum">${esc(d.verify)}</a></p>
@@ -518,18 +589,31 @@ ${h.extension.browsers.map(item => `            <div><dt>${esc(item.t)}</dt><dd>
             <p>${esc(p.trial.p)}</p>
           </div>
           <article class="plan plan-free">
+            <div class="plan-body">
             <p class="plan-when">${esc(p.free.when)}</p>
             <h3>${esc(p.free.name)}</h3>
             <p class="price"><strong>${esc(money(content, 0))}</strong> <span>${esc(p.free.term)}</span></p>
             ${ticks(p.free.points, '            ')}
+            </div>
+            <div class="plan-action">
+              <a class="btn btn-primary only-desktop" href="#download">${esc(p.free.cta)}</a>
+              <a class="btn btn-primary only-mobile" href="#download">${esc(ui.ctaMobile)}</a>
+              <p class="note">${esc(p.free.ctaNote)}</p>
+            </div>
           </article>
           <article class="plan plan-pro">
+            <div class="plan-body">
             <p class="plan-when">${esc(p.pro.when)}</p>
             <h3>${esc(p.pro.name)}</h3>
             <p class="price"><strong>${esc(money(content, PRICING.year))}</strong> <span>${esc(p.pro.yearTerm)}</span></p>
             <p class="price"><strong>${esc(money(content, PRICING.life))}</strong> <span>${esc(p.pro.lifeTerm)}</span></p>
             <p class="seats">${esc(p.pro.seats)}</p>
             ${ticks(p.pro.points, '            ')}
+            </div>
+            <div class="plan-action">
+              <a class="btn" href="${up}buy/">${esc(p.pro.cta)}<span aria-hidden="true"> ↗</span></a>
+              <p class="note">${esc(p.pro.ctaNote)}</p>
+            </div>
           </article>
         </div>
         <div class="explain">
@@ -567,6 +651,7 @@ ${PAGE_KEYS.map(key => `            <li><a href="${guide(key)}">${esc(content.pa
         ${trialNote(content, '#pricing')}
       </div>
     </section>
+    ${videoDialog}
   </main>
 ${footer(all, content, 'home')}`;
 }

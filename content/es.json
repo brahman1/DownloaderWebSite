@@ -63,7 +63,24 @@
     "demo": {
       "label": "Demostración: dos pantallas de Aval",
       "queue": { "tab": "Cola de descargas", "caption": "NovaPlays acaba de empezar un directo: la grabación ha arrancado sin ti. Comparte la cola con un torrent, una imagen ISO con 16 conexiones y dos vídeos." },
-      "channels": { "tab": "Canales vigilados", "caption": "El mismo canal, visto desde la vigilancia. Aval comprueba la lista a intervalos regulares y graba los canales que has marcado." }
+      "channels": { "tab": "Canales vigilados", "caption": "El mismo canal, visto desde la vigilancia. Aval comprueba la lista a intervalos regulares y graba los canales que has marcado." },
+      "video": {
+        "play": "Ver la demo",
+        "playHint": "vídeo sin sonido, interfaz en inglés",
+        "title": "Aval en {seconds} segundos",
+        "note": "Vídeo sin sonido. La interfaz y los rótulos en pantalla están en inglés. Grabado con datos de demostración, durante la prueba de Pro. Aval funciona en Windows, macOS y Linux.",
+        "stepsTitle": "Qué muestra el vídeo",
+        "steps": [
+          "Una sola lista para vídeos, directos, archivos y torrents.",
+          "Se pega y se comprueba un enlace de vídeo, se elige la calidad y la descarga entra en la cola.",
+          "Un archivo se descarga por 16 conexiones; su panel muestra cada conexión y la velocidad.",
+          "Se añade un canal con «Record its lives» (grabar sus directos) marcado: empieza a emitir, la grabación arranca y aparece en la cola.",
+          "El último rótulo menciona la extensión para Chrome, Edge, Brave y Safari."
+        ],
+        "seek": "Ir a {time}",
+        "fail": "El vídeo no se puede reproducir aquí.",
+        "failLink": "Abrir el archivo de vídeo"
+      }
     },
     "uses": {
       "h2": "Tres motivos para abrir Aval",
@@ -142,12 +159,13 @@
         { "t": "Haz clic en «Cargar descomprimida»", "d": "Elige la carpeta «Aval-extension». Con Aval abierto, la extensión se conecta sola." }
       ]
     },
+    "mentions": { "h2": "Aval en otros sitios", "item": "Presentado en {source} por {author}, el {date}.", "link": "Leer la publicación original" },
     "pricing": {
       "h2": "14 días de Pro y, después, Aval sigue siendo gratis",
-      "intro": "Durante 14 días, todo está desbloqueado. Después, Aval sigue funcionando sin cuenta y sin límite de tiempo, con los límites de abajo. Una licencia los quita.",
+      "intro": "Durante 14 días, todo está desbloqueado. Después, Aval sigue funcionando sin cuenta y sin límite de tiempo, con los límites de abajo. Con Pro puedes vigilar más canales y lanzar más descargas a la vez.",
       "trial": { "when": "Primero", "name": "14 días", "p": "Todo Aval Pro, sin crear ninguna cuenta." },
-      "free": { "when": "Después, sin hacer nada", "name": "Gratis", "term": "Sin límite de tiempo, sin cuenta", "points": ["Vídeos hasta 1080p", "2 descargas a la vez", "1 canal vigilado, 1 directo grabado a la vez", "Archivos con 16 conexiones, torrents, extensión"] },
-      "pro": { "when": "O con una licencia", "name": "Aval Pro", "yearTerm": "por 1 año, sin renovación automática", "lifeTerm": "de por vida", "seats": "Una licencia para 2 ordenadores", "points": ["Calidad original: 4K y superior cuando la fuente la tiene", "Hasta 10 descargas a la vez", "Hasta 50 canales vigilados, directos grabados a la vez sin límite", "Añadir por lotes, capturador de sitios, franja horaria, salida «Ready for Twitch»"] },
+      "free": { "when": "Después, sin hacer nada", "name": "Gratis", "term": "Sin límite de tiempo, sin cuenta", "points": ["Vídeos hasta 1080p", "2 descargas a la vez", "1 canal vigilado, 1 directo grabado a la vez", "Archivos con 16 conexiones, torrents, extensión"], "cta": "Descargar gratis", "ctaNote": "Pro durante 14 días y, después, gratis sin límite de tiempo." },
+      "pro": { "when": "O con una licencia", "name": "Aval Pro", "yearTerm": "por 1 año, sin renovación automática", "lifeTerm": "de por vida", "seats": "Una licencia para 2 ordenadores", "points": ["Calidad original: 4K y superior cuando la fuente la tiene", "Hasta 10 descargas a la vez", "Hasta 50 canales vigilados, directos grabados a la vez sin límite", "Añadir por lotes, capturador de sitios, franja horaria, salida «Ready for Twitch»"], "cta": "Conseguir Aval Pro", "ctaNote": "Abre la página de Aval Pro en Gumroad, donde eliges 1 año o de por vida. La clave de licencia llega tras la compra: pégala en Aval, en la ventana «Licence» (licencia)." },
       "explain": { "h3": "Canal vigilado o directo grabado: la diferencia", "p": "Un canal vigilado es un canal que Aval comprueba por ti y graba en cuanto lo ve en directo. Un directo grabado es una grabación en curso. Ejemplo: en la versión gratuita, Aval vigila un canal y graba un directo a la vez; con Aval Pro puede vigilar 50 canales y grabar varios en el mismo momento." },
       "compareTitle": "Gratis y Aval Pro, línea por línea",
       "head": ["", "Gratis", "Aval Pro"],
@@ -179,13 +197,13 @@
           ]
         }
       ],
-      "note": "Aval Pro se compra desde la app, en la ventana «Licence» (licencia): {year} por 1 año o {life} de por vida, para 2 ordenadores. La licencia se comprueba en línea de vez en cuando y sigue funcionando sin conexión durante 7 días."
+      "note": "Aval Pro se vende en Gumroad, desde este sitio o desde la ventana «Licence» (licencia) de la app: {year} por 1 año o {life} de por vida, para 2 ordenadores. La licencia se comprueba en línea de vez en cuando y sigue funcionando sin conexión durante 7 días."
     },
     "faq": {
       "h2": "Preguntas frecuentes",
       "guidesTitle": "Guías paso a paso",
       "items": [
-        { "q": "¿Aval es gratis?", "a": "Sí. Durante 14 días, todo está desbloqueado. Después la versión gratuita sigue funcionando, sin cuenta y sin límite de tiempo: hasta 1080p, 2 descargas a la vez, 1 canal vigilado y 1 directo grabado a la vez. Aval Pro quita esos límites y añade las descargas por lotes, el capturador de sitios y la franja horaria." },
+        { "q": "¿Aval es gratis?", "a": "Sí. Durante 14 días, todo está desbloqueado. Después la versión gratuita sigue funcionando, sin cuenta y sin límite de tiempo: hasta 1080p, 2 descargas a la vez, 1 canal vigilado y 1 directo grabado a la vez. Aval Pro amplía esos límites y añade las descargas por lotes, el capturador de sitios y la franja horaria." },
         { "q": "¿Qué pasa si mi ordenador está apagado?", "a": "No se graba nada. Los canales se vigilan desde tu ordenador, no desde un servidor: tiene que estar encendido, conectado y sin suspender, con Aval en marcha. La ventana puede estar cerrada: Aval sigue junto al reloj o en la barra de menús. Un directo que empezó con el ordenador apagado se graba desde el momento en que Aval lo detecta." },
         { "q": "¿Con qué sitios funciona?", "a": "Páginas de vídeo de más de 1000 sitios (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit y muchos más), cualquier enlace directo a un archivo y torrents. Los sitios cambian a menudo: Aval actualiza por sí solo su motor de vídeo para adaptarse." },
         { "q": "¿Tengo que instalar algo más?", "a": "No. yt-dlp, aria2 y FFmpeg, las herramientas en las que se apoya Aval, vienen incluidas en el instalador." },
@@ -302,7 +320,7 @@
       },
       "faqTitle": "Preguntas sobre el cambio",
       "faq": [
-        { "q": "¿Aval es gratis?", "a": "Sí: 14 días con todo desbloqueado y después una versión gratuita con límites (1080p, 2 descargas a la vez). Aval Pro los elimina." },
+        { "q": "¿Aval es gratis?", "a": "Sí: 14 días con todo desbloqueado y después una versión gratuita con límites (1080p, 2 descargas a la vez). Aval Pro los amplía." },
         { "q": "¿Aval captura las descargas de mi navegador?", "a": "Sí, con su extensión para Chrome, Edge y Brave. Se conecta sola a la app, sin código. Mientras llega a las tiendas, se instala a mano en un minuto." },
         { "q": "¿Puedo conservar los dos programas?", "a": "Sí. Aval se instala por separado. Si las dos extensiones del navegador están activas, desactiva la captura de descargas en una de ellas para que no capturen el mismo archivo." }
       ],

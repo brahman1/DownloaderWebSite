@@ -63,7 +63,24 @@
     "demo": {
       "label": "Demonstration: two screens of Aval",
       "queue": { "tab": "Download queue", "caption": "NovaPlays has just gone live: the recording started without you. It shares the queue with a torrent, an ISO image on 16 connections and two videos." },
-      "channels": { "tab": "Watched channels", "caption": "The same channel, seen from the watching side. Aval checks the list at regular intervals and records the channels you ticked." }
+      "channels": { "tab": "Watched channels", "caption": "The same channel, seen from the watching side. Aval checks the list at regular intervals and records the channels you ticked." },
+      "video": {
+        "play": "Watch the demo",
+        "playHint": "silent video",
+        "title": "Aval in {seconds} seconds",
+        "note": "Silent video with on-screen captions. Recorded with demonstration data, during the Pro trial. Aval runs on Windows, macOS and Linux.",
+        "stepsTitle": "What the video shows",
+        "steps": [
+          "One list for videos, live streams, files and torrents.",
+          "A video link is pasted and checked, the quality is chosen, and the download joins the queue.",
+          "A file downloads over 16 connections; its panel shows each connection and the speed.",
+          "A channel is added with \"Record its lives\" ticked: it goes live, the recording starts and appears in the queue.",
+          "A closing caption names the browser extension for Chrome, Edge, Brave and Safari."
+        ],
+        "seek": "Jump to {time}",
+        "fail": "The video cannot be played here.",
+        "failLink": "Open the video file"
+      }
     },
     "uses": {
       "h2": "Three reasons to open Aval",
@@ -142,12 +159,13 @@
         { "t": "Click \"Load unpacked\"", "d": "Choose the \"Aval-extension\" folder. With Aval open, the extension links to it by itself." }
       ]
     },
+    "mentions": { "h2": "Aval elsewhere", "item": "Presented on {source} by {author} on {date}.", "link": "Read the original post" },
     "pricing": {
       "h2": "14 days of Pro, then Aval stays free",
-      "intro": "For 14 days, everything is unlocked. After that, Aval keeps working with no account and no time limit, within the limits below. A licence removes them.",
+      "intro": "For 14 days, everything is unlocked. After that, Aval keeps working with no account and no time limit, within the limits below. With Pro, you can watch more channels and run more downloads at a time.",
       "trial": { "when": "First", "name": "14 days", "p": "All of Aval Pro, with no account to create." },
-      "free": { "when": "Then, if you do nothing", "name": "Free", "term": "No time limit, no account", "points": ["Videos up to 1080p", "2 downloads at a time", "1 watched channel, 1 live recorded at a time", "Files on 16 connections, torrents, extension"] },
-      "pro": { "when": "Or, with a licence", "name": "Aval Pro", "yearTerm": "for 1 year, no auto-renewal", "lifeTerm": "for life", "seats": "One licence for 2 computers", "points": ["Original quality: 4K and beyond when the source has it", "Up to 10 downloads at a time", "Up to 50 watched channels, no limit on lives recorded at once", "Batch add, site grabber, scheduled hours, \"Ready for Twitch\" output"] },
+      "free": { "when": "Then, if you do nothing", "name": "Free", "term": "No time limit, no account", "points": ["Videos up to 1080p", "2 downloads at a time", "1 watched channel, 1 live recorded at a time", "Files on 16 connections, torrents, extension"], "cta": "Download for free", "ctaNote": "Pro for 14 days, then free with no time limit." },
+      "pro": { "when": "Or, with a licence", "name": "Aval Pro", "yearTerm": "for 1 year, no auto-renewal", "lifeTerm": "for life", "seats": "One licence for 2 computers", "points": ["Original quality: 4K and beyond when the source has it", "Up to 10 downloads at a time", "Up to 50 watched channels, no limit on lives recorded at once", "Batch add, site grabber, scheduled hours, \"Ready for Twitch\" output"], "cta": "Get Aval Pro", "ctaNote": "Opens the Aval Pro page on Gumroad, where you choose 1 year or lifetime. The licence key arrives after the purchase: paste it in Aval, in the Licence window." },
       "explain": { "h3": "Watched channel or recorded live: the difference", "p": "A watched channel is one Aval checks for you and records as soon as it sees it live. A recorded live is a recording in progress. Example: in the free version, Aval watches one channel and records one live at a time; with Aval Pro, it can watch 50 channels and record several of them at the same moment." },
       "compareTitle": "Free and Aval Pro, line by line",
       "head": ["", "Free", "Aval Pro"],
@@ -179,13 +197,13 @@
           ]
         }
       ],
-      "note": "You buy Aval Pro from the app, in the Licence window: {year} for 1 year or {life} for life, for 2 computers. The licence is checked online from time to time and keeps working offline for 7 days."
+      "note": "Aval Pro is sold on Gumroad, from this site or from the Licence window of the app: {year} for 1 year or {life} for life, for 2 computers. The licence is checked online from time to time and keeps working offline for 7 days."
     },
     "faq": {
       "h2": "Frequently asked questions",
       "guidesTitle": "Step-by-step guides",
       "items": [
-        { "q": "Is Aval free?", "a": "Yes. For 14 days, everything is unlocked. Then the free version keeps working, with no account and no time limit: up to 1080p, 2 downloads at a time, 1 watched channel and 1 live recorded at a time. Aval Pro removes these limits and adds batch add, the site grabber and scheduled hours." },
+        { "q": "Is Aval free?", "a": "Yes. For 14 days, everything is unlocked. Then the free version keeps working, with no account and no time limit: up to 1080p, 2 downloads at a time, 1 watched channel and 1 live recorded at a time. Aval Pro raises these limits and adds batch add, the site grabber and scheduled hours." },
         { "q": "What happens if my computer is off?", "a": "Nothing is recorded. Channels are watched from your computer, not from a server: it has to be on, connected and awake, with Aval running. The window can stay closed: Aval keeps going next to the clock or in the menu bar. A stream that started while the computer was off is recorded from the moment Aval sees it." },
         { "q": "Which sites work?", "a": "Video pages from 1000+ sites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit and many more), any direct link to a file, and torrents. Sites change often: Aval updates its video engine by itself to keep up." },
         { "q": "Do I need to install anything else?", "a": "No. yt-dlp, aria2 and FFmpeg, the tools Aval relies on, are included in the installer." },
@@ -302,7 +320,7 @@
       },
       "faqTitle": "Questions about switching",
       "faq": [
-        { "q": "Is Aval free?", "a": "Yes: 14 days with everything unlocked, then a free version with limits (1080p, 2 downloads at a time). Aval Pro removes them." },
+        { "q": "Is Aval free?", "a": "Yes: 14 days with everything unlocked, then a free version with limits (1080p, 2 downloads at a time). Aval Pro raises them." },
         { "q": "Does Aval catch downloads from my browser?", "a": "Yes, with its extension for Chrome, Edge and Brave. It links to the app by itself, without a code. Until it is listed on the stores, it installs by hand in one minute." },
         { "q": "Can I keep both programs?", "a": "Yes. Aval installs separately. If both browser extensions are active, turn off download capture in one of them so they do not catch the same file." }
       ],

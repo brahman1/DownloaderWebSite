@@ -63,7 +63,24 @@
     "demo": {
       "label": "Demo: zwei Ansichten von Aval",
       "queue": { "tab": "Download-Warteschlange", "caption": "NovaPlays ist gerade live gegangen: Die Aufnahme hat ohne dein Zutun begonnen. Sie teilt sich die Warteschlange mit einem Torrent, einem ISO-Abbild über 16 Verbindungen und zwei Videos." },
-      "channels": { "tab": "Überwachte Kanäle", "caption": "Derselbe Kanal, aus Sicht der Überwachung. Aval prüft die Liste in regelmäßigen Abständen und nimmt die Kanäle auf, bei denen du den Haken gesetzt hast." }
+      "channels": { "tab": "Überwachte Kanäle", "caption": "Derselbe Kanal, aus Sicht der Überwachung. Aval prüft die Liste in regelmäßigen Abständen und nimmt die Kanäle auf, bei denen du den Haken gesetzt hast." },
+      "video": {
+        "play": "Demo ansehen",
+        "playHint": "Video ohne Ton, Oberfläche auf Englisch",
+        "title": "Aval in {seconds} Sekunden",
+        "note": "Video ohne Ton. Oberfläche und Einblendungen sind auf Englisch. Aufgenommen mit Demodaten, während der Pro-Testphase. Aval läuft unter Windows, macOS und Linux.",
+        "stepsTitle": "Was das Video zeigt",
+        "steps": [
+          "Eine Liste für Videos, Livestreams, Dateien und Torrents.",
+          "Ein Videolink wird eingefügt und geprüft, die Qualität gewählt, und der Download kommt in die Warteschlange.",
+          "Eine Datei lädt über 16 Verbindungen; die Detailansicht zeigt jede Verbindung und das Tempo.",
+          "Ein Kanal wird hinzugefügt, „Record its lives“ (Lives aufnehmen) ist angehakt: Er geht live, die Aufnahme startet und erscheint in der Warteschlange.",
+          "Die letzte Einblendung nennt die Erweiterung für Chrome, Edge, Brave und Safari."
+        ],
+        "seek": "Zu {time} springen",
+        "fail": "Das Video lässt sich hier nicht abspielen.",
+        "failLink": "Videodatei öffnen"
+      }
     },
     "uses": {
       "h2": "Drei Gründe, Aval zu öffnen",
@@ -142,12 +159,13 @@
         { "t": "„Entpackte Erweiterung laden“ klicken", "d": "Wähle den Ordner „Aval-extension“. Ist Aval geöffnet, verbindet sich die Erweiterung von selbst." }
       ]
     },
+    "mentions": { "h2": "Aval anderswo", "item": "Vorgestellt auf {source} von {author}, am {date}.", "link": "Originalbeitrag lesen" },
     "pricing": {
       "h2": "14 Tage Pro, danach bleibt Aval kostenlos",
-      "intro": "14 Tage lang ist alles freigeschaltet. Danach läuft Aval ohne Konto und ohne zeitliche Begrenzung weiter, mit den Grenzen unten. Eine Lizenz hebt sie auf.",
+      "intro": "14 Tage lang ist alles freigeschaltet. Danach läuft Aval ohne Konto und ohne zeitliche Begrenzung weiter, mit den Grenzen unten. Mit Pro kannst du mehr Kanäle überwachen und mehr Downloads gleichzeitig starten.",
       "trial": { "when": "Zuerst", "name": "14 Tage", "p": "Das ganze Aval Pro, ohne Konto." },
-      "free": { "when": "Danach, ohne etwas zu tun", "name": "Kostenlos", "term": "Zeitlich unbegrenzt, ohne Konto", "points": ["Videos bis 1080p", "2 Downloads gleichzeitig", "1 überwachter Kanal, 1 Live-Aufnahme gleichzeitig", "Dateien über 16 Verbindungen, Torrents, Erweiterung"] },
-      "pro": { "when": "Oder mit einer Lizenz", "name": "Aval Pro", "yearTerm": "für 1 Jahr, ohne automatische Verlängerung", "lifeTerm": "dauerhaft", "seats": "Eine Lizenz für 2 Computer", "points": ["Originalqualität: 4K und mehr, wenn die Quelle sie hat", "Bis zu 10 Downloads gleichzeitig", "Bis zu 50 überwachte Kanäle, unbegrenzt viele Live-Aufnahmen gleichzeitig", "Links stapelweise hinzufügen, Site-Grabber, Zeitfenster, Ausgabe „Ready for Twitch“"] },
+      "free": { "when": "Danach, ohne etwas zu tun", "name": "Kostenlos", "term": "Zeitlich unbegrenzt, ohne Konto", "points": ["Videos bis 1080p", "2 Downloads gleichzeitig", "1 überwachter Kanal, 1 Live-Aufnahme gleichzeitig", "Dateien über 16 Verbindungen, Torrents, Erweiterung"], "cta": "Kostenlos herunterladen", "ctaNote": "14 Tage Pro, danach kostenlos und zeitlich unbegrenzt." },
+      "pro": { "when": "Oder mit einer Lizenz", "name": "Aval Pro", "yearTerm": "für 1 Jahr, ohne automatische Verlängerung", "lifeTerm": "dauerhaft", "seats": "Eine Lizenz für 2 Computer", "points": ["Originalqualität: 4K und mehr, wenn die Quelle sie hat", "Bis zu 10 Downloads gleichzeitig", "Bis zu 50 überwachte Kanäle, unbegrenzt viele Live-Aufnahmen gleichzeitig", "Links stapelweise hinzufügen, Site-Grabber, Zeitfenster, Ausgabe „Ready for Twitch“"], "cta": "Aval Pro holen", "ctaNote": "Öffnet die Aval-Pro-Seite bei Gumroad, dort wählst du 1 Jahr oder dauerhaft. Der Lizenzschlüssel kommt nach dem Kauf: Füge ihn in Aval im Fenster „Licence“ (Lizenz) ein." },
       "explain": { "h3": "Überwachter Kanal oder Live-Aufnahme: der Unterschied", "p": "Ein überwachter Kanal ist ein Kanal, den Aval für dich prüft und aufnimmt, sobald es ihn live sieht. Eine Live-Aufnahme ist eine laufende Aufnahme. Beispiel: In der kostenlosen Version überwacht Aval einen Kanal und nimmt einen Livestream gleichzeitig auf; mit Aval Pro kann es 50 Kanäle überwachen und mehrere davon im selben Moment aufnehmen." },
       "compareTitle": "Kostenlos und Aval Pro, Zeile für Zeile",
       "head": ["", "Kostenlos", "Aval Pro"],
@@ -179,13 +197,13 @@
           ]
         }
       ],
-      "note": "Aval Pro kaufst du in der App, im Fenster „Licence“ (Lizenz): {year} für 1 Jahr oder {life} dauerhaft, für 2 Computer. Die Lizenz wird von Zeit zu Zeit online geprüft und funktioniert 7 Tage lang auch offline."
+      "note": "Aval Pro gibt es bei Gumroad, über diese Website oder über das Fenster „Licence“ (Lizenz) der App: {year} für 1 Jahr oder {life} dauerhaft, für 2 Computer. Die Lizenz wird von Zeit zu Zeit online geprüft und funktioniert 7 Tage lang auch offline."
     },
     "faq": {
       "h2": "Häufig gestellte Fragen",
       "guidesTitle": "Schritt-für-Schritt-Anleitungen",
       "items": [
-        { "q": "Ist Aval kostenlos?", "a": "Ja. 14 Tage lang ist alles freigeschaltet. Danach läuft die kostenlose Version weiter, ohne Konto und ohne zeitliche Begrenzung: bis 1080p, 2 Downloads gleichzeitig, 1 überwachter Kanal und 1 Live-Aufnahme gleichzeitig. Aval Pro hebt diese Grenzen auf und bringt das stapelweise Hinzufügen, den Site-Grabber und das Zeitfenster." },
+        { "q": "Ist Aval kostenlos?", "a": "Ja. 14 Tage lang ist alles freigeschaltet. Danach läuft die kostenlose Version weiter, ohne Konto und ohne zeitliche Begrenzung: bis 1080p, 2 Downloads gleichzeitig, 1 überwachter Kanal und 1 Live-Aufnahme gleichzeitig. Aval Pro hebt diese Grenzen an und bringt das stapelweise Hinzufügen, den Site-Grabber und das Zeitfenster." },
         { "q": "Was passiert, wenn mein Computer aus ist?", "a": "Dann wird nichts aufgenommen. Die Kanäle werden von deinem Computer aus überwacht, nicht von einem Server: Er muss eingeschaltet, online und wach sein, und Aval muss laufen. Das Fenster kann geschlossen bleiben: Aval läuft neben der Uhr oder in der Menüleiste weiter. Ein Stream, der begonnen hat, während der Computer aus war, wird ab dem Moment aufgenommen, in dem Aval ihn sieht." },
         { "q": "Welche Websites funktionieren?", "a": "Videoseiten von über 1000 Websites (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit und viele mehr), jeder direkte Link zu einer Datei und Torrents. Websites ändern sich oft: Aval aktualisiert seine Video-Engine selbst, um Schritt zu halten." },
         { "q": "Muss ich noch etwas anderes installieren?", "a": "Nein. yt-dlp, aria2 und FFmpeg, die Werkzeuge, auf die Aval sich stützt, sind im Installationsprogramm enthalten." },
@@ -302,7 +320,7 @@
       },
       "faqTitle": "Fragen zum Umstieg",
       "faq": [
-        { "q": "Ist Aval kostenlos?", "a": "Ja: 14 Tage lang ist alles freigeschaltet, danach gibt es eine kostenlose Version mit Grenzen (1080p, 2 Downloads gleichzeitig). Aval Pro hebt sie auf." },
+        { "q": "Ist Aval kostenlos?", "a": "Ja: 14 Tage lang ist alles freigeschaltet, danach gibt es eine kostenlose Version mit Grenzen (1080p, 2 Downloads gleichzeitig). Aval Pro hebt sie an." },
         { "q": "Übernimmt Aval die Downloads aus meinem Browser?", "a": "Ja, mit seiner Erweiterung für Chrome, Edge und Brave. Sie verbindet sich selbst mit der App, ohne Code. Bis sie in den Stores erscheint, installierst du sie in einer Minute von Hand." },
         { "q": "Kann ich beide Programme behalten?", "a": "Ja. Aval wird getrennt installiert. Wenn beide Browser-Erweiterungen aktiv sind, schalte in einer davon das Abfangen von Downloads aus, damit sie nicht dieselbe Datei abfangen." }
       ],

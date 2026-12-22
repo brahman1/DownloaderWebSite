@@ -1,5 +1,6 @@
 // Aval website: small enhancements. Every page works without this file (menus are <details>,
-// the demonstration is a pair of radio buttons, the screenshots and checksums are plain links and text).
+// the demonstration is a pair of radio buttons, the screenshots, the video and the checksums are plain
+// links and text).
 (function () {
   'use strict';
   var doc = document;
@@ -64,12 +65,62 @@
       doc.body.appendChild(dialog);
       dialog.addEventListener('click', function (inner) { if (inner.target === dialog) dialog.close(); });
     }
-    var figure = link.closest('figure'), shown = figure && figure.querySelector('img'), image = dialog.querySelector('img');
+    // The caption of a view of the demonstration is next to its figure, not in it: aria-describedby binds them.
+    var note = link.closest('.demo-note'), figure = note ? doc.querySelector('[aria-describedby="' + note.id + '"]') : link.closest('figure');
+    var shown = figure && figure.querySelector('img'), image = dialog.querySelector('img');
     var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
     image.src = dark ? link.href.replace('-light.png', '-dark.webp') : link.href.replace(/\.png$/, '.webp');
     image.alt = shown ? shown.alt : '';
     dialog.querySelector('button').textContent = link.getAttribute('data-close');
     dialog.showModal();
+  });
+
+  // "Watch the demo": the link opens the video file; here it opens a dialog with a player instead.
+  // The player gets its source only now, so no byte of the video is fetched before the visitor asks.
+  // Closing removes the player: the sound stops at once and reopening never leaves two of them.
+  doc.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[data-video]');
+    var box = link && doc.getElementById(link.getAttribute('data-video'));
+    if (!box || !box.showModal || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (box.open) return;
+    var slot = box.querySelector('.video-slot'), fail = box.querySelector('.video-fail');
+    var video = doc.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.poster = slot.getAttribute('data-poster');
+    video.setAttribute('aria-label', slot.getAttribute('data-label'));
+    video.addEventListener('error', function () { fail.hidden = false; });
+    video.src = slot.getAttribute('data-src');
+    fail.hidden = true;
+    slot.appendChild(video);
+    box.showModal();
+    // The click asked for the video: it starts, unless the visitor prefers reduced motion.
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var started = video.play();
+      if (started && started.catch) started.catch(function () {});
+    }
+  });
+  each('dialog.video-box', function (box) {
+    var player = function () { return box.querySelector('video'); };
+    box.addEventListener('click', function (event) {
+      var seek = event.target.closest('[data-seek]'), video = player();
+      if (event.target === box) box.close();
+      else if (seek && video) {
+        video.currentTime = +seek.getAttribute('data-seek');
+        var started = video.play();
+        if (started && started.catch) started.catch(function () {});
+      }
+    });
+    box.addEventListener('close', function () {
+      var video = player();
+      if (!video) return;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
+    });
   });
 
   // The second view of the demonstration is not loaded with the page: fetch it once the page is idle,

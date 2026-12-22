@@ -96,6 +96,7 @@ time, .price, .files, .compare, .trial-days, .file-line { font-variant-numeric: 
 .lead { font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); color: var(--ink-2); max-width: 36em; }
 .intro { margin-top: 14px; color: var(--ink-2); max-width: 44em; }
 .note { font-size: .9375rem; color: var(--ink-3); }
+.trial-note a { display: inline-block; max-width: 100%; padding-block: 3px; }
 .small { font-size: .875rem; color: var(--ink-3); }
 .tag { font-size: .875rem; font-weight: 650; color: var(--accent-text); margin-bottom: 10px; }
 .eyebrow { font-size: .9375rem; font-weight: 600; color: var(--accent-text); }
@@ -105,7 +106,7 @@ time, .price, .files, .compare, .trial-days, .file-line { font-variant-numeric: 
 
 /* What depends on the visitor's system. Without script: the Windows wording, every installer one link away. */
 html:not(.is-mac) .only-mac, html:not(.is-linux) .only-linux, html:not(.is-mobile) .only-mobile,
-html.is-mac .only-win, html.is-linux .only-win, html.is-mobile .only-win,
+html.is-mac .only-win, html.is-linux .only-win, html.is-mobile .only-win, html.is-mobile .only-desktop,
 html:not(.dl-start) .when-start, html.dl-start .when-idle { display: none !important; }
 
 /* ---------- Buttons ---------- */
@@ -175,14 +176,14 @@ html:not(.dl-start) .when-start, html.dl-start .when-idle { display: none !impor
 .crop-hero-queue { --x: 204; --y: 58; --w: 788; --h: 359; }
 .crop-hero-channels { --x: 212; --y: 0; --w: 920; --h: 419; }
 @media (max-width: 520px) {
-  .crop-hero-queue { --x: 204; --y: 106; --w: 452; --h: 250; }
-  .crop-hero-channels { --x: 224; --y: 134; --w: 470; --h: 260; }
-  .crop-queue { --w: 452; --h: 298; }
-  .crop-mix { --w: 452; --h: 251; }
-  .crop-rows { --w: 452; }
-  .crop-channels { --x: 224; --y: 134; --w: 470; --h: 258; }
+  /* On a phone a narrower part of the window is shown, close to its real size, so that the name of a
+     channel, its state and the progress of a download can be read. */
+  .crop-queue { --w: 384; --h: 298; }
+  .crop-mix { --w: 384; --h: 251; }
+  .crop-rows { --w: 384; }
+  .crop-channels { --x: 224; --y: 138; --w: 384; --h: 254; }
 }
-figcaption { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); max-width: 46em; }
+figcaption, .demo-note { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); max-width: 46em; }
 .shot-note { margin-top: 6px; font-size: .875rem; color: var(--ink-3); }
 .zoom { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; white-space: nowrap; }
 .lightbox { width: min(1280px, 100vw - 24px); max-width: none; max-height: calc(100vh - 24px); padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); overflow: auto; }
@@ -204,17 +205,50 @@ figcaption { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); max-wid
 .pick + .actions { margin-top: 10px; }
 .hero-demo { margin-top: 32px; }
 
-.demo { position: relative; }
+/* The tabs choose a screenshot; the play command opens the video. It sits to the right of the tabs
+   when the three fit (see the container query), and otherwise on its own line under the screenshot. */
+.demo { position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: 2px; container: demo / inline-size; }
 .demo-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.demo-tab { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 14px; margin: 0 2px 12px 0; border: 1px solid transparent; border-radius: 999px; color: var(--ink-2); font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.demo-tab { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 14px; margin: 0 0 12px; border: 1px solid transparent; border-radius: 999px; color: var(--ink-2); font-size: .9375rem; font-weight: 600; cursor: pointer; }
 .demo-tab:hover { color: var(--ink); background: var(--surface-2); }
 .demo-radio:checked + .demo-tab { background: var(--surface); border-color: var(--control); color: var(--ink); }
 .demo-radio:checked + .demo-tab::before { content: ""; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
 .demo-radio:focus-visible + .demo-tab { outline: 2px solid var(--accent); outline-offset: 2px; }
-.demo-stage { display: grid; }
-.demo-view { grid-area: 1 / 1; min-width: 0; transition: opacity .22s ease, visibility 0s linear .22s; }
-.demo-view-channels, #demo-channels:checked ~ .demo-stage .demo-view-queue { opacity: 0; visibility: hidden; }
-#demo-channels:checked ~ .demo-stage .demo-view-channels, #demo-queue:checked ~ .demo-stage .demo-view-queue { opacity: 1; visibility: visible; transition-delay: 0s; }
+.demo-stage, .demo-notes { display: grid; flex: 0 0 100%; min-width: 0; }
+.demo-stage { order: 1; }
+.demo-notes { order: 3; }
+.demo-view, .demo-note { grid-area: 1 / 1; min-width: 0; transition: opacity .22s ease, visibility 0s linear .22s; }
+.demo-view-channels, .demo-note-channels, #demo-channels:checked ~ .demo-stage .demo-view-queue, #demo-channels:checked ~ .demo-notes .demo-note-queue { opacity: 0; visibility: hidden; }
+#demo-channels:checked ~ .demo-stage .demo-view-channels, #demo-queue:checked ~ .demo-stage .demo-view-queue,
+#demo-channels:checked ~ .demo-notes .demo-note-channels, #demo-queue:checked ~ .demo-notes .demo-note-queue { opacity: 1; visibility: visible; transition-delay: 0s; }
+.demo-play { order: 2; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 12px; padding: 6px 16px 6px 8px; border: 1px solid var(--control); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: border-color .15s; }
+.demo-play:hover { border-color: var(--ink); }
+.demo-play:hover .play-mark { background: var(--accent-hover); }
+.play-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); transition: background-color .15s; }
+.play-mark svg { margin-left: 1px; }
+.play-time { margin-left: -3px; color: var(--ink-3); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.demo-play + .demo-stage + .demo-notes .demo-note { margin-top: 12px; }
+@container demo (min-width: 640px) {
+  .demo-play { order: 0; min-height: 38px; margin: 0 0 12px auto; padding-block: 4px; }
+  .demo-play + .demo-stage + .demo-notes .demo-note { margin-top: 14px; }
+}
+
+/* The video opens in a dialog, 16:9, never taller than the window (a phone held sideways included). */
+.video-box { width: min(1120px, 100vw - 24px, (100vh - 96px) * 16 / 9); width: min(1120px, 100vw - 24px, (100dvh - 96px) * 16 / 9); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+/* On a tall enough window the player leaves room for the first lines of its description. */
+@media (min-height: 600px) { .video-box { width: min(1120px, 100vw - 24px, (100vh - 210px) * 16 / 9); width: min(1120px, 100vw - 24px, (100dvh - 210px) * 16 / 9); } }
+.video-box::backdrop { background: rgb(5 12 14 / .78); }
+.video-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 18px; background: var(--surface); }
+.video-head h2 { font-size: 1.0625rem; letter-spacing: 0; }
+.video-slot { aspect-ratio: 16 / 9; background: #0b1113; }
+.video-slot video { display: block; width: 100%; height: 100%; }
+.video-fail { margin: 0; padding: 12px 18px; background: var(--accent-soft); font-weight: 600; }
+.video-about { padding: 16px 18px 22px; }
+.video-about h3 { margin-top: 16px; font-size: 1rem; }
+.video-steps { list-style: none; margin: 8px 0 0; padding: 0; max-width: 62em; }
+.video-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 5px 0; color: var(--ink-2); font-size: .9375rem; }
+.seek { min-width: 52px; min-height: 28px; padding: 2px 8px; border: 1px solid var(--control); border-radius: 6px; background: none; color: var(--accent-text); font: 600 .875rem/1.2 var(--font); font-variant-numeric: tabular-nums; cursor: pointer; }
+.seek:hover { border-color: var(--ink); }
 
 @media (max-width: 1099px) {
   /* One column: what Aval does, the action, then the product; the practical links come after it. */
@@ -223,6 +257,15 @@ figcaption { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); max-wid
   .hero-demo { order: 1; }
   .hero-copy > .note:not(.trial-note):not(.only-mobile) { order: 2; margin-top: 20px; }
 }
+@media (max-width: 520px) {
+  /* The first screenshot keeps its real size on a phone: the frame shows the start of the list and runs
+     off the right edge of the screen, as it does on a wide window. */
+  .hero .demo-stage { margin-right: calc(var(--gutter) * -1); }
+  .hero .crop { aspect-ratio: auto; max-width: none; height: 250px; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+  .hero .crop img { width: 1280px; left: calc(var(--x) * -1px); top: calc(var(--y) * -1px); }
+  .crop-hero-queue { --x: 204; --y: 106; }
+  .crop-hero-channels { --x: 224; --y: 138; }
+}
 @media (max-width: 640px) {
   .hero .lead { font-size: 1rem; margin-top: 14px; }
   .hero .actions { margin-top: 20px; }
@@ -230,10 +273,9 @@ figcaption { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); max-wid
   .hero .btn-ghost { display: none; }
   .hero .trial-note { margin-top: 12px; }
   .hero-demo { margin-top: 22px; }
-  .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
-  .demo-tab { justify-content: center; margin: 0 0 10px; padding: 6px 4px; font-size: .8125rem; text-align: center; line-height: 1.2; }
+  .demo { column-gap: 6px; align-items: stretch; }
+  .demo-tab { flex: 1 1 0; justify-content: center; margin: 0 0 10px; padding: 6px 4px; font-size: .8125rem; text-align: center; line-height: 1.2; }
   .demo-radio:checked + .demo-tab::before { content: none; }
-  .demo-stage { grid-column: 1 / -1; }
 }
 @media (min-width: 1100px) {
   /* The story on the left, the product on the right. The screenshot runs off the right edge of the
@@ -254,7 +296,9 @@ figcaption { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); max-wid
   .hero .crop img { width: 1280px; width: min(1280px, 175.343cqw); top: 0; left: calc(var(--x) * -1px); left: calc(var(--x) * -1 * min(1px, .13699cqw)); }
   .crop-hero-queue { --x: 204; }
   .crop-hero-channels { --x: 212; }
-  .hero figcaption { max-width: 660px; padding-right: var(--gutter); }
+  .hero .demo-note { max-width: 660px; padding-right: var(--gutter); }
+  /* The column runs to the edge of the window: the command stops where the text does, or with the frame. */
+  .demo-play { margin-right: max(var(--gutter), 100% - 1076px); }
 }
 @media (min-width: 1960px) {
   .hero .crop { max-width: 1076px; border-right: 1px solid var(--line-strong); border-radius: var(--radius); }
@@ -395,7 +439,10 @@ html:not(.is-mac):not(.is-linux):not(.is-mobile) .os-windows .btn-primary:hover,
 .trial .plan-when, .trial .trial-days { grid-column: 1; }
 .trial .segments { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 6px; }
 .trial > p:last-child { grid-column: 2; grid-row: 2; align-self: start; }
-.plan { border-top: 1px solid var(--line); }
+.plan { border-top: 1px solid var(--line); display: grid; grid-template-rows: 1fr auto; }
+@supports (grid-template-rows: subgrid) { .plan { grid-row: span 2; grid-template-rows: subgrid; } }
+.plan-action { padding-top: 24px; }
+.plan-action .note { margin-top: 12px; max-width: 34em; }
 .plan + .plan { border-left: 1px solid var(--line); }
 .plan-when { font-size: .875rem; font-weight: 650; color: var(--accent-text); }
 .trial-days { font: 700 clamp(2rem, 3.4vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -.02em; }
@@ -409,6 +456,10 @@ html:not(.is-mac):not(.is-linux):not(.is-mobile) .os-windows .btn-primary:hover,
 .price + .price { margin-top: 4px; }
 .seats { margin-top: 10px; font-size: .9375rem; font-weight: 600; }
 .plan .ticks { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .9688rem; }
+.mentions { padding-block: 26px; border-top: 1px solid var(--line); }
+.mentions .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; }
+.mentions h2 { font-size: .875rem; font-weight: 650; letter-spacing: 0; color: var(--accent-text); }
+.mentions ul { list-style: none; margin: 0; padding: 0; color: var(--ink-2); font-size: .9688rem; }
 .explain { margin-top: 28px; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); max-width: 60em; }
 .explain h3 { font-size: 1.125rem; }
 .explain p { margin-top: 6px; color: var(--ink-2); }
@@ -626,5 +677,5 @@ main > .section > .faq-list { max-width: 52em; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 @media print {
-  .site-header, .closing, .demo-tab, .menu, .lang { display: none; }
+  .site-header, .closing, .demo-tab, .demo-play, .menu, .lang { display: none; }
 }
