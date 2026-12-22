@@ -1,4 +1,7 @@
 [
+ { "version": "1.7.8", "date": "2026-12-22", "size": 187349005, "sha256": "6f7ee490d090f57d2d6583415e688585dd5b78d0300f27a2a1414d7f14a6096f",
+   "linux": { "Aval_Linux_x86_64.AppImage": "8871ba13161d77892d7053c98534fcd687cfb54ad92f11c09d2eaa574698223f", "Aval_Linux_amd64.deb": "79eb5334d800db02a16c7c7dc6ed4f29f8d1c1961fbde3314be7e101c779ac6f" },
+   "mac": { "arm64": "b09c0d8441b15c262942b60fc8c32ab783aa83e47e018026abb4de0a78f83e2a", "x64": "c4abdb2d5bb81635a0b47fe3f04d2a1bdbaa7bad13ad31fb71ae6745ce4a6bd3" } },
  { "version": "1.7.7", "date": "2026-12-22", "size": 187343891, "sha256": "606d3d01cb49dafe5e04474e4023e9900cf70fa26df4c21e74fd1dd70b612024",
    "linux": { "Aval_Linux_x86_64.AppImage": "b72de10e12de44f6d36af4ab52da2e8000c8206ab3ec4a54a01de5d83354742e", "Aval_Linux_amd64.deb": "32ee5958dc291a3396bbd7c31866c713427fd54aa4e875bd27c561db7d1fe376" },
    "mac": { "arm64": "5383bdb2e26963ab7e43198e6bd4d0d8a73735b087c646104e4babae29472bc3", "x64": "cf53fb7c4fb887f6cf955f02e45c2ef45d3c3d65e7c20a556c47392ede6e0470" } },
