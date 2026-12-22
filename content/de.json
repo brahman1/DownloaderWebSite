@@ -36,6 +36,7 @@
     "proTag": "Pro",
     "demoNote": "Demo-Screenshot, mit Aval Pro aufgenommen: mehrere Kanäle und mehrere Aufgaben gleichzeitig.",
     "shotLang": "Die App gibt es auf Englisch und Französisch, die Abbildung zeigt die englische Oberfläche.",
+    "shareAlt": "Logo und Name von Aval neben der Download-Warteschlange der App: ein Livestream in Aufnahme, ein Torrent, Dateien und Videos.",
     "captions": {
       "queue": "Die Warteschlange von Aval: Jede Zeile zeigt Website, Qualität und Status, vom Livestream in Aufnahme bis zur wartenden Datei.",
       "channels": "Die Kanalansicht: Setze bei den Kanälen, die aufgenommen werden sollen, den Haken bei „Record its lives“. NovaPlays ist live, die Aufnahme läuft.",

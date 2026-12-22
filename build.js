@@ -44,6 +44,13 @@ const FILES = [
 ];
 /** Aval Pro prices: the only place they are written. {year} and {life} in the pricing texts are replaced by them. */
 const PRICING = { year: 19, life: 39, currency: 'EUR' };
+// One identifier for the site as a whole: only the root page describes it, so that search engines read a single name.
+const SITE_ID = `${BASE}#website`;
+// The official profile of the app (it names avaldownloader.com as its site).
+const X_HANDLE = '@avaldownloader';
+const X_PROFILE = 'https://x.com/avaldownloader';
+// The picture shown when a link is shared: the logo, the name and the queue. Its text is short and in English on every page.
+const SHARE_IMAGE = { file: 'assets/og.png', type: 'image/png', width: 1200, height: 630 };
 /**
  * The demonstration video of the home page. Its length is read from the file itself (see mp4Seconds),
  * so replacing the file is enough. chapters: where each step listed under the player starts, in seconds,
@@ -91,6 +98,17 @@ const DOWN_ICON = svg(ICONS.down, 18);
 const PLAY_ICON = '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.3-4.8a.6.6 0 0 0 0-1l-7.3-4.8a.6.6 0 0 0-.92.5z"/></svg>';
 /** The download button's label: Windows by default, Mac on a Mac, Linux on Linux, and no installer on a phone. */
 const ctaLabel = ui => `<span class="only-win">${esc(ui.cta)}</span><span class="only-mac">${esc(ui.ctaMac)}</span><span class="only-linux">${esc(ui.ctaLinux)}</span><span class="only-mobile">${esc(ui.ctaMobile)}</span>`;
+/**
+ * The icons of a page. Same files for every language, all drawn from assets/favicon.svg:
+ * favicon.ico (16, 32, 48 px) for old browsers and for robots that ask for it at the root,
+ * the SVG for browsers, 96 and 192 px PNGs for search results and Android, 180 px for iOS.
+ * `to` is the way up to the root ('', '../', or BASE on the 404 page, shown at any depth).
+ */
+const iconLinks = to => `  <link rel="icon" href="${to}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="${to}assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="${to}assets/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="${to}assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="${to}assets/apple-touch-icon.png">`;
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 const megabytes = bytes => Math.round(bytes / 1048576);
 const money = (content, amount) => new Intl.NumberFormat(content.lang.hreflang, { style: 'currency', currency: PRICING.currency, maximumFractionDigits: 0 }).format(amount);
@@ -168,15 +186,20 @@ ${alternates}
   <meta property="og:description" content="${esc(ogDescription)}">
   <meta property="og:url" content="${urlOf(content, key)}">
   <meta property="og:locale" content="${content.lang.og}">
-  <meta property="og:image" content="${BASE}assets/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="${BASE}${SHARE_IMAGE.file}">
+  <meta property="og:image:type" content="${SHARE_IMAGE.type}">
+  <meta property="og:image:width" content="${SHARE_IMAGE.width}">
+  <meta property="og:image:height" content="${SHARE_IMAGE.height}">
+  <meta property="og:image:alt" content="${esc(content.ui.shareAlt)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="${X_HANDLE}">
+  <meta name="twitter:title" content="${esc(page.title)}">
+  <meta name="twitter:description" content="${esc(ogDescription)}">
+  <meta name="twitter:image" content="${BASE}${SHARE_IMAGE.file}">
+  <meta name="twitter:image:alt" content="${esc(content.ui.shareAlt)}">
   <meta name="theme-color" content="#0b7a75">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="${up}assets/icon-192.png">
-  <link rel="apple-touch-icon" href="${up}assets/icon-192.png">
+${iconLinks(up)}
   <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="${up}style.css">
 ${extra.map(item => `  ${item}`).join('\n')}
@@ -372,7 +395,8 @@ function homePage(all, content) {
     name: 'Aval',
     description: h.description,
     url: urlOf(content, 'home'),
-    image: `${BASE}assets/og.png`,
+    image: `${BASE}${SHARE_IMAGE.file}`,
+    sameAs: [X_PROFILE],
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Windows 10, Windows 11, macOS 12, Linux',
     softwareVersion: LATEST.version,
@@ -385,7 +409,8 @@ function homePage(all, content) {
     ],
     inLanguage: ['en', 'fr'],
   };
-  const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Aval', url: BASE, inLanguage: content.lang.hreflang };
+  // The site has one name, "Aval", declared once, on the root page: search engines read it there.
+  const website = content === all[0] ? [jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'Aval', url: BASE, inLanguage: all.map(other => other.lang.hreflang) })] : [];
   const d = h.download;
   const useCard = entry => {
     const item = h.uses[entry.id];
@@ -437,7 +462,7 @@ ${approved.map(mention => `          <li>${esc(h.mentions.item.replace('{source}
       </div>
     </aside>
 ` : '';
-  return `${head(all, content, 'home', h, [jsonLd(software), jsonLd(website), jsonLd(faqSchema(h.faq.items))])}
+  return `${head(all, content, 'home', h, [jsonLd(software), ...website, jsonLd(faqSchema(h.faq.items))])}
 ${header(all, content, 'home')}
   <main id="main">
     <section class="hero">
@@ -989,7 +1014,7 @@ function notFoundPage(all) {
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b7a75">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/svg+xml" href="${BASE}assets/favicon.svg">
+${iconLinks(BASE)}
   <link rel="stylesheet" href="${BASE}style.css">
 </head>
 <body>

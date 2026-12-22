@@ -36,6 +36,7 @@
     "proTag": "Pro",
     "demoNote": "Demonstration screenshot made with Aval Pro: several channels and several tasks at once.",
     "shotLang": "",
+    "shareAlt": "The Aval logo and name next to the app's download queue: a live being recorded, a torrent, files and videos.",
     "captions": {
       "queue": "The Aval queue: each line shows its site, its quality and its state, from the live being recorded to the file still waiting.",
       "channels": "The channels screen: tick \"Record its lives\" for the channels to record. NovaPlays is live and its recording is running.",

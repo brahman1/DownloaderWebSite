@@ -36,6 +36,7 @@
     "proTag": "Pro",
     "demoNote": "Capture de démonstration réalisée avec Aval Pro : plusieurs chaînes et plusieurs tâches en même temps.",
     "shotLang": "",
+    "shareAlt": "Le logo et le nom d'Aval à côté de la file de téléchargements de l'app : un direct en cours d'enregistrement, un torrent, des fichiers et des vidéos.",
     "captions": {
       "queue": "La file d'Aval : chaque ligne affiche son site, sa qualité et son état, du direct en cours d'enregistrement au fichier en attente.",
       "channels": "L'écran des chaînes : cochez « Enregistrer ses lives » pour les chaînes à enregistrer. NovaPlays est en direct, son enregistrement est en cours.",

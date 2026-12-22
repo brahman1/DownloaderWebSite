@@ -36,6 +36,7 @@
     "proTag": "Pro",
     "demoNote": "Captura de demostración hecha con Aval Pro: varios canales y varias tareas a la vez.",
     "shotLang": "La aplicación está en inglés y francés; la imagen muestra la interfaz en inglés.",
+    "shareAlt": "El logotipo y el nombre de Aval junto a la cola de descargas de la app: un directo en grabación, un torrent, archivos y vídeos.",
     "captions": {
       "queue": "La cola de Aval: cada línea muestra su sitio, su calidad y su estado, desde el directo que se está grabando hasta el archivo en espera.",
       "channels": "La pantalla de canales: marca «Record its lives» en los canales que quieras grabar. NovaPlays está en directo y su grabación está en curso.",
