@@ -3,28 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Téléchargements | Aval</title>
+  <title>Statistiques d'Aval</title>
   <!-- Private page: not linked from the site, not in the sitemap, not indexed. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
+  <!-- The key to the visits is kept in the browser: the page may talk to these two addresses only. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://aval.goatcounter.com; form-action 'none'; base-uri 'none'">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
   <style>
-    .stats-total { font-size: clamp(56px, 10vw, 96px); font-weight: 800; letter-spacing: -2px; line-height: 1; margin: 8px 0 4px; }
-    .stats-delta { color: var(--accent); font-weight: 600; min-height: 1.4em; }
-    .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 32px 0; }
-    .stats-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-    .stats-card b { display: block; font-size: 32px; font-weight: 750; margin-top: 4px; }
-    .stats-card span { color: var(--muted, inherit); opacity: .8; font-size: 15px; }
+    /* One data colour, checked for contrast and saturation on each background. */
+    :root { --data: #008f86; --data-soft: #d5ebe8; }
+    @media (prefers-color-scheme: dark) { :root { --data: #1fae9f; --data-soft: #17393a; } }
+    .stats { padding-block: clamp(28px, 4vw, 48px) 80px; }
+    .stats h1 { font-size: clamp(1.75rem, 3vw, 2.375rem); }
+    .stats h2 { font-size: 1.5rem; }
+    .stats h3 { font-size: 1.0625rem; font-weight: 650; }
+    .stats section + section { margin-top: 56px; }
+    .stats-bar { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+    .stats-note { color: var(--ink-3); font-size: .9375rem; }
+    .stats-error { color: var(--rec); font-weight: 600; margin-top: 14px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; min-width: 0; }
+    .periods { display: inline-flex; gap: 4px; padding: 4px; margin: 18px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); max-width: 100%; flex-wrap: wrap; }
+    .periods button { min-height: 40px; padding: 6px 16px; border: 0; border-radius: 9px; background: none; color: var(--ink-2); font: 600 .9375rem/1.2 var(--font); cursor: pointer; }
+    .periods button:hover { color: var(--ink); }
+    .periods button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .tiles.compact { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .tiles span { display: block; color: var(--ink-2); font-size: .9375rem; }
+    .tiles b { display: block; margin: 6px 0 4px; font-size: 1.75rem; line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+    .tiles .main-figure b { font-size: 3.25rem; line-height: 1; }
+    .tiles small { display: block; color: var(--ink-3); font-size: .875rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; margin-top: 14px; }
+    .grid-2 .wide { grid-column: 1 / -1; }
+    #visits.loading { opacity: .55; transition: opacity .15s; }
+
+    .chart { position: relative; margin-top: 18px; padding-left: 40px; border-radius: 6px; }
+    .plot { position: relative; height: 210px; display: flex; border-bottom: 1px solid var(--line-strong); }
+    .tick { position: absolute; left: -40px; right: 0; height: 0; border-top: 1px solid var(--line); pointer-events: none; }
+    .tick:last-of-type { border-top: 0; }
+    .tick i { position: absolute; left: 0; width: 32px; top: -.7em; text-align: right; font: 400 .8125rem/1.4 var(--font); font-variant-numeric: tabular-nums; color: var(--ink-3); background: var(--surface); }
+    .slot { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
+    .slot i { width: calc(100% - 2px); max-width: 24px; background: var(--data); border-radius: 4px 4px 0 0; }
+    .slot.on { background: var(--surface-2); }
+    .axis { display: flex; height: 26px; }
+    .axis span { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
+    .axis em { font: 400 .8125rem/1 var(--font); color: var(--ink-3); white-space: nowrap; margin-top: 9px; }
+    .tip { position: absolute; z-index: 2; top: -14px; transform: translateX(-50%); padding: 8px 12px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: .875rem; line-height: 1.35; white-space: nowrap; pointer-events: none; border: 1px solid var(--line-strong); }
+    .tip b { display: block; font-size: 1rem; }
+
+    .bars { margin-top: 14px; display: grid; gap: 12px; padding: 0; list-style: none; }
+    .bars div { display: flex; justify-content: space-between; gap: 14px; font-size: .9375rem; }
+    .bars span { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+    .bars b { font-variant-numeric: tabular-nums; }
+    .bars small { color: var(--ink-3); font-size: .8125rem; margin-left: 6px; }
+    .bars u { display: block; height: 8px; margin-top: 5px; border-radius: 4px; background: var(--data-soft); overflow: hidden; }
+    .bars u i { display: block; height: 100%; min-width: 3px; background: var(--data); border-radius: 0 4px 4px 0; }
+
+    .stats details { margin-top: 14px; }
+    .stats summary { cursor: pointer; color: var(--accent-text); font-weight: 600; font-size: .9375rem; padding: 6px 0; }
     .stats-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     .stats-table th, .stats-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; }
     .stats-table th:first-child, .stats-table td:first-child, #versions th:nth-child(2), #versions td:nth-child(2) { text-align: left; }
-    .stats-table th { font-size: 14px; opacity: .75; font-weight: 600; }
-    .stats-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-    .stats-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    #days { min-width: 0; }
-    .stats-note { font-size: 15px; opacity: .8; margin-top: 28px; }
-    .stats-error { color: #d14343; font-weight: 600; }
+    .stats-table th { font-size: .875rem; color: var(--ink-3); font-weight: 600; }
+    .stats-scroll { overflow-x: auto; max-height: 420px; border: 1px solid var(--line); border-radius: var(--radius); }
+
+    .setup ol { margin: 14px 0 18px; padding-left: 22px; list-style: decimal; display: grid; gap: 8px; color: var(--ink-2); }
+    .setup form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .setup label { flex-basis: 100%; font-weight: 600; }
+    .setup input { flex: 1 1 280px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1px solid var(--control); border-radius: 10px; background: var(--bg); color: var(--ink); font: 400 1rem/1.25 var(--mono); }
   </style>
 </head>
 <body>
@@ -33,42 +80,94 @@
       <a class="brand" href="./"><span>Aval</span></a>
     </div>
   </header>
-  <main id="main">
-    <section class="section container">
-      <div class="stats-bar">
-        <h1 style="margin:0">Téléchargements</h1>
-        <button class="btn" id="refresh" type="button">Actualiser</button>
-        <span id="updated" class="stats-note" style="margin:0"></span>
-      </div>
-      <div class="stats-total" id="total" aria-live="polite">…</div>
-      <div class="stats-delta" id="delta"></div>
-      <p id="error" class="stats-error" hidden></p>
+  <main id="main" class="container stats">
+    <div class="stats-bar">
+      <h1>Statistiques d'Aval</h1>
+      <button class="btn btn-small" id="refresh" type="button">Actualiser</button>
+      <span id="updated" class="stats-note" role="status"></span>
+    </div>
 
-      <div class="stats-cards">
-        <div class="stats-card"><span>Windows</span><b id="c-win">…</b></div>
-        <div class="stats-card"><span>Mac Apple Silicon</span><b id="c-arm">…</b></div>
-        <div class="stats-card"><span>Mac Intel</span><b id="c-x64">…</b></div>
-        <div class="stats-card"><span>Extension (zip)</span><b id="c-ext">…</b></div>
-      </div>
+    <section id="visites" aria-labelledby="visites-titre">
+      <h2 id="visites-titre" style="margin-top:28px">Visites du site</h2>
 
-      <h2>Par version</h2>
-      <div class="stats-scroll">
-        <table class="stats-table" id="versions">
-          <thead><tr><th>Version</th><th>Publiée le</th><th>Windows</th><th>Mac</th><th>Extension</th><th>Total</th></tr></thead>
-          <tbody id="rows"><tr><td colspan="6">Chargement…</td></tr></tbody>
-        </table>
+      <div class="panel setup" id="setup" style="margin-top:18px" hidden>
+        <h3>Une seule étape, une seule fois : donner la clé de lecture</h3>
+        <p class="stats-note">Elle permet à cette page de lire tes chiffres. Elle reste dans ce navigateur et n'est jamais publiée.</p>
+        <ol>
+          <li>Ouvre <a id="setup-link" target="_blank" rel="noopener">la page API de ton compte GoatCounter</a>.</li>
+          <li>Dans « Name », écris <b>Stats Aval</b>. Coche seulement <b>Read statistics</b>, puis clique sur <b>Add new</b>.</li>
+          <li>Copie le code affiché dans la colonne « Token » et colle-le ici.</li>
+        </ol>
+        <form id="key-form">
+          <label for="key">Clé de lecture</label>
+          <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+          <button class="btn btn-primary" type="submit">Afficher mes statistiques</button>
+        </form>
       </div>
+      <p id="visits-error" class="stats-error" role="alert" hidden></p>
 
-      <h2 style="margin-top:40px">Tes relevés</h2>
-      <p class="stats-note" style="margin-top:0">Chaque visite enregistre le total dans ce navigateur, pour voir l'évolution jour après jour.</p>
-      <div class="stats-scroll">
-        <table class="stats-table" id="days">
-          <thead><tr><th>Jour</th><th>Nouveaux</th><th>Total</th></tr></thead>
-          <tbody id="history"></tbody>
-        </table>
+      <div id="visits" hidden>
+        <div class="periods" role="group" aria-label="Période">
+          <button type="button" data-days="1" aria-pressed="false">Aujourd'hui</button>
+          <button type="button" data-days="7" aria-pressed="true">7 jours</button>
+          <button type="button" data-days="30" aria-pressed="false">30 jours</button>
+          <button type="button" data-days="90" aria-pressed="false">90 jours</button>
+        </div>
+        <div class="tiles">
+          <div class="panel main-figure"><span>Pages vues</span><b id="v-total">…</b><small id="v-delta"></small></div>
+          <div class="panel"><span>Page de téléchargement ouverte</span><b id="v-download">…</b><small>fois, toutes langues confondues</small></div>
+          <div class="panel"><span>Heure la plus active</span><b id="v-hour">…</b><small id="v-hour-note"></small></div>
+          <div class="panel"><span>Premier pays</span><b id="v-country">…</b><small id="v-country-note"></small></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel wide"><h3 id="c-time-title">Pages vues</h3><div id="c-time"></div></div>
+          <div class="panel wide" id="hours-panel"><h3>À quelle heure viennent les visiteurs</h3><p class="stats-note">Toute la période additionnée, heure de Paris.</p><div id="c-hours"></div></div>
+          <div class="panel"><h3>Pages les plus vues</h3><ul class="bars" id="l-pages"></ul></div>
+          <div class="panel"><h3>D'où ils viennent</h3><ul class="bars" id="l-refs"></ul></div>
+          <div class="panel"><h3>Pays</h3><ul class="bars" id="l-countries"></ul></div>
+          <div class="panel"><h3>Taille d'écran</h3><ul class="bars" id="l-sizes"></ul></div>
+          <div class="panel"><h3>Navigateur</h3><ul class="bars" id="l-browsers"></ul></div>
+          <div class="panel"><h3>Système</h3><ul class="bars" id="l-systems"></ul></div>
+        </div>
+        <p class="stats-note" style="margin-top:16px">Une même personne compte une seule fois par page pendant 8 heures au plus. Compteur en place depuis le 23 décembre 2026. Les visiteurs qui le refusent ou le bloquent n'y sont pas.</p>
+        <div class="stats-bar" style="margin-top:14px">
+          <button class="btn btn-small" type="button" data-visits-off="Ne pas compter mes visites" data-visits-on="Compter à nouveau mes visites" data-done="Tes visites ne sont pas comptées dans ce navigateur." hidden>Ne pas compter mes visites</button> <span role="status" class="stats-note"></span>
+          <button class="btn btn-small" type="button" id="forget">Oublier la clé dans ce navigateur</button>
+        </div>
       </div>
+    </section>
 
-      <p class="stats-note">Les chiffres viennent de GitHub, qui compte chaque téléchargement d'un fichier de release : ceux du site, mais aussi les mises à jour faites depuis l'app, tes propres tests et certains robots. Ce sont donc des téléchargements, pas des personnes.</p>
+    <section aria-labelledby="dl-titre">
+      <h2 id="dl-titre">Téléchargements</h2>
+      <p class="stats-note">Depuis la toute première version. Chiffres de GitHub : ils comprennent les mises à jour faites depuis l'app, tes propres tests et certains robots.</p>
+      <p id="error" class="stats-error" role="alert" hidden></p>
+      <div class="tiles compact" style="margin-top:16px">
+        <div class="panel"><span>Total</span><b id="total">…</b><small id="delta"></small></div>
+        <div class="panel"><span>Windows</span><b id="c-win">…</b></div>
+        <div class="panel"><span>Mac Apple Silicon</span><b id="c-arm">…</b></div>
+        <div class="panel"><span>Mac Intel</span><b id="c-x64">…</b></div>
+        <div class="panel"><span>Linux</span><b id="c-linux">…</b></div>
+        <div class="panel"><span>Extension (zip)</span><b id="c-ext">…</b></div>
+      </div>
+      <details>
+        <summary>Détail par version</summary>
+        <div class="stats-scroll" tabindex="0" role="region" aria-label="Détail par version">
+          <table class="stats-table" id="versions">
+            <thead><tr><th>Version</th><th>Publiée le</th><th>Windows</th><th>Mac</th><th>Linux</th><th>Extension</th><th>Total</th></tr></thead>
+            <tbody id="rows"><tr><td colspan="7">Chargement…</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+      <details>
+        <summary>Évolution jour après jour</summary>
+        <p class="stats-note">Le total est noté dans ce navigateur chaque jour où tu ouvres cette page.</p>
+        <div class="stats-scroll" tabindex="0" role="region" aria-label="Évolution jour après jour">
+          <table class="stats-table" id="days">
+            <thead><tr><th>Jour</th><th>Nouveaux</th><th>Total</th></tr></thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+      </details>
     </section>
   </main>
   <script>
@@ -77,29 +176,30 @@
       const KEY = 'aval-stats-history';
       const fmt = n => n.toLocaleString('fr-FR');
       const $ = id => document.getElementById(id);
-      const kind = name => /\.(sha256|blockmap|yml)$/i.test(name) ? null
+      const kind = name => /\.(sha256|blockmap|yml|sig)$/i.test(name) ? null
         : /arm64\.dmg$/i.test(name) ? 'arm' : /x64\.dmg$/i.test(name) ? 'x64'
-        : /\.exe$/i.test(name) ? 'win' : /extension.*\.zip$/i.test(name) ? 'ext' : 'other';
+        : /\.(deb|AppImage|rpm)$/i.test(name) ? 'linux' : /\.exe$/i.test(name) ? 'win' : /extension.*\.zip$/i.test(name) ? 'ext' : 'other';
       const today = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD, local time
 
       function readHistory() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
 
       function render(releases) {
-        const sum = { win: 0, arm: 0, x64: 0, ext: 0, other: 0 };
+        const sum = { win: 0, arm: 0, x64: 0, linux: 0, ext: 0, other: 0 };
         const rows = releases.map(release => {
-          const own = { win: 0, arm: 0, x64: 0, ext: 0, other: 0 };
+          const own = { win: 0, arm: 0, x64: 0, linux: 0, ext: 0, other: 0 };
           for (const asset of release.assets) { const k = kind(asset.name); if (k) { own[k] += asset.download_count; sum[k] += asset.download_count; } }
-          const total = own.win + own.arm + own.x64 + own.ext + own.other;
+          const total = own.win + own.arm + own.x64 + own.linux + own.ext + own.other;
           const date = new Date(release.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
-          return `<tr><td><b>${release.tag_name}</b></td><td>${date}</td><td>${fmt(own.win)}</td><td>${fmt(own.arm + own.x64)}</td><td>${fmt(own.ext)}</td><td><b>${fmt(total)}</b></td></tr>`;
+          return `<tr><td><b>${release.tag_name}</b></td><td>${date}</td><td>${fmt(own.win)}</td><td>${fmt(own.arm + own.x64)}</td><td>${fmt(own.linux)}</td><td>${fmt(own.ext)}</td><td><b>${fmt(total)}</b></td></tr>`;
         });
-        const total = sum.win + sum.arm + sum.x64 + sum.ext + sum.other;
+        const total = sum.win + sum.arm + sum.x64 + sum.linux + sum.ext + sum.other;
         $('total').textContent = fmt(total);
         $('c-win').textContent = fmt(sum.win);
         $('c-arm').textContent = fmt(sum.arm);
         $('c-x64').textContent = fmt(sum.x64);
         $('c-ext').textContent = fmt(sum.ext);
-        $('rows').innerHTML = rows.join('') || '<tr><td colspan="6">Aucune version publiée.</td></tr>';
+        $('c-linux').textContent = fmt(sum.linux);
+        $('rows').innerHTML = rows.join('') || '<tr><td colspan="7">Aucune version publiée.</td></tr>';
 
         // Progress since the last visit, then today's figure replaces any earlier one of the same day.
         const history = readHistory();
@@ -135,6 +235,277 @@
 
       $('refresh').addEventListener('click', load);
       load();
+    })();
+  </script>
+  <script>
+    // Visits, read from the GoatCounter API with a key the owner pastes once. This page is public: the key lives in
+    // this browser only, never here. Names coming from the API are visitors' data: written with textContent.
+    (() => {
+      // Same name as VISITS.code in build.js.
+      const VISITS_CODE = 'aval';
+      const HOST = `https://${VISITS_CODE}.goatcounter.com`;
+      const KEY = 'aval-visits-key';
+      const SINCE = '2026-12-23';
+      // The lists of the content blockers hold goatcounter.com: Brave refuses it out of the box.
+      const BLOCKED = 'Ce navigateur bloque GoatCounter. Dans Brave : clique sur le lion, à droite de l\'adresse, et désactive les protections pour ce site. La page se recharge et tes statistiques s\'affichent. Avec un autre bloqueur, autorise ce site ; ou ouvre cette page dans Chrome.';
+      const $ = id => document.getElementById(id);
+      const fmt = n => n.toLocaleString('fr-FR');
+      const el = (tag, text, className) => { const node = document.createElement(tag); if (text != null) node.textContent = text; if (className) node.className = className; return node; };
+      const views = n => `${fmt(n)} page${n > 1 ? 's' : ''} vue${n > 1 ? 's' : ''}`;
+      const iso = date => date.toLocaleDateString('sv-SE');
+      const dayName = (day, options) => new Date(day + 'T12:00').toLocaleDateString('fr-FR', options);
+      const hourName = hour => `${hour} h – ${hour + 1} h`;
+      const sum = list => list.reduce((a, b) => a + b, 0);
+      let days = 7;
+      let run = 0;
+
+      const readKey = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
+      let key = readKey();
+
+      // GoatCounter takes 4 requests a second, and the browser's own permission request counts as one.
+      let turn = Promise.resolve();
+      let last = 0;
+      function ask(path, params) {
+        const next = turn.then(async () => {
+          for (let attempt = 0; ; attempt++) {
+            await new Promise(done => setTimeout(done, Math.max(0, last + 550 - Date.now())));
+            last = Date.now();
+            const response = await fetch(`${HOST}/api/v0/stats/${path}?${new URLSearchParams(params)}`, { headers: { Authorization: `Bearer ${key}` }, cache: 'no-store' })
+              .catch(() => { throw Object.assign(new Error(navigator.onLine ? BLOCKED : 'Pas de connexion à internet.'), { key: navigator.onLine }); });
+            if (response.status === 429 && attempt < 3) { await new Promise(done => setTimeout(done, 1200)); continue; }
+            if (response.status === 401 || response.status === 403) throw Object.assign(new Error(response.status === 401 ? 'GoatCounter ne reconnaît pas cette clé. Copie-la à nouveau, en entier.' : 'Cette clé n\'a pas le droit de lire les statistiques. Crées-en une avec « Read statistics » coché.'), { key: true });
+            if (!response.ok) throw new Error(`GoatCounter a répondu ${response.status}. Réessaie dans un instant.`);
+            return response.json();
+          }
+        });
+        turn = next.catch(() => {});
+        return next;
+      }
+
+      /** Columns with a readout on hover, touch and arrow keys, and the same figures in a table. */
+      function columns(box, items, unit) {
+        const top = Math.max(...items.map(item => item.value), 1);
+        const step = [1, 2, 5, 10, 20, 25, 50].flatMap(n => [n, n * 100, n * 10000]).sort((a, b) => a - b).find(n => n * 4 >= top) || Math.ceil(top / 4);
+        const max = step * Math.max(1, Math.ceil(top / step));
+        const chart = el('div', null, 'chart');
+        const plot = el('div', null, 'plot');
+        const axis = el('div', null, 'axis');
+        const tip = el('div', null, 'tip');
+        tip.hidden = true;
+        chart.tabIndex = 0;
+        chart.setAttribute('role', 'img');
+        const best = items.reduce((a, b) => (b.value > a.value ? b : a));
+        chart.setAttribute('aria-label', `${unit} : ${views(sum(items.map(item => item.value)))} au total${best.value ? `, maximum ${best.value} (${best.name})` : ''}. Flèches gauche et droite pour lire chaque valeur.`);
+        for (let value = max; value >= 0; value -= step) {
+          const tick = el('div', null, 'tick');
+          tick.style.bottom = `${value / max * 100}%`;
+          tick.append(el('i', fmt(value)));
+          plot.append(tick);
+        }
+        const every = Math.ceil(items.length / (box.clientWidth < 560 ? 5 : 12));
+        const slots = items.map((item, index) => {
+          const slot = el('div', null, 'slot');
+          if (item.value) { const bar = el('i'); bar.style.height = `${item.value / max * 100}%`; slot.append(bar); }
+          plot.append(slot);
+          const label = el('span');
+          if (index % every === 0) label.append(el('em', item.label));
+          axis.append(label);
+          return slot;
+        });
+        let active = -1;
+        const show = index => {
+          slots.forEach((slot, i) => slot.classList.toggle('on', i === index));
+          active = index;
+          tip.hidden = index < 0;
+          if (index < 0) return;
+          tip.replaceChildren(el('b', items[index].future ? 'À venir' : views(items[index].value)), el('span', items[index].name));
+          const center = plot.offsetLeft + slots[index].offsetLeft + slots[index].offsetWidth / 2;
+          const half = tip.offsetWidth / 2;
+          tip.style.left = `${Math.min(Math.max(center, half), chart.clientWidth - half)}px`;
+        };
+        const at = event => { const area = plot.getBoundingClientRect(); return Math.min(items.length - 1, Math.max(0, Math.floor((event.clientX - area.left) / area.width * items.length))); };
+        chart.addEventListener('pointermove', event => show(at(event)));
+        chart.addEventListener('pointerdown', event => show(at(event)));
+        chart.addEventListener('pointerleave', () => show(-1));
+        chart.addEventListener('blur', () => show(-1));
+        chart.addEventListener('keydown', event => {
+          const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+          if (event.key === 'Escape') show(-1);
+          if (!move) return;
+          event.preventDefault();
+          show(active < 0 ? (move > 0 ? 0 : items.length - 1) : Math.min(items.length - 1, Math.max(0, active + move)));
+        });
+        chart.append(plot, axis, tip);
+
+        const details = el('details');
+        const scroll = el('div', null, 'stats-scroll');
+        const table = el('table', null, 'stats-table');
+        const head = el('tr');
+        head.append(el('th', unit), el('th', 'Pages vues'));
+        const body = el('tbody');
+        for (const item of items) if (!item.future) { const row = el('tr'); row.append(el('td', item.name), el('td', fmt(item.value))); body.append(row); }
+        const thead = el('thead');
+        thead.append(head);
+        table.append(thead, body);
+        scroll.append(table);
+        details.append(el('summary', 'Voir les chiffres'), scroll);
+        box.replaceChildren(chart, details);
+      }
+
+      function bars(id, rows, total) {
+        const list = rows.filter(row => row.count > 0).sort((a, b) => b.count - a.count);
+        const shown = list.slice(0, 8);
+        const rest = sum(list.slice(8).map(row => row.count));
+        if (rest) shown.push({ name: 'Autres', count: rest });
+        $(id).replaceChildren(...(shown.length ? shown.map(row => {
+          const item = el('li');
+          const line = el('div');
+          const name = el('span', row.name);
+          if (row.tag) name.append(el('small', row.tag));
+          const value = el('b', fmt(row.count));
+          value.append(el('small', `${Math.round(row.count / total * 100)} %`));
+          line.append(name, value);
+          const track = el('u');
+          const fill = el('i');
+          fill.style.width = `${row.count / total * 100}%`;
+          track.append(fill);
+          item.append(line, track);
+          return item;
+        }) : [el('li', 'Rien sur cette période.', 'stats-note')]));
+      }
+
+      // French names of the pages: the sitemap ties each translation to its French page.
+      const PAGES = {
+        '/fr': 'Accueil', '/fr/telecharger-vod-twitch': 'Guide VOD Twitch', '/fr/enregistrer-live-twitch': 'Guide enregistrer un live', '/fr/alternative-idm': 'Alternative à IDM',
+        '/fr/telecharger-video-youtube': 'Guide YouTube', '/fr/telecharger-vod-kick': 'Guide Kick', '/fr/telecharger-video-tiktok-instagram-x': 'Guide TikTok, Instagram, X', '/fr/nouveautes': 'Nouveautés',
+      };
+      const LANGUAGES = { fr: 'français', de: 'allemand', es: 'espagnol', 'pt-br': 'portugais' };
+      const DOWNLOAD = ['/download', '/fr/telecharger', '/de/herunterladen', '/es/descargar', '/pt-br/baixar'];
+      const clean = path => path.replace(/[?#].*$/, '').replace(/\/+$/, '') || '/';
+      let french;
+      async function frenchPages() {
+        if (french) return french;
+        const map = new Map();
+        try {
+          const xml = new DOMParser().parseFromString(await (await fetch('sitemap.xml')).text(), 'text/xml');
+          for (const url of xml.getElementsByTagName('url')) {
+            const same = [...url.getElementsByTagName('*')].find(node => node.getAttribute('hreflang') === 'fr');
+            if (same) map.set(clean(new URL(url.getElementsByTagName('loc')[0].textContent).pathname), clean(new URL(same.getAttribute('href')).pathname));
+          }
+        } catch { /* the titles of the pages do instead */ }
+        return (french = map);
+      }
+      const pageName = (hit, map) => {
+        const path = clean(hit.path);
+        const name = DOWNLOAD.includes(path) ? 'Téléchargement' : PAGES[map.get(path)] || hit.title || hit.path;
+        return { name, tag: LANGUAGES[path.split('/')[1]] || 'anglais', count: hit.count };
+      };
+      const merge = rows => { const map = new Map(); for (const row of rows) map.set(row.name, (map.get(row.name) || 0) + row.count); return [...map].map(([name, count]) => ({ name, count })); };
+      const refName = row => (!row.name ? 'Accès direct ou inconnu' : /^(www\.)?avaldownloader\.com/.test(row.name) ? 'Une autre page du site' : row.name);
+      let regions;
+      try { regions = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch { /* the names of GoatCounter do instead */ }
+      const countryName = row => { try { return /^[A-Z]{2}$/.test(row.id) ? regions.of(row.id) : row.name || 'Inconnu'; } catch { return row.name || 'Inconnu'; } };
+      const SIZES = { phone: 'Téléphone', tablet: 'Tablette', desktop: 'Ordinateur', desktophd: 'Ordinateur, grand écran', unknown: 'Inconnue' };
+
+      async function load() {
+        if (!key) { $('setup').hidden = false; $('visits').hidden = true; return; }
+        const mine = ++run;
+        const stale = () => mine !== run;
+        $('visits-error').hidden = true;
+        $('visits').classList.add('loading');
+        try {
+          const now = new Date();
+          const today = iso(now);
+          const back = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() - n);
+          const time = date => date.toISOString().replace(/\.\d+Z$/, 'Z');
+          const range = { start: time(back(days - 1)), end: time(new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59)) };
+          const all = await ask('total', { start: time(back(2 * days - 1)), end: range.end });
+          if (stale()) return;
+          $('setup').hidden = true;
+          $('visits').hidden = false;
+
+          const byDay = new Map((all.stats || []).map(stat => [stat.day, stat.hourly]));
+          const hours = day => byDay.get(day) || Array(24).fill(0);
+          const list = Array.from({ length: days }, (_, i) => iso(back(days - 1 - i))).filter(day => day >= SINCE);
+          const total = sum(list.flatMap(hours));
+          // The same stretch before this one, stopped at the same hour.
+          const before = Array.from({ length: days }, (_, i) => iso(back(2 * days - 1 - i)));
+          const previous = sum(before.map((day, i) => sum(i === days - 1 ? hours(day).slice(0, now.getHours() + 1) : hours(day))));
+          $('v-total').textContent = fmt(total);
+          const change = Math.round((total - previous) / previous * 100);
+          $('v-delta').textContent = before[0] < SINCE ? 'Pas encore de période précédente complète à comparer' : !previous ? 'Aucune page vue sur la période précédente'
+            : `${change > 0 ? '+' : change < 0 ? '−' : ''}${fmt(Math.abs(change))} % par rapport ${days === 1 ? 'à hier' : `aux ${days} jours précédents`}, à la même heure`;
+
+          const perHour = Array.from({ length: 24 }, (_, hour) => sum(list.map(day => hours(day)[hour])));
+          const peak = perHour.indexOf(Math.max(...perHour));
+          $('v-hour').textContent = total ? hourName(peak) : '—';
+          $('v-hour-note').textContent = total ? `${views(perHour[peak])}, heure de Paris` : '';
+          const hourly = perHour.map((value, hour) => ({ value, label: `${hour} h`, name: hourName(hour), future: list.length === 1 && hour > now.getHours() }));
+          const single = list.length === 1;
+          $('c-time-title').textContent = single ? 'Pages vues aujourd\'hui, heure par heure' : 'Pages vues jour par jour';
+          $('hours-panel').hidden = single;
+          columns($('c-time'), single ? hourly : list.map(day => ({ value: sum(hours(day)), label: dayName(day, { day: 'numeric', month: 'short' }), name: dayName(day, { weekday: 'long', day: 'numeric', month: 'long' }) + (day === today ? ' (en cours)' : '') })), single ? 'Heure' : 'Jour');
+          if (!single) columns($('c-hours'), hourly, 'Heure');
+
+          const [pages, map] = await Promise.all([ask('hits', { ...range, limit: 100 }), frenchPages()]);
+          if (stale()) return;
+          const hits = (pages.hits || []).filter(hit => !hit.event);
+          $('v-download').textContent = fmt(sum(hits.filter(hit => DOWNLOAD.includes(clean(hit.path))).map(hit => hit.count)));
+          const share = rows => sum(rows.map(row => row.count)) || 1;
+          const rows = hits.map(hit => pageName(hit, map));
+          bars('l-pages', rows, share(rows));
+          for (const [path, id, name] of [['locations', 'l-countries', countryName], ['toprefs', 'l-refs', refName], ['sizes', 'l-sizes', row => SIZES[row.id] || row.name || 'Inconnue'], ['browsers', 'l-browsers', row => row.name || 'Inconnu'], ['systems', 'l-systems', row => row.name || 'Inconnu']]) {
+            const answer = await ask(path, { ...range, limit: 100 });
+            if (stale()) return;
+            const named = merge((answer.stats || []).map(row => ({ name: name(row), count: row.count })));
+            bars(id, named, share(named));
+            if (path === 'locations') {
+              const first = named.sort((a, b) => b.count - a.count)[0];
+              $('v-country').textContent = first && first.count ? first.name : '—';
+              $('v-country-note').textContent = first && first.count ? `${Math.round(first.count / share(named) * 100)} % des pages vues` : '';
+            }
+          }
+        } catch (error) {
+          if (stale()) return;
+          $('visits-error').textContent = error instanceof TypeError ? `Erreur de la page : ${error.message}` : error.message;
+          $('visits-error').hidden = false;
+          if (error.key) { $('setup').hidden = false; $('visits').hidden = true; }
+        } finally {
+          if (!stale()) $('visits').classList.remove('loading');
+        }
+      }
+
+      $('setup-link').href = `${HOST}/user/api`;
+      $('key-form').addEventListener('submit', event => {
+        event.preventDefault();
+        key = $('key').value.trim();
+        if (!/^[\w-]+$/.test(key)) { $('visits-error').textContent = 'Ce code ne ressemble pas à une clé GoatCounter.'; $('visits-error').hidden = false; key = ''; return; }
+        try { localStorage.setItem(KEY, key); } catch { /* storage closed: the key lasts until the page is closed */ }
+        $('key').value = '';
+        load();
+      });
+      $('forget').addEventListener('click', () => { run++; key = ''; try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ } load(); $('key').focus(); });
+      for (const button of document.querySelectorAll('[data-days]')) button.addEventListener('click', () => {
+        days = Number(button.dataset.days);
+        for (const other of document.querySelectorAll('[data-days]')) other.setAttribute('aria-pressed', String(other === button));
+        load();
+      });
+      $('refresh').addEventListener('click', load);
+      load();
+    })();
+  </script>
+  <script>
+    // The visit counter reads this key and stays silent when it is "t".
+    (() => {
+      const KEY = 'skipgc';
+      const buttons = document.querySelectorAll('[data-visits-off]');
+      const off = () => { try { return localStorage.getItem(KEY) === 't'; } catch { return false; } };
+      const show = () => buttons.forEach(button => { button.textContent = off() ? button.dataset.visitsOn : button.dataset.visitsOff; button.nextElementSibling.textContent = off() ? button.dataset.done : ''; });
+      buttons.forEach(button => {
+        button.hidden = false;
+        button.addEventListener('click', () => { try { if (off()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, 't'); } catch { /* storage closed: nothing to remember */ } show(); });
+      });
+      show();
     })();
   </script>
 </body>

@@ -8,6 +8,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { isVisitCounter } = require('./build.js');
 
 const BASE = 'https://avaldownloader.com/';
 /** Pages that are reached by the app, by a robot or by a shop link, and that no page of the site has to link to. */
@@ -194,9 +195,10 @@ function problems(root, pages = inventory(root)) {
 
     // Nothing is loaded from elsewhere: no tracker, no remote font, no remote script (see the privacy policy).
     for (const address of page.loads) if (/^(https?:)?\/\//.test(address) && !address.startsWith(BASE)) fail(page, `loads ${address} from another site`);
-    // Nor asked for by a script, written in the page or in a file of the site.
+    // Nor asked for by a script, written in the page or in a file of the site. One exception: the visit counter
+    // that privacy.html describes, recognised by its hash (check.js says on which pages it may be).
     const files = page.loads.filter(address => /\.js$/.test(address) && !/^(https?:)?\/\//.test(address)).map(address => path.join(root, path.dirname(page.file), address)).filter(file => fs.existsSync(file));
-    if (!ASKS_ELSEWHERE.has(page.file) && [...page.scripts, ...files.map(file => fs.readFileSync(file, 'utf8'))].some(code => REQUEST.test(code))) fail(page, 'a script of the page can send a request');
+    if (!ASKS_ELSEWHERE.has(page.file) && [...page.scripts, ...files.map(file => fs.readFileSync(file, 'utf8')).filter(code => !isVisitCounter(code))].some(code => REQUEST.test(code))) fail(page, 'a script of the page can send a request');
     if (/https?:\/\/(localhost|127\.0\.0\.1)|[?&]utm_/.test(page.canonical + Object.values(page.alternates).join(' ') + page.links.map(link => link.href).join(' '))) fail(page, 'holds a local or a campaign address');
 
     for (const text of page.data) {
