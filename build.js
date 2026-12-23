@@ -65,7 +65,7 @@ const X_PROFILE = 'https://x.com/avaldownloader';
 // another site, it only sends the count. check.js compares the copy with the hash GoatCounter publishes.
 // privacy.html (section 9) and the FAQ of the home pages say what it does: change them together.
 const VISITS = {
-  code: '',
+  code: 'aval',
   script: 'assets/goatcounter.js',
   sha384: 'atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ',
   // The calculator says that nothing is sent: it is not counted.
