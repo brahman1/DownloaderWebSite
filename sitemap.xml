@@ -316,6 +316,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/tiktok-instagram-x-video-downloader/"/>
   </url>
   <url>
+    <loc>https://avaldownloader.com/stream-recording-size-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+  </url>
+  <url>
+    <loc>https://avaldownloader.com/fr/calculer-taille-enregistrement-live/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+  </url>
+  <url>
     <loc>https://avaldownloader.com/changelog/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/changelog/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/nouveautes/"/>

@@ -25,7 +25,7 @@
     "downloadLink": "Descargar",
     "changelog": "Novedades",
     "privacy": "Privacidad",
-    "footerPlatforms": "Windows 10 y 11 · macOS 12 o posterior · Linux (64 bits)",
+    "footerPlatforms": "Windows 10 y 11 · macOS 12 o posterior · Linux (x86-64)",
     "footerLegal": "Descarga solo aquello que tengas derecho a descargar: tus propios vídeos, contenido libre o contenido cuyo autor lo permita.",
     "trademarks": "Twitch, Kick, YouTube e Internet Download Manager son marcas de sus respectivos propietarios. Aval no tiene ninguna afiliación con ellos.",
     "fullShot": "Ver la captura completa",
@@ -54,7 +54,7 @@
     }
   },
   "home": {
-    "title": "Aval: gestor de descargas de vídeos, directos y torrents",
+    "title": "Aval: gestor de descargas y grabador de directos",
     "description": "Aval es un gestor de descargas para Windows, Mac y Linux: vídeos y directos de más de 1000 sitios, archivos con 16 conexiones, torrents y grabación de canales.",
     "ogDescription": "Vídeos, directos, archivos y torrents en un solo gestor de descargas para Windows, Mac y Linux.",
     "eyebrow": "Gestor de descargas para Windows, macOS y Linux",
@@ -93,7 +93,7 @@
     },
     "features": {
       "h2": "Cómo funciona",
-      "watch": { "tag": "Canales vigilados", "h3": "Del directo que empieza al archivo grabado", "p": "Añade un canal y marca «Record its lives». Aval comprueba la lista en segundo plano, hasta una vez por minuto, y empieza a grabar cuando ve el canal en directo.", "points": ["Tu ordenador tiene que seguir encendido y conectado, con Aval en marcha. La ventana puede estar cerrada.", "La grabación empieza en la comprobación que sigue al inicio del directo: pueden faltar los primeros segundos.", "Si el directo o tu conexión se corta, Aval se reconecta y une las partes. Lo emitido durante el corte puede faltar."], "link": "Guía completa: grabar un directo" },
+      "watch": { "tag": "Canales vigilados", "h3": "Del directo que empieza al archivo grabado", "p": "Añade un canal y marca «Record its lives». Aval comprueba la lista en segundo plano, si quieres cada 30 segundos, y empieza a grabar cuando ve el canal en directo.", "points": ["Tu ordenador tiene que seguir encendido y conectado, con Aval en marcha. La ventana puede estar cerrada.", "La grabación empieza en la comprobación que sigue al inicio del directo: pueden faltar los primeros segundos.", "Si el directo o tu conexión se corta, Aval se reconecta y une las partes. Lo emitido durante el corte puede faltar."], "link": "Guía completa: grabar un directo" },
       "resume": { "tag": "Archivos y torrents", "h3": "Un archivo grande, 16 conexiones y reanudación", "p": "Aval reparte un archivo en hasta 16 conexiones y muestra cómo se llena cada parte. Tras un corte o un reinicio, la descarga se reanuda donde se detuvo cuando el servidor lo permite.", "points": ["Las 16 conexiones son por archivo. El número de descargas simultáneas es otro ajuste: 2 en la versión gratuita y hasta 10 con Aval Pro.", "Los enlaces magnet y los archivos .torrent y .metalink van a la misma lista, y eliges qué archivos conservar.", "La velocidad depende siempre del servidor y de tu conexión."] },
       "moreTitle": "Y además",
       "items": [
@@ -123,11 +123,11 @@
       "macSub": "macOS 12 o posterior",
       "macArm": "Apple Silicon (M1 o posterior)",
       "macIntel": "Mac con Intel",
-      "macTrust": "Imágenes de disco firmadas y notarizadas por Apple.",
+      "macTrust": "Imágenes de disco firmadas por el desarrollador (Developer ID) y después notarizadas por Apple.",
       "macHelp": "¿No lo sabes? Menú Apple > Acerca de este Mac: «Chip Apple M…» es Apple Silicon, «Procesador Intel» es Intel.",
       "macInstall": "Instalar en Mac",
       "linux": "Linux",
-      "linuxSub": "64 bits: Ubuntu, Debian, Mint, Fedora, Arch…",
+      "linuxSub": "x86-64, Intel/AMD: Ubuntu, Debian, Mint, Fedora, Arch…",
       "linuxAppImage": "AppImage (todas las distribuciones)",
       "linuxDeb": ".deb (Ubuntu, Debian, Mint)",
       "linuxHelp": "El AppImage funciona en cualquier distribución y se actualiza solo. El .deb instala Aval en el menú de aplicaciones.",
@@ -165,9 +165,9 @@
       "h2": "14 días de Pro y, después, Aval sigue siendo gratis",
       "intro": "Durante 14 días, todo está desbloqueado. Después, Aval sigue funcionando sin cuenta y sin límite de tiempo, con los límites de abajo. Con Pro puedes vigilar más canales y lanzar más descargas a la vez.",
       "trial": { "when": "Primero", "name": "14 días", "p": "Todo Aval Pro, sin crear ninguna cuenta." },
-      "free": { "when": "Después, sin hacer nada", "name": "Gratis", "term": "Sin límite de tiempo, sin cuenta", "points": ["Vídeos hasta 1080p", "2 descargas a la vez", "1 canal vigilado, 1 directo grabado a la vez", "Archivos con 16 conexiones, torrents, extensión"], "cta": "Descargar gratis", "ctaNote": "Pro durante 14 días y, después, gratis sin límite de tiempo." },
-      "pro": { "when": "O con una licencia", "name": "Aval Pro", "yearTerm": "por 1 año, sin renovación automática", "lifeTerm": "de por vida", "seats": "Una licencia para 2 ordenadores", "points": ["Calidad original: 4K y superior cuando la fuente la tiene", "Hasta 10 descargas a la vez", "Hasta 50 canales vigilados, directos grabados a la vez sin límite", "Añadir por lotes, capturador de sitios, franja horaria, salida «Ready for Twitch»"], "cta": "Conseguir Aval Pro", "ctaNote": "Abre la página de Aval Pro en Gumroad, donde eliges 1 año o de por vida. La clave de licencia llega tras la compra: pégala en Aval, en la ventana «Licence» (licencia)." },
-      "explain": { "h3": "Canal vigilado o directo grabado: la diferencia", "p": "Un canal vigilado es un canal que Aval comprueba por ti y graba en cuanto lo ve en directo. Un directo grabado es una grabación en curso. Ejemplo: en la versión gratuita, Aval vigila un canal y graba un directo a la vez; con Aval Pro puede vigilar 50 canales y grabar varios en el mismo momento." },
+      "free": { "when": "Después, sin hacer nada", "name": "Gratis", "term": "Sin límite de tiempo, sin cuenta", "points": ["Vídeos hasta 1080p", "2 descargas a la vez", "1 canal grabado automáticamente, 1 directo a la vez", "Archivos con 16 conexiones, torrents, extensión"], "cta": "Descargar gratis", "ctaNote": "Pro durante 14 días y, después, gratis sin límite de tiempo." },
+      "pro": { "when": "O con una licencia", "name": "Aval Pro", "yearTerm": "por 1 año, sin renovación automática", "lifeTerm": "de por vida", "seats": "Una licencia para 2 ordenadores", "points": ["Calidad original: 4K y superior cuando la fuente la tiene", "Hasta 10 descargas a la vez", "Hasta 50 canales grabados automáticamente, hasta 10 directos a la vez", "Añadir por lotes, capturador de sitios, franja horaria, salida «Ready for Twitch»"], "cta": "Conseguir Aval Pro", "ctaNote": "Abre la página de Aval Pro en Gumroad, donde eliges 1 año o de por vida. La clave de licencia llega tras la compra: pégala en Aval, en la ventana «Licence» (licencia)." },
+      "explain": { "h3": "Canal grabado automáticamente o directo en grabación: la diferencia", "p": "El número de canales cuenta los que tienen marcada la casilla «Record its lives»: Aval los comprueba y graba cuando los ve en directo. El número de directos cuenta las grabaciones en curso en el mismo momento, y cada una ocupa una de las descargas simultáneas. Ejemplo: la versión gratuita está pensada para un canal y un directo a la vez; Aval Pro, para 50 canales, de los que se pueden grabar hasta 10 en el mismo momento." },
       "compareTitle": "Gratis y Aval Pro, línea por línea",
       "head": ["", "Gratis", "Aval Pro"],
       "groups": [
@@ -176,8 +176,8 @@
           "rows": [
             ["Calidad de vídeo", "Hasta 1080p", "Calidad original, 4K y superior"],
             ["Descargas simultáneas", "2", "Hasta 10"],
-            ["Directos grabados a la vez", "1", "Sin límite"],
-            ["Canales vigilados y grabados automáticamente", "1", "Hasta 50"]
+            ["Directos grabados a la vez", "1", "Hasta 10, cuentan como descargas"],
+            ["Canales con grabación automática activada", "1", "Hasta 50"]
           ]
         },
         {
@@ -209,7 +209,7 @@
         { "q": "¿Con qué sitios funciona?", "a": "Páginas de vídeo de más de 1000 sitios (YouTube, Twitch, Kick, TikTok, X, Instagram, Facebook, Reddit y muchos más), cualquier enlace directo a un archivo y torrents. Los sitios cambian a menudo: Aval actualiza por sí solo su motor de vídeo para adaptarse." },
         { "q": "¿Tengo que instalar algo más?", "a": "No. yt-dlp, aria2 y FFmpeg, las herramientas en las que se apoya Aval, vienen incluidas en el instalador." },
         { "q": "¿En qué idiomas está la aplicación?", "a": "La interfaz está disponible en inglés y francés. El idioma se elige en los ajustes." },
-        { "q": "¿Hay versión para Mac o Linux?", "a": "Sí. En Mac, Aval funciona en macOS 12 o posterior, en Mac con Apple Silicon e Intel, con su extensión de Safari incluida. En Linux (64 bits) está como AppImage para todas las distribuciones y como .deb para Ubuntu, Debian y Mint." },
+        { "q": "¿Hay versión para Mac o Linux?", "a": "Sí. En Mac, Aval funciona en macOS 12 o posterior, en Mac con Apple Silicon e Intel, con su extensión de Safari incluida. En Linux (x86-64, Intel/AMD) está como AppImage para todas las distribuciones y como .deb para Ubuntu, Debian y Mint." },
         { "q": "¿Qué pasa con mis datos?", "a": "Las descargas, el historial y las cookies se quedan en tu equipo. La aplicación solo se conecta para descargar, para comprobar tu licencia y para buscar actualizaciones. Este sitio web no usa cookies ni rastreadores." },
         { "q": "¿Puedo descargar cualquier cosa?", "a": "No. Descarga solo aquello que tengas derecho a descargar: tus propios vídeos, contenido libre o contenido cuyo autor lo permita. Aval no elude las protecciones DRM. Respeta las condiciones de cada sitio y la legislación sobre derechos de autor." },
         { "q": "¿Aval es seguro?", "a": "Aval no contiene publicidad, rastreadores ni software añadido. El SHA-256 de cada instalador se publica en la página «Novedades», para que puedas comprobar que el archivo es el oficial. Las imágenes de disco para Mac están notarizadas por Apple. El instalador de Windows no está firmado con un certificado, por eso SmartScreen puede mostrar un aviso la primera vez." },
@@ -225,29 +225,31 @@
   "pages": {
     "twitch": {
       "slug": "descargar-vod-twitch",
-      "title": "Descargar VOD de Twitch en Windows | Aval",
+      "title": "Descargar VOD de Twitch en Windows, Mac y Linux | Aval",
       "description": "Descarga vídeos de Twitch en tu PC: VOD, momentos destacados y clips, incluidos los VOD solo para suscriptores con tu cuenta. Para Windows, Mac y Linux.",
       "breadcrumb": "Descargar VOD de Twitch",
       "cardTitle": "Descargar VOD de Twitch",
       "h1": "Descargar VOD, momentos destacados y clips de Twitch",
-      "lead": "Twitch elimina las emisiones anteriores al cabo de 7 a 60 días, según el canal. Aval las guarda en tu PC en unos pocos clics, con la calidad que elijas.",
+      "lead": "Twitch elimina las emisiones anteriores al cabo de 7, 14 o 60 días, según el canal. Aval las guarda en tu ordenador en unos pocos clics, con la calidad que elijas.",
       "stepsTitle": "Cómo descargar un VOD de Twitch",
       "steps": [
         { "t": "Copia el enlace del VOD", "d": "En Twitch, abre el vídeo, el momento destacado o el clip y copia su dirección." },
-        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V en cualquier parte de la ventana. Aval comprueba el enlace y muestra el título, la duración y las calidades disponibles." },
+        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V (⌘V en Mac) en cualquier parte de la ventana. Aval comprueba el enlace y muestra el título, la duración y las calidades disponibles." },
         { "t": "Elige la calidad y descarga", "d": "El archivo llega a tu carpeta. Los VOD largos se pueden pausar y reanudar." }
       ],
       "next": { "h2": "¿El VOD ya está publicado o el directo aún no ha empezado?", "vod": { "t": "El VOD ya existe", "d": "Copia su enlace y sigue los tres pasos de esta página." }, "live": { "t": "El directo todavía no se ha emitido", "d": "Añade el canal a tus canales vigilados: Aval lo grabará mientras se emite, sin esperar al VOD." }, "link": "Grabar directos automáticamente" },
       "sections": [
+        { "h2": "¿VOD, momento destacado, clip o próximo directo?", "p": [], "list": ["Un VOD, o emisión anterior, es la grabación de un directo entero. Twitch lo elimina al cabo de un tiempo.", "Un momento destacado es una parte que el streamer decidió conservar. No caduca, pero los momentos destacados y los vídeos subidos de un canal comparten 100 horas.", "Un clip es un momento corto. Tiene su propia página y su propio enlace.", "Un directo que aún no ha tenido lugar no se puede descargar: [grábalo automáticamente](page:live)."] },
+        { "h2": "Cuánto tiempo guarda Twitch un VOD", "p": ["60 días para los socios y los usuarios de Prime o Turbo, 14 días para los afiliados y 7 días para los demás. Además, el streamer debe haber activado el almacenamiento de sus emisiones anteriores. Fuente: [ayuda de Twitch](https://help.twitch.tv/s/article/video-on-demand?language=es), consultada en diciembre de 2026.", "Las versiones 2K y vertical de un VOD desaparecen a los 7 días en cualquier canal. Solo la versión 1080p u horizontal dura más: no esperes si quieres la mejor calidad.", "Un VOD caducado o eliminado no se puede recuperar, ni con Aval ni en Twitch."], "list": [] },
         { "h2": "VOD solo para suscriptores, con tu propia cuenta", "p": ["Algunos canales reservan sus VOD a los suscriptores. Si estás suscrito, inicia sesión en Twitch una sola vez dentro de Aval, en la propia página de Twitch. Aval nunca ve tu contraseña y la sesión se queda en tu PC."], "list": [] },
-        { "h2": "Listo para volver a emitir", "p": ["¿Vuelves a emitir tus propios VOD? El formato «Ready for Twitch» (listo para Twitch) te da vídeo H.264 hasta 1080p60 y audio AAC a 48 kHz, sin recodificar la imagen. Después, Aval comprueba el archivo de principio a fin y te dice si está listo o qué falla."], "list": [] },
-        { "h2": "Quédate solo con la parte buena", "p": ["¿Un VOD de seis horas para un momento de diez minutos? El cortador integrado extrae un fragmento en unos segundos, sin recodificar."], "list": [] },
-        { "h2": "También Kick y YouTube", "p": ["Los mismos pasos sirven para los VOD y clips de Kick, las repeticiones de directos de YouTube y los vídeos de más de 1000 sitios más."], "list": [] }
+        { "h2": "Tu propio canal: Twitch también ofrece una descarga", "p": ["Tus emisiones anteriores están en el Estudio de vídeo de tu Panel de control del creador de Twitch, donde puedes descargarlas. Aval te sirve para elegir la calidad, reanudar un archivo largo tras un corte, conservar solo un fragmento o reunir las repeticiones de Kick y YouTube en la misma cola."], "list": [] },
+        { "h2": "Quédate solo con la parte buena", "p": ["¿Un VOD de seis horas para un momento de diez minutos? La herramienta de recorte integrada extrae un fragmento en unos segundos, sin recodificar."], "list": [] },
+        { "h2": "Listo para volver a emitir", "p": ["¿Vuelves a emitir tus propios VOD? El formato «Ready for Twitch» (listo para Twitch) te da vídeo H.264 hasta 1080p60 y audio AAC a 48 kHz, sin recodificar la imagen. Después, Aval comprueba el archivo de principio a fin y te dice si está listo o qué falla."], "list": [] }
       ],
-      "limits": { "h2": "Conviene saberlo antes de empezar", "items": ["Twitch elimina las emisiones anteriores al cabo de 7 a 60 días, según el canal: un VOD que ya se ha eliminado no se puede descargar.", "Los VOD solo para suscriptores requieren tu propia suscripción y tu propia cuenta.", "Descarga solo tus propias emisiones o aquellas cuyo autor lo permita."] },
+      "limits": { "h2": "Conviene saberlo antes de empezar", "items": ["Twitch elimina las emisiones anteriores al cabo de 7, 14 o 60 días, según el canal: un VOD que ya se ha eliminado no se puede descargar.", "Los VOD solo para suscriptores requieren tu propia suscripción y tu propia cuenta.", "Descarga solo tus propias emisiones o aquellas cuyo autor lo permita."] },
       "faqTitle": "Preguntas sobre los VOD de Twitch",
       "faq": [
-        { "q": "¿Puedo descargar un VOD en calidad original?", "a": "Sí, hasta 1080p a 60 fotogramas por segundo, también en la versión gratuita." },
+        { "q": "¿Puedo descargar un VOD en calidad original?", "a": "Sí, mientras Twitch la siga ofreciendo para ese VOD. La versión gratuita llega hasta 1080p, también a 60 fotogramas por segundo. Por encima hace falta Aval Pro." },
         { "q": "¿Puedo descargar varios VOD a la vez?", "a": "Sí, con la función de añadir por lotes de Aval Pro: pega una lista de enlaces, esperan en la cola y se descargan uno tras otro, o varios a la vez." },
         { "q": "¿Puedo descargar el VOD de otra persona?", "a": "Solo si tienes derecho a hacerlo: tus propias emisiones o aquellas cuyo autor lo permita. Respeta las condiciones de Twitch y la legislación sobre derechos de autor." }
       ],
@@ -255,30 +257,32 @@
     },
     "live": {
       "slug": "grabar-directos",
-      "title": "Grabar directos de Twitch, Kick y YouTube | Aval",
+      "title": "Grabar automáticamente directos de Twitch y Kick | Aval",
       "description": "Aval vigila tus canales de Twitch, Kick y YouTube y empieza a grabar cuando arranca un directo, aunque no estés delante. Para Windows, Mac y Linux.",
       "breadcrumb": "Grabar directos",
       "cardTitle": "Grabar directos automáticamente",
       "h1": "Graba streams en directo automáticamente, aunque no estés",
-      "lead": "Añade los canales que sigues. Aval los comprueba en segundo plano y empieza a grabar en cuanto uno de ellos inicia un directo en Twitch, Kick o YouTube.",
+      "lead": "Añade los canales que sigues. Aval los comprueba en segundo plano y empieza a grabar cuando ve a uno de ellos en directo en Twitch, Kick o YouTube.",
       "stepsTitle": "Cómo grabar los directos de un canal",
       "steps": [
-        { "t": "Añade el canal", "d": "Pega el enlace del canal o importa de una vez los canales que sigues en Twitch." },
-        { "t": "Marca «Record its lives»", "d": "Elige también cada cuánto comprueba Aval, hasta una vez por minuto." },
-        { "t": "Deja Aval en marcha", "d": "Cierra la ventana si quieres: Aval se queda junto al reloj y graba cuando empieza un directo." },
-        { "t": "Encuentra la grabación", "d": "El directo aparece en la cola, como una descarga. Cuando termina, abre el archivo o su carpeta desde su línea." }
+        { "t": "Añade el canal", "d": "En «Channels», pega el enlace del canal o importa de una vez los canales que sigues en Twitch." },
+        { "t": "Marca «Record its lives»", "d": "Elige después cada cuánto comprueba Aval: desde cada 30 segundos hasta cada 10 minutos." },
+        { "t": "Deja Aval en marcha y el ordenador despierto", "d": "Puedes cerrar la ventana: Aval se queda junto al reloj, o en la barra de menús en un Mac. Desactiva la suspensión automática: un ordenador suspendido no graba nada." },
+        { "t": "Comprueba y encuentra el archivo", "d": "Mientras graba, el canal muestra «Recording» y el directo está en la cola. Cuando termina, abre el archivo o su carpeta desde su línea." }
       ],
       "sections": [
         { "h2": "Una grabación que resiste los cortes", "p": ["Los streams se cortan, y las conexiones domésticas también. Aval se reconecta solo y une las partes en un único archivo cuando termina el directo."], "list": [] },
-        { "h2": "Funciona cuando no estás", "p": ["Aval puede iniciarse con Windows, se queda en el área de notificación y muestra su progreso en la barra de tareas. Tu PC solo tiene que estar encendido y conectado."], "list": [] },
-        { "h2": "Varios canales, varios sitios", "p": ["Sigue canales de Twitch, Kick y YouTube en la misma lista. Cada uno indica si está en directo y si se está grabando."], "list": [] },
-        { "h2": "Después, corta y conserva lo que importa", "p": ["Cuando el directo termina, el cortador integrado extrae los fragmentos que quieras sin recodificar."], "list": [] }
+        { "h2": "Funciona cuando no estás", "p": ["Aval puede iniciarse con el ordenador, se queda junto al reloj o en la barra de menús y muestra ahí su progreso. El ordenador solo tiene que estar encendido, despierto y conectado."], "list": [] },
+        { "h2": "Vigilar un canal no es grabarlo", "p": ["Aval comprueba los canales de tu lista, en Twitch, Kick y YouTube. Una grabación solo funciona mientras el canal está en directo, y solo si «Record its lives» está marcado. La versión gratuita graba automáticamente un canal, un directo a la vez. Aval Pro está pensado para hasta 50 canales y graba hasta 10 directos a la vez.", "Cada grabación ocupa una de las descargas simultáneas. De forma predeterminada, Aval permite 3 con Pro: aumenta ese número en los ajustes, hasta 10, si tus canales suelen coincidir en directo."], "list": [] },
+        { "h2": "Un ejemplo", "p": ["Aval comprueba cada minuto y el canal empieza su directo a las 20:00. La grabación empieza en la siguiente comprobación, hacia las 20:01. Con una comprobación cada 10 minutos, podría no empezar hasta las 20:10. Cuando termina el directo, termina la grabación y el archivo está en tu carpeta."], "list": [] },
+        { "h2": "El directo ya ha empezado, o ya ha terminado", "p": ["Ya en marcha: Aval graba desde el momento en que ve el canal en directo, no desde el principio de la emisión.", "Ya terminado: si el canal publica sus repeticiones, sigue la guía de [VOD de Twitch](page:twitch) o de [VOD de Kick](page:kick)."], "list": [] },
+        { "h2": "Prevé el espacio en disco y conserva lo que importa", "p": ["A 6 Mbit/s, cuatro horas ocupan 10,8 GB, es decir, 2,7 GB por hora. Deja espacio de más para el final: Aval puede reescribir la grabación en MP4.", "Cuando el directo termina, la herramienta de recorte integrada extrae los fragmentos que quieras sin recodificar."], "list": [] }
       ],
-      "limits": { "h2": "Lo que hace falta para que funcione", "items": ["El ordenador tiene que estar encendido, conectado y sin suspender, con Aval en marcha. La ventana puede estar cerrada.", "Aval comprueba los canales a intervalos regulares: la grabación empieza en la comprobación que sigue al inicio del directo, no necesariamente en su primer segundo.", "Tras un corte del directo o de tu conexión, Aval se reconecta y une las partes. Lo emitido durante el corte puede faltar.", "Graba solo tus propios directos o aquellos cuyo autor lo permita."] },
+      "limits": { "h2": "Lo que hace falta para que funcione", "items": ["El ordenador tiene que estar encendido, conectado y sin suspender, con Aval en marcha. La ventana puede estar cerrada.", "Aval comprueba los canales a intervalos regulares: la grabación empieza en la comprobación que sigue al inicio del directo, no necesariamente en su primer segundo.", "Tras un corte del directo o de tu conexión, Aval se reconecta y une las partes. Lo emitido durante el corte puede faltar.", "Los canales se graban hasta en 1080p, en ambas versiones.", "Graba solo tus propios directos o aquellos cuyo autor lo permita."] },
       "faqTitle": "Preguntas sobre la grabación de directos",
       "faq": [
         { "q": "¿Mi equipo tiene que estar encendido?", "a": "Sí. La grabación se hace en tu PC, así que debe estar encendido, conectado y sin suspender. La ventana de Aval puede estar cerrada." },
-        { "q": "¿Puede Aval grabar varios directos al mismo tiempo?", "a": "Con Aval Pro, sí: cada grabación cuenta como una de las descargas simultáneas, hasta 10. La versión gratuita graba un directo a la vez." },
+        { "q": "¿Puede Aval grabar varios directos al mismo tiempo?", "a": "Con Aval Pro, sí, hasta 10: cada grabación ocupa una de las descargas simultáneas. De forma predeterminada, Aval permite 3; puedes subir a 10 en los ajustes. La versión gratuita graba un directo a la vez." },
         { "q": "¿Puedo grabar directos solo para suscriptores?", "a": "Sí, si estás suscrito: inicia sesión en el sitio una sola vez dentro de Aval, con tu propia cuenta." },
         { "q": "¿Puedo grabar cualquier canal?", "a": "Graba solo aquello que tengas derecho a conservar: tus propios directos o aquellos cuyo autor lo permita." }
       ],
@@ -286,11 +290,11 @@
     },
     "idm": {
       "slug": "alternativa-idm",
-      "title": "Alternativa a IDM: archivos, vídeos y torrents | Aval",
+      "title": "Alternativa a IDM para Mac, Linux y Windows | Aval",
       "description": "¿Buscas una alternativa a Internet Download Manager? Aval descarga archivos con 16 conexiones y añade torrents, sitios de vídeo y grabación de directos.",
       "breadcrumb": "Alternativa a IDM",
       "cardTitle": "Una alternativa a IDM",
-      "h1": "Una alternativa a Internet Download Manager que también gestiona directos y torrents",
+      "h1": "Una alternativa a Internet Download Manager para Mac, Linux y Windows",
       "lead": "Aval descarga archivos con varias conexiones, como un gestor de descargas clásico, y añade lo que normalmente exige otros programas: torrents, sitios de vídeo y grabación automática de canales en directo.",
       "stepsTitle": "Cómo descargar un archivo grande con Aval",
       "steps": [
@@ -299,8 +303,11 @@
         { "t": "Se reanuda tras un corte", "d": "Conexión perdida, PC reiniciado: la descarga continúa donde se detuvo, cuando el servidor lo permite." }
       ],
       "sections": [
-        { "h2": "Donde Aval va más lejos", "p": [], "list": ["Torrents, enlaces magnet y Metalink en la misma lista que tus archivos", "Páginas de vídeo de más de 1000 sitios: pega el enlace de la página y elige la calidad", "Canales vigilados en segundo plano, directos grabados en cuanto empiezan", "Un cortador de vídeo y un formato de salida «Ready for Twitch» (listo para Twitch)"] },
+        { "h2": "En un Mac", "p": ["El sitio de IDM solo menciona Windows. Aval se ofrece como imagen de disco firmada por su desarrollador (Developer ID) y después notarizada por Apple, para Mac con Apple Silicon e Intel, a partir de macOS 12. Abre la imagen y arrastra Aval a Aplicaciones: la extensión de Safari va incluida."], "list": [] },
+        { "h2": "En Linux", "p": ["Dos paquetes para ordenadores x86-64 (Intel o AMD): un AppImage, sin nada que instalar y que se actualiza solo, o un .deb para Debian, Ubuntu y Mint."], "list": [] },
+        { "h2": "Donde Aval va más lejos", "p": [], "list": ["Torrents, enlaces magnet y Metalink en la misma lista que tus archivos", "Páginas de vídeo de más de 1000 sitios: pega el enlace de la página y elige la calidad", "Canales comprobados en segundo plano, directos grabados en cuanto Aval los ve", "Un cortador de vídeo y un formato de salida «Ready for Twitch» (listo para Twitch)"] },
         { "h2": "Donde IDM lleva ventaja", "p": ["Para ser justos: Internet Download Manager usa hasta 32 conexiones por descarga, mientras que Aval usa hasta 16, y su integración con el navegador tiene más de veinte años de recorrido. Si solo descargas archivos desde el navegador, sigue siendo una opción sólida."], "list": [] },
+        { "h2": "16 conexiones y 10 descargas son dos cosas distintas", "p": ["Las conexiones se cuentan por archivo: hasta 16 traen las partes de un mismo archivo, si el servidor las acepta. Las descargas simultáneas son los archivos que avanzan a la vez: 2 en la versión gratuita, hasta 10 con Aval Pro.", "Más conexiones no siempre es más rápido: el servidor y tu línea marcan el ritmo."], "list": [] },
         { "h2": "Lo que ya conoces está aquí", "p": [], "list": ["Una cola que puedes reordenar, con un límite de descargas simultáneas", "Un programador, con suspensión o apagado cuando todo termina", "Categorías automáticas, cada una con su carpeta", "Un límite de velocidad global y verificación SHA-256"] }
       ],
       "limits": { "h2": "¿Cuál elegir?", "items": ["Usas Mac o Linux, o cambias de un sistema a otro: Aval funciona en los tres; IDM, en Windows.", "Solo descargas archivos desde tu navegador, en Windows: IDM, con sus 32 conexiones y su integración veterana, sigue siendo una buena opción.", "También quieres vídeos, torrents o grabación de directos en la misma cola: para eso está hecho Aval."] },
@@ -311,13 +318,13 @@
           ["Sistemas", "Windows, macOS, Linux", "Windows"],
           ["Conexiones por archivo", "Hasta 16", "Hasta 32"],
           ["Reanudación tras un corte", "Sí, si el servidor lo permite", "Sí, si el servidor lo permite"],
-          ["Torrents y enlaces magnet", "Sí", "No"],
+          ["Torrents y enlaces magnet", "Sí", "No figura en su lista de funciones"],
           ["Sitios de vídeo", "Pega el enlace de la página, más de 1000 sitios", "Mediante la integración con el navegador"],
-          ["Grabación automática de canales en directo", "Sí", "No"],
+          ["Grabación automática de canales en directo", "Sí", "No figura en su lista de funciones"],
           ["Cola y programador", "Sí", "Sí"],
           ["Prueba gratuita", "14 días, luego gratis con límites", "30 días"]
         ],
-        "note": "Comparación basada en las listas públicas de funciones, comprobadas en diciembre de 2026."
+        "note": "Según la [lista de funciones](https://www.internetdownloadmanager.com/features2.html) y las [notas de versión](https://www.internetdownloadmanager.com/news.html) de IDM, consultadas en diciembre de 2026."
       },
       "faqTitle": "Preguntas sobre el cambio",
       "faq": [
@@ -329,16 +336,16 @@
     },
     "youtube": {
       "slug": "descargar-video-youtube",
-      "title": "Descargar vídeos de YouTube en tu PC con Windows | Aval",
+      "title": "Descargar vídeos de YouTube: Windows, Mac y Linux | Aval",
       "description": "Descarga vídeos, Shorts y directos de YouTube en tu PC con la calidad que elijas, o solo el audio. Vídeos para miembros con tu cuenta. Windows, Mac y Linux.",
       "breadcrumb": "Descargar vídeos de YouTube",
       "cardTitle": "Descargar vídeos de YouTube",
-      "h1": "Descargar vídeos, Shorts y directos de YouTube en tu PC",
-      "lead": "Pega el enlace de un vídeo. Aval muestra su título, su duración y sus calidades, y lo guarda en tu PC, como vídeo o solo como audio.",
+      "h1": "Descargar vídeos, Shorts y directos de YouTube en tu ordenador",
+      "lead": "Aval es un programa que se instala, no un conversor en línea. Pega el enlace de un vídeo: muestra su título, su duración y sus calidades, y lo guarda en tu ordenador, como vídeo o solo como audio.",
       "stepsTitle": "Cómo descargar un vídeo de YouTube",
       "steps": [
         { "t": "Copia el enlace del vídeo", "d": "Desde la barra de direcciones o con el botón Compartir debajo del vídeo." },
-        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V en cualquier parte de la ventana. Aval comprueba el enlace y muestra las calidades disponibles." },
+        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V (⌘V en Mac) en cualquier parte de la ventana. Aval comprueba el enlace y muestra las calidades disponibles." },
         { "t": "Elige y descarga", "d": "Elige una calidad o solo audio. El archivo llega a tu carpeta, y un vídeo largo se puede pausar y reanudar." }
       ],
       "sections": [
@@ -358,29 +365,30 @@
     },
     "kick": {
       "slug": "descargar-vod-kick",
-      "title": "Descargar VOD y clips de Kick en Windows | Aval",
+      "title": "Descargar VOD de Kick en Windows, Mac y Linux | Aval",
       "description": "Descarga VOD y clips de Kick en tu PC y graba automáticamente los directos de Kick de los canales que sigues. Prueba gratis. Para Windows, Mac y Linux.",
       "breadcrumb": "Descargar VOD de Kick",
       "cardTitle": "Descargar VOD de Kick",
-      "h1": "Descargar VOD y clips de Kick, y grabar directos de Kick",
-      "lead": "Guarda tus emisiones y clips de Kick en tu PC, y deja que Aval grabe los canales que sigues en cuanto empiezan un directo.",
+      "h1": "Descargar un VOD o un clip de Kick en tu ordenador",
+      "lead": "Kick solo guarda las repeticiones entre 7 y 30 días. Pega el enlace de una repetición o de un clip: Aval lo guarda en Windows, Mac o Linux, con la calidad que elijas.",
       "stepsTitle": "Cómo descargar un VOD de Kick",
       "steps": [
-        { "t": "Copia el enlace", "d": "Abre el VOD o el clip en Kick y copia su dirección." },
-        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V en la ventana. Aval muestra el título, la duración y las calidades." },
+        { "t": "Copia el enlace", "d": "En la página del canal, abre la pestaña de vídeos y después la repetición. Para un clip, abre el propio clip. Copia la dirección de esa página." },
+        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V (⌘V en Mac) en la ventana. Aval muestra el título, la duración y las calidades." },
         { "t": "Descarga", "d": "Elige la calidad. Los VOD largos se pueden pausar y reanudar más tarde." }
       ],
       "next": { "h2": "¿El VOD ya está publicado o el directo aún no ha empezado?", "vod": { "t": "El VOD o el clip ya existe", "d": "Copia su enlace y sigue los tres pasos de esta página." }, "live": { "t": "El directo todavía no se ha emitido", "d": "Añade el canal de Kick a tus canales vigilados: Aval lo grabará mientras se emite." }, "link": "Grabar directos automáticamente" },
       "sections": [
-        { "h2": "Directos que se graban solos", "p": ["Añade un canal de Kick a tus canales vigilados. Aval lo comprueba en segundo plano y empieza a grabar en cuanto inicia un directo, incluso con la ventana cerrada."], "list": [] },
-        { "h2": "A pesar de los cortes", "p": ["Si el stream o tu conexión se corta, Aval se reconecta y une las partes en un solo archivo cuando termina el directo."], "list": [] },
-        { "h2": "Listo para editar o volver a emitir", "p": ["El cortador integrado extrae un fragmento en unos segundos, sin recodificar. La salida «Ready for Twitch» da un archivo que puedes subir en otro sitio."], "list": [] }
+        { "h2": "Cuánto tiempo guarda Kick una repetición", "p": ["7 días, y 16 repeticiones como máximo, en la mayoría de los canales. 30 días, y 30 repeticiones, en los canales verificados. Fuente: [ayuda de Kick](https://help.kick.com/en/articles/7112432-kick-vods-stream-replays), consultada en diciembre de 2026.", "El streamer también puede eliminar una repetición o hacerla privada antes. Una vez que desaparece, no se puede recuperar."], "list": [] },
+        { "h2": "Enlace de repetición, de clip o de canal", "p": [], "list": ["Enlace de repetición (kick.com/canal/videos/…): el directo entero.", "Enlace de clip (kick.com/canal/clips/…): solo ese momento.", "Enlace de canal (kick.com/canal): no es una repetición. Si el canal está en directo, Aval lo graba desde ese momento."] },
+        { "h2": "No esperes a la próxima repetición", "p": ["Con tan poco tiempo para actuar, lo más seguro es grabar durante la emisión. Añade el canal a tus canales vigilados: [grabar directos de Kick automáticamente](page:live)."], "list": [] },
+        { "h2": "Listo para editar o volver a emitir", "p": ["La herramienta de recorte integrada extrae un fragmento en unos segundos, sin recodificar. La salida «Ready for Twitch» da un archivo que puedes subir en otro sitio."], "list": [] }
       ],
-      "limits": { "h2": "Conviene saberlo antes de empezar", "items": ["Un directo solo se graba mientras tu ordenador está encendido y conectado, con Aval en marcha.", "La versión gratuita vigila un canal; Aval Pro, hasta 50.", "Conserva solo tus propias emisiones o aquellas cuyo autor lo permita."] },
+      "limits": { "h2": "Conviene saberlo antes de empezar", "items": ["Un directo solo se graba mientras tu ordenador está encendido y conectado, con Aval en marcha.", "La versión gratuita graba automáticamente un canal, un directo a la vez. Aval Pro está pensado para hasta 50 canales y graba hasta 10 directos a la vez.", "Conserva solo tus propias emisiones o aquellas cuyo autor lo permita."] },
       "faqTitle": "Preguntas sobre Kick",
       "faq": [
         { "q": "¿Puedo grabar un directo de Kick que ya ha empezado?", "a": "Sí. Pega el enlace del canal mientras está en directo: Aval graba desde ese momento." },
-        { "q": "¿Puedo grabar varios canales de Kick?", "a": "Sí. La versión gratuita graba un canal automáticamente y Aval Pro, hasta 50." },
+        { "q": "¿Puedo grabar varios canales de Kick?", "a": "Sí. La versión gratuita graba automáticamente un canal, un directo a la vez. Aval Pro está pensado para hasta 50 canales y graba hasta 10 directos a la vez." },
         { "q": "¿Puedo descargar cualquier VOD de Kick?", "a": "Solo aquello que tengas derecho a conservar: tus propias emisiones o aquellas cuyo autor lo permita." }
       ],
       "cta": { "h2": "Guarda tus emisiones de Kick", "p": "Prueba Pro de 14 días, luego gratis. Sin necesidad de cuenta." }
@@ -391,12 +399,12 @@
       "description": "Guarda vídeos y fotos de TikTok, Instagram, X (Twitter) y Facebook en tu PC o Mac. Las publicaciones que piden una cuenta funcionan con tu sesión.",
       "breadcrumb": "Vídeos de TikTok, Instagram y X",
       "cardTitle": "Descargar vídeos de redes sociales",
-      "h1": "Descargar vídeos de TikTok, Instagram, X y Facebook en tu PC",
+      "h1": "Descargar vídeos de TikTok, Instagram, X y Facebook en tu ordenador",
       "lead": "Copia el enlace de una publicación y pégalo en Aval. El vídeo, o las fotos de la publicación, se guardan en tu PC.",
       "stepsTitle": "Cómo descargar el vídeo de una publicación",
       "steps": [
         { "t": "Copia el enlace de la publicación", "d": "Usa el botón Compartir o Copiar enlace de la app o del sitio." },
-        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V. Aval encuentra el vídeo o las fotos de la publicación." },
+        { "t": "Pégalo en Aval", "d": "Pulsa Ctrl+V (⌘V en Mac). Aval encuentra el vídeo o las fotos de la publicación." },
         { "t": "Descarga", "d": "Los archivos llegan a tu carpeta, con el nombre de la publicación." }
       ],
       "sections": [

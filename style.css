@@ -679,3 +679,47 @@ main > .section > .faq-list { max-width: 52em; }
 @media print {
   .site-header, .closing, .demo-tab, .demo-play, .menu, .lang { display: none; }
 }
+
+/* ---------- Recording size calculator ---------- */
+.page-head > .breadcrumb { margin-bottom: 18px; }
+.size-tool { display: none; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: start; padding-bottom: clamp(48px, 7vw, 88px); }
+.size-form { display: grid; gap: 20px; padding: clamp(20px, 2.6vw, 30px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+/* Shown by assets/calculator.js once it works. Without it, the table and the formula answer the question on their own. */
+.calculator-ready .size-tool { display: grid; }
+.size-form label, .size-form legend { font-weight: 600; font-size: .9375rem; }
+.size-duration { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.size-duration legend { padding: 0; margin-bottom: 6px; }
+.size-duration label { font-weight: 400; color: var(--ink-2); }
+.field { min-width: 0; }
+.entry { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.entry input { width: 100%; max-width: 180px; min-height: 46px; padding: 8px 12px; font: inherit; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg); border: 1px solid var(--control); border-radius: var(--radius-s); }
+.entry input[aria-invalid="true"] { border-color: var(--rec); box-shadow: 0 0 0 1px var(--rec); }
+.entry-unit { color: var(--ink-3); }
+.field-hint { margin-top: 6px; font-size: .875rem; color: var(--ink-3); }
+.field-error { margin-top: 6px; font-size: .9375rem; color: var(--rec); }
+.size-result { position: sticky; top: calc(var(--header) + 20px); padding: clamp(20px, 2.6vw, 30px); background: var(--accent-soft); border-radius: var(--radius); }
+.size-result dl { display: grid; gap: 18px; margin-top: 18px; }
+.size-result dt { color: var(--ink-2); font-size: .9375rem; }
+.size-result strong { display: block; font: 650 1.5rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.size-main strong { font-size: clamp(2rem, 4vw, 2.75rem); color: var(--accent-text); }
+.size-gib { font-size: .9375rem; color: var(--ink-2); }
+.is-waiting .size-gib { visibility: hidden; }
+.size-waiting { margin-top: 16px; font-weight: 600; }
+.size-result .small { margin-top: 18px; }
+.table-scroll { margin-top: 16px; overflow-x: auto; }
+.sizes { width: 100%; max-width: 980px; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+.sizes th, .sizes td { padding: 12px 0 12px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sizes th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+.sizes thead th { font-size: .9375rem; font-weight: 650; border-bottom-color: var(--line-strong); }
+.rate { font-weight: 600; }
+.rate-name { color: var(--ink-3); font-size: .9375rem; }
+.table-scroll + .note { margin-top: 16px; }
+.limits > p { margin-top: 10px; max-width: 60em; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .size-tool { grid-template-columns: minmax(0, 1fr); }
+  .size-result { position: static; }
+}
+@media (max-width: 560px) {
+  .sizes th:first-child { white-space: normal; min-width: 7.5em; }
+  .rate-name { display: block; }
+}

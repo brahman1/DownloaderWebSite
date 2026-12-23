@@ -3,7 +3,8 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, build } = require('./build.js');
+const { loadContent, dirOf, urlOf, hasPage, versionsOf, ORDER, PAGE_KEYS, EXTRA_KEYS, PARTIAL_KEYS, LIMITS, BASE, build } = require('./build.js');
+const audit = require('./seo-audit.js');
 
 const ROOT = __dirname;
 const problems = [];
@@ -30,13 +31,52 @@ function compare(a, b, where, code) {
   }
 }
 
+// The same figures in every language: a price, a limit or a delay changed in one of them only is a mistake.
+// Two texts differ on purpose: the screenshots were taken separately, and the calculator exists in English and French only.
+const OWN_FIGURES = ['content.ui.alts.panel', 'content.pages.live.sections[5].p[0]'];
+const figures = text => [...new Set(text.replace(/\]\([^)]*\)/g, ']').replace(/(\d)[.,\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d) ?h ?(\d\d)(?!\d)/g, '$1:$2').match(/\d+(?:[.:]\d+)*/g) || [])].sort().join(' ');
+function compareFigures(a, b, where, code) {
+  if (a && typeof a === 'object') { for (const key of Object.keys(a)) if (b) compareFigures(a[key], b[key], Array.isArray(a) ? `${where}[${key}]` : `${where}.${key}`, code); return; }
+  if (typeof a !== 'string' || typeof b !== 'string' || OWN_FIGURES.includes(where)) return;
+  if (figures(a) !== figures(b)) fail(`${code}: ${where} gives the figures [${figures(b)}], ${ORDER[0]} gives [${figures(a)}]`);
+}
+
+// What each version allows, text by text and in this order: the comparison above would not see two figures swapped everywhere.
+const { free, pro } = LIMITS;
+const PLAN_TEXTS = {
+  'home.pricing.free.points.0': [free.height],
+  'home.pricing.free.points.1': [free.downloads],
+  'home.pricing.free.points.2': [free.channels, free.lives],
+  'home.pricing.pro.points.1': [pro.downloads],
+  'home.pricing.pro.points.2': [pro.channels, pro.lives],
+  'home.pricing.groups.0.rows.0.1': [free.height],
+  'home.pricing.groups.0.rows.1.1': [free.downloads],
+  'home.pricing.groups.0.rows.1.2': [pro.downloads],
+  'home.pricing.groups.0.rows.2.1': [free.lives],
+  'home.pricing.groups.0.rows.2.2': [pro.lives],
+  'home.pricing.groups.0.rows.3.1': [free.channels],
+  'home.pricing.groups.0.rows.3.2': [pro.channels],
+  'home.pricing.explain.p': [pro.channels, pro.lives],
+  'pages.live.sections.2.p.0': [pro.channels, pro.lives],
+  'pages.live.sections.2.p.1': [pro.downloadsByDefault, pro.downloads],
+  'pages.live.faq.1.a': [pro.lives, pro.downloadsByDefault, pro.downloads],
+  'pages.kick.limits.items.1': [pro.channels, pro.lives],
+  'pages.kick.faq.1.a': [pro.channels, pro.lives],
+};
+for (const content of all) for (const [where, expected] of Object.entries(PLAN_TEXTS)) {
+  const text = where.split('.').reduce((value, key) => (value || {})[key], content);
+  const found = (String(text).match(/\d+/g) || []).map(Number);
+  if (found.join() !== expected.join()) fail(`${content.lang.code}: ${where} must give [${expected}] in this order (LIMITS in build.js), gives [${found}]`);
+}
+
 all.forEach((content, index) => {
   const code = ORDER[index];
   if (content.lang.code !== code) fail(`${code}: lang.code is "${content.lang.code}"`);
   compare(reference, content, 'content', code);
+  compareFigures(reference, content, 'content', code);
 
   // 2. Titles and descriptions fit what a search result shows.
-  const pages = [['home', content.home], ...PAGE_KEYS.map(key => [key, content.pages[key]]), ...EXTRA_KEYS.map(key => [key, content[key]])];
+  const pages = [['home', content.home], ...PAGE_KEYS.map(key => [key, content.pages[key]]), ...[...EXTRA_KEYS, ...PARTIAL_KEYS.filter(key => hasPage(content, key))].map(key => [key, content[key]])];
   const titles = new Set();
   for (const [key, page] of pages) {
     const title = [...page.title].length;
@@ -46,16 +86,25 @@ all.forEach((content, index) => {
     if (titles.has(page.title)) fail(`${code}: ${key}.title is used twice`);
     titles.add(page.title);
   }
-  const slugs = [...PAGE_KEYS.map(key => content.pages[key].slug), ...EXTRA_KEYS.map(key => content[key].slug)];
+  const slugs = [...PAGE_KEYS.map(key => content.pages[key].slug), ...[...EXTRA_KEYS, ...PARTIAL_KEYS.filter(key => hasPage(content, key))].map(key => content[key].slug)];
   if (new Set(slugs).size !== slugs.length) fail(`${code}: two pages share a slug`);
   for (const slug of slugs) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(`${code}: slug "${slug}" must be lowercase words joined by hyphens`);
   if (JSON.stringify(content.pages.idm.table.head.slice(1)) !== JSON.stringify(['Aval', 'Internet Download Manager'])) fail(`${code}: the comparison table header changed`);
 });
 
+// The pages written in some languages only have the same structure in each of them.
+for (const key of PARTIAL_KEYS) {
+  const [first, ...others] = versionsOf(all, key);
+  for (const other of others) {
+    compare(first[key], other[key], key, other.lang.code);
+    compareFigures(first[key], other[key], key, other.lang.code);
+  }
+}
+
 // 3. The pages on disk are the ones the content produces, and their links resolve.
 const before = new Map();
 const files = [];
-for (const content of all) for (const key of ['home', ...PAGE_KEYS, ...EXTRA_KEYS]) files.push([content, key, `${dirOf(content, key)}index.html`]);
+for (const content of all) for (const key of ['home', ...PAGE_KEYS, ...EXTRA_KEYS, ...PARTIAL_KEYS]) if (hasPage(content, key)) files.push([content, key, `${dirOf(content, key)}index.html`]);
 for (const [, , file] of files) before.set(file, fs.existsSync(path.join(ROOT, file)) ? fs.readFileSync(path.join(ROOT, file), 'utf8') : null);
 build();
 
@@ -66,7 +115,7 @@ for (const [content, key, file] of files) {
   if (count(/<h1[ >]/g) !== 1) fail(`${file}: needs exactly one h1`);
   if (!html.includes(`<html lang="${content.lang.hreflang}">`)) fail(`${file}: wrong lang attribute`);
   if (!html.includes(`<link rel="canonical" href="${urlOf(content, key)}">`)) fail(`${file}: wrong canonical link`);
-  if (count(/rel="alternate" hreflang=/g) !== all.length + 1) fail(`${file}: needs ${all.length + 1} hreflang links`);
+  if (count(/rel="alternate" hreflang=/g) !== versionsOf(all, key).length + 1) fail(`${file}: needs ${versionsOf(all, key).length + 1} hreflang links`);
   if (/Live_and_VOD|undefined|\[object Object\]/.test(html)) fail(`${file}: contains a leftover ("Live_and_VOD", "undefined" or "[object Object]")`);
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
   if (new Set(ids).size !== ids.length) fail(`${file}: an id is used twice`);
@@ -111,7 +160,9 @@ for (const loc of locs) {
 for (const block of sitemap.split('<url>').slice(1)) {
   const loc = (/<loc>([^<]*)<\/loc>/.exec(block) || [])[1];
   const links = [...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(match => match[2]);
-  if (links.length !== all.length + 1) fail(`sitemap.xml: ${loc} needs ${all.length + 1} language links`);
+  const [, key] = indexed.find(([content, page]) => urlOf(content, page) === loc) || [];
+  const expected = key ? versionsOf(all, key).length + 1 : 0;
+  if (key && links.length !== expected) fail(`sitemap.xml: ${loc} needs ${expected} language links`);
   if (!links.includes(loc)) fail(`sitemap.xml: ${loc} does not list itself among its languages`);
   for (const link of links) if (!locs.includes(link)) fail(`sitemap.xml: ${loc} points to ${link}, which is not listed`);
 }
@@ -163,6 +214,9 @@ if (websites !== 1) fail(`the site must be described once (WebSite), found ${web
 for (const extra of ['privacy.html', '404.html']) if (!/rel="icon" href="[^"]*favicon\.ico"/.test(fs.readFileSync(path.join(ROOT, extra), 'utf8'))) fail(`${extra}: no link to favicon.ico`);
 // An IndexNow key file holds its own name and nothing else.
 for (const name of fs.readdirSync(ROOT)) if (/^[0-9a-f]{32}\.txt$/.test(name) && fs.readFileSync(path.join(ROOT, name), 'utf8') !== name.slice(0, 32)) fail(`${name}: must contain its own name without ".txt", and nothing else`);
+
+// 5. The built site read as a whole, the way a search engine does: titles, languages, links, data blocks, sitemap.
+for (const problem of audit.problems(ROOT)) fail(problem);
 
 if (problems.length) {
   console.error(problems.join('\n'));

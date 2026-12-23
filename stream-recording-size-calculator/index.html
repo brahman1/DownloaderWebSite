@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stream Recording Size Calculator: GB per Hour | Aval</title>
+  <meta name="description" content="Work out how much disk space a live stream recording takes, from its bitrate, length and number of streams. Free, runs in your browser, nothing is sent.">
+  <link rel="canonical" href="https://avaldownloader.com/stream-recording-size-calculator/">
+  <link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/">
+  <link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/">
+  <link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/">
+  <meta property="og:site_name" content="Aval">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stream Recording Size Calculator: GB per Hour | Aval">
+  <meta property="og:description" content="Work out how much disk space a live stream recording takes, from its bitrate, length and number of streams. Free, runs in your browser, nothing is sent.">
+  <meta property="og:url" content="https://avaldownloader.com/stream-recording-size-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://avaldownloader.com/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Aval logo and name next to the app's download queue: a live being recorded, a torrent, files and videos.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@avaldownloader">
+  <meta name="twitter:title" content="Stream Recording Size Calculator: GB per Hour | Aval">
+  <meta name="twitter:description" content="Work out how much disk space a live stream recording takes, from its bitrate, length and number of streams. Free, runs in your browser, nothing is sent.">
+  <meta name="twitter:image" content="https://avaldownloader.com/assets/og.png">
+  <meta name="twitter:image:alt" content="The Aval logo and name next to the app's download queue: a live being recorded, a torrent, files and videos.">
+  <meta name="theme-color" content="#0b7a75">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/"},{"@type":"ListItem","position":2,"name":"Recording size calculator","item":"https://avaldownloader.com/stream-recording-size-calculator/"}]}</script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="../"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#uses">Use cases</a>
+        <a href="../#features">Features</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../#faq">Help</a>
+      </nav>
+      <details class="lang">
+        <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr-only">Language : </span><span class="lang-name">English</span><span class="lang-code" aria-hidden="true">EN</span></summary>
+        <ul><li><a href="../stream-recording-size-calculator/" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="../fr/calculer-taille-enregistrement-live/" lang="fr" hreflang="fr">Français</a></li></ul>
+      </details>
+      <a class="btn btn-primary btn-small nav-cta" href="../download/">Download</a>
+      <details class="menu">
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></summary>
+        <nav aria-label="Menu">
+        <a href="../#uses">Use cases</a>
+        <a href="../#features">Features</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../#faq">Help</a>
+        <a class="menu-download" href="../download/">Download</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Recording size calculator</span>
+        </nav>
+      <h1>How much disk space does a stream recording take?</h1>
+      <p class="lead">Enter the bitrate and the length. At 6 Mbit/s, a common setting for 1080p at 60 frames per second, one hour takes 2.7 GB.</p>
+    </section>
+
+    <section class="container size-tool" aria-label="Recording size calculator">
+      <form id="size-form" class="size-form" novalidate data-no-duration="Enter a length above zero.">
+        <h2 class="h3">Your recording</h2>
+        <div class="field field-bitrate">
+              <label for="size-bitrate">Total bitrate, picture and sound</label>
+              <span class="entry"><input id="size-bitrate" name="bitrate" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="hint-bitrate error-bitrate" data-error="Enter a bitrate above 0, up to 1000 Mbit/s, without a thousands separator (6000 kbit/s is 6)."><span class="entry-unit">Mbit/s</span></span>
+              <p class="field-hint" id="hint-bitrate">6000 kbit/s is 6 Mbit/s. If you know them apart, add them up: 6 + 0.16 = 6.16.</p>
+              <p class="field-error" id="error-bitrate" hidden></p>
+            </div>
+        <fieldset class="size-duration">
+          <legend>Length of one recording</legend>
+          <div class="field field-hours">
+              <label for="size-hours">Hours</label>
+              <span class="entry"><input id="size-hours" name="hours" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="error-hours" data-error="Enter a number of hours from 0 to 8760."><span class="entry-unit">h</span></span>
+              <p class="field-error" id="error-hours" hidden></p>
+            </div>
+          <div class="field field-minutes">
+              <label for="size-minutes">Minutes</label>
+              <span class="entry"><input id="size-minutes" name="minutes" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="error-minutes" data-error="Enter a whole number of minutes from 0 to 59."><span class="entry-unit">min</span></span>
+              <p class="field-error" id="error-minutes" hidden></p>
+            </div>
+        </fieldset>
+        <div class="field field-sessions">
+              <label for="size-sessions">Number of recordings of that length</label>
+              <span class="entry"><input id="size-sessions" name="sessions" type="text" inputmode="numeric" autocomplete="off" value="1" aria-describedby="hint-sessions error-sessions" data-error="Enter a whole number of recordings, from 1 to 10000."></span>
+              <p class="field-hint" id="hint-sessions">Several streams, or several channels.</p>
+              <p class="field-error" id="error-sessions" hidden></p>
+            </div>
+        <div class="field field-margin">
+              <label for="size-margin">Safety margin (optional)</label>
+              <span class="entry"><input id="size-margin" name="margin" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="hint-margin error-margin" data-error="Enter a margin from 0 to 500 %."><span class="entry-unit">%</span></span>
+              <p class="field-hint" id="hint-margin">For a stream that runs longer than planned.</p>
+              <p class="field-error" id="error-margin" hidden></p>
+            </div>
+        <p><button type="reset" class="btn btn-secondary btn-small">Reset</button></p>
+      </form>
+      <div class="size-result" id="size-result" data-spoken="Size of the recordings: {raw} gigabytes. Space to keep free: {advised} gigabytes." data-tiny="less than {n}">
+        <h2 class="h3">Result</h2>
+        <dl>
+          <div class="size-line">
+            <dt>Size of the recordings</dt>
+            <dd><strong><span id="size-raw">10.8</span> GB</strong> <span class="size-gib">shown by Windows as <span id="size-raw-gib">10.06</span> GB (GiB)</span></dd>
+          </div>
+          <div class="size-line size-main">
+            <dt>Space to keep free, margin included</dt>
+            <dd><strong><span id="size-advised">10.8</span> GB</strong> <span class="size-gib">shown by Windows as <span id="size-advised-gib">10.06</span> GB (GiB)</span></dd>
+          </div>
+        </dl>
+        <p class="size-waiting" id="size-waiting" hidden>Correct the field marked in red to see the result.</p>
+        <p class="small">The calculation runs in this page. Nothing is sent or stored.</p>
+        <p class="sr-only" id="size-spoken" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <!-- Here and not deferred: the form appears before what follows it is drawn, so nothing moves. -->
+    <script src="../assets/calculator.js"></script>
+
+    <section class="section container" aria-labelledby="size-table-title">
+      <h2 id="size-table-title">Size by bitrate and length</h2>
+      <p class="intro">One recording, no margin, in decimal gigabytes (GB).</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="size-table-title">
+        <table class="sizes">
+          <thead><tr><th scope="col">Total bitrate</th><th scope="col">1 h</th><th scope="col">2 h</th><th scope="col">4 h</th><th scope="col">8 h</th><th scope="col">24 h</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="rate">3 Mbit/s</span> <span class="rate-name">720p, 30 fps</span></th><td>1.35</td><td>2.7</td><td>5.4</td><td>10.8</td><td>32.4</td></tr>
+            <tr><th scope="row"><span class="rate">4.5 Mbit/s</span> <span class="rate-name">720p60 or 1080p30</span></th><td>2.03</td><td>4.05</td><td>8.1</td><td>16.2</td><td>48.6</td></tr>
+            <tr><th scope="row"><span class="rate">6 Mbit/s</span> <span class="rate-name">1080p, 60 fps</span></th><td>2.7</td><td>5.4</td><td>10.8</td><td>21.6</td><td>64.8</td></tr>
+            <tr><th scope="row"><span class="rate">8 Mbit/s</span></th><td>3.6</td><td>7.2</td><td>14.4</td><td>28.8</td><td>86.4</td></tr>
+            <tr><th scope="row"><span class="rate">12 Mbit/s</span></th><td>5.4</td><td>10.8</td><td>21.6</td><td>43.2</td><td>129.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The formats next to 3, 4.5 and 6 Mbit/s are the picture bitrates in <a href="https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US" rel="noopener">Twitch's broadcasting guidelines</a>, read in December 2026. Sound adds up to 0.16 Mbit/s.</p>
+    </section>
+
+    <section class="section container" aria-labelledby="formula-title">
+      <div class="limits">
+        <h2 id="formula-title">The formula</h2>
+        <p>Size in GB = bitrate in Mbit/s × hours × 0.45 × number of recordings. Then multiply by (1 + margin ÷ 100).</p>
+        <p>Where 0.45 comes from: one hour is 3600 seconds, and 8 bits make one byte. 1 Mbit/s for one hour is therefore 3600 ÷ 8 = 450 megabytes, or 0.45 GB.</p>
+        <p>Example: 8 Mbit/s for 2 h 30, three recordings, 10 % margin: 8 × 2.5 × 0.45 × 3 = 27 GB, and 29.7 GB with the margin.</p>
+      </div>
+    </section>
+
+    <section class="section container prose">
+      <div class="block">
+        <h2>Find the bitrate of a stream</h2>
+        <p>The surest way is to measure: record the channel once, then divide the size of the file by its length. A one-hour file of 2.7 GB means 2.7 ÷ 0.45 = 6 Mbit/s.</p>
+        <p>If you are the one streaming, the figure is in the output settings of your streaming software. Add the picture and the sound.</p>
+      </div>
+      <div class="block">
+        <h2>GB or GiB: why Windows shows less</h2>
+        <p>This page counts in decimal gigabytes, like the label on a hard drive: 1 GB is 1,000,000,000 bytes. Windows, and Aval's own list, divide by 1,073,741,824 and still write &quot;GB&quot;. The same 10.8 GB file is therefore shown as 10.06 GB. No data is missing.</p>
+      </div>
+      <div class="block">
+        <h2>Why the real file may differ</h2>
+        <ul class="ticks">
+          <li>Many streams have a variable bitrate: a still screen weighs less than a game in motion.</li>
+          <li>The site may offer a lower quality than the one that was sent, or change it during the stream.</li>
+          <li>The container (MP4, TS) adds a small share of its own.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Leave room for the end of the recording</h2>
+        <p>When a stream ends, Aval may rewrite the recording as an MP4 file, without re-encoding, and deletes the original only once the new file has been checked. For that moment, plan about twice the size of the recording. If the stream dropped and several pieces have to be joined, plan up to three times.</p>
+        <p>Next step: <a href="../record-live-streams/">record live streams automatically</a>, or save a stream that is already over with the <a href="../twitch-vod-downloader/">Twitch VOD</a> or <a href="../kick-vod-downloader/">Kick VOD</a> guide.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="cta-band">
+        <h2>Record the next stream without being there</h2>
+        <p>Aval is a desktop program for Windows, Mac and Linux. 14-day Pro trial, then a free version that records one live at a time. <a href="../#pricing">See the limits</a></p>
+        <a class="btn btn-primary" href="../download/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Download for Windows</span><span class="only-mac">Download for Mac</span><span class="only-linux">Download for Linux</span><span class="only-mobile">See the desktop versions</span></a>
+      </div>
+      <h2 class="h-small">Other guides</h2>
+      <ul class="more-list">
+        <li><a href="../twitch-vod-downloader/">Download Twitch VODs<span aria-hidden="true"> →</span></a></li>
+        <li><a href="../record-live-streams/">Record lives automatically<span aria-hidden="true"> →</span></a></li>
+        <li><a href="../idm-alternative/">An alternative to IDM<span aria-hidden="true"> →</span></a></li>
+        <li><a href="../youtube-video-downloader/">Download YouTube videos<span aria-hidden="true"> →</span></a></li>
+        <li><a href="../kick-vod-downloader/">Download Kick VODs<span aria-hidden="true"> →</span></a></li>
+        <li><a href="../tiktok-instagram-x-video-downloader/">Download social media videos<span aria-hidden="true"> →</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
+          <p>Windows 10 and 11 · macOS 12 or later · Linux (x86-64)</p>
+          <p><a href="../changelog/">Version 1.7.9</a> · <time datetime="2026-12-23">December 23, 2026</time></p>
+        </div>
+        <nav aria-label="Guides"><ul><li><a href="../twitch-vod-downloader/">Download Twitch VODs</a></li><li><a href="../record-live-streams/">Record lives automatically</a></li><li><a href="../idm-alternative/">An alternative to IDM</a></li><li><a href="../youtube-video-downloader/">Download YouTube videos</a></li><li><a href="../kick-vod-downloader/">Download Kick VODs</a></li><li><a href="../tiktok-instagram-x-video-downloader/">Download social media videos</a></li><li><a href="../stream-recording-size-calculator/">Work out the size of a recording</a></li></ul></nav>
+        <ul><li><a href="../download/">Download</a></li><li><a href="../changelog/">What's new</a></li><li><a href="../privacy.html">Privacy</a></li></ul>
+        <ul class="footer-langs"><li><a href="../stream-recording-size-calculator/" lang="en" hreflang="en">English</a></li><li><a href="../fr/calculer-taille-enregistrement-live/" lang="fr" hreflang="fr">Français</a></li></ul>
+      </div>
+      <p class="small">Only download what you have the right to download: your own videos, free content, or content whose author allows it.</p>
+      <p class="small">Twitch, Kick, YouTube and Internet Download Manager are trademarks of their respective owners. Aval is not affiliated with them.</p>
+      <p class="small">&copy; 2026 Aval</p>
+    </div>
+  </footer>
+</body>
+</html>

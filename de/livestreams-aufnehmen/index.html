@@ -39,7 +39,7 @@
   <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/de/"},{"@type":"ListItem","position":2,"name":"Livestreams aufnehmen","item":"https://avaldownloader.com/de/livestreams-aufnehmen/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Muss mein Computer eingeschaltet bleiben?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Aufnahme läuft auf deinem PC, er muss also eingeschaltet und verbunden sein und darf nicht im Energiesparmodus sein. Das Aval-Fenster kann geschlossen bleiben."}},{"@type":"Question","name":"Kann Aval mehrere Livestreams gleichzeitig aufnehmen?","acceptedAnswer":{"@type":"Answer","text":"Mit Aval Pro ja: Jede Aufnahme zählt zu den gleichzeitigen Downloads, bis zu 10. Die kostenlose Version nimmt einen Livestream gleichzeitig auf."}},{"@type":"Question","name":"Kann ich Livestreams nur für Abonnenten aufnehmen?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn du abonniert hast: Melde dich einmal in Aval bei der Website an, mit deinem eigenen Konto."}},{"@type":"Question","name":"Darf ich jeden Kanal aufnehmen?","acceptedAnswer":{"@type":"Answer","text":"Nimm nur auf, was du behalten darfst: deine eigenen Livestreams oder solche, deren Urheber es erlaubt."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Muss mein Computer eingeschaltet bleiben?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Aufnahme läuft auf deinem PC, er muss also eingeschaltet und verbunden sein und darf nicht im Energiesparmodus sein. Das Aval-Fenster kann geschlossen bleiben."}},{"@type":"Question","name":"Kann Aval mehrere Livestreams gleichzeitig aufnehmen?","acceptedAnswer":{"@type":"Answer","text":"Mit Aval Pro ja, bis zu 10: Jede Aufnahme belegt einen der gleichzeitigen Downloads. Standardmäßig erlaubt Aval 3; in den Einstellungen kannst du auf 10 erhöhen. Die kostenlose Version nimmt einen Livestream gleichzeitig auf."}},{"@type":"Question","name":"Kann ich Livestreams nur für Abonnenten aufnehmen?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn du abonniert hast: Melde dich einmal in Aval bei der Website an, mit deinem eigenen Konto."}},{"@type":"Question","name":"Darf ich jeden Kanal aufnehmen?","acceptedAnswer":{"@type":"Answer","text":"Nimm nur auf, was du behalten darfst: deine eigenen Livestreams oder solche, deren Urheber es erlaubt."}}]}</script>
   <script src="../../assets/site.js" defer></script>
 </head>
 <body>
@@ -77,7 +77,7 @@
           <a href="../../de/">Startseite</a><span aria-hidden="true"> / </span><span aria-current="page">Livestreams aufnehmen</span>
         </nav>
         <h1>Livestreams automatisch aufnehmen, auch wenn du nicht da bist</h1>
-        <p class="lead">Füge die Kanäle hinzu, denen du folgst. Aval prüft sie im Hintergrund und startet die Aufnahme, sobald einer von ihnen auf Twitch, Kick oder YouTube live geht.</p>
+        <p class="lead">Füge die Kanäle hinzu, denen du folgst. Aval prüft sie im Hintergrund und startet die Aufnahme, wenn es einen von ihnen auf Twitch, Kick oder YouTube live sieht.</p>
         <div class="actions">
           <a class="btn btn-primary" href="../../de/herunterladen/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="only-win">Für Windows herunterladen</span><span class="only-mac">Für Mac herunterladen</span><span class="only-linux">Für Linux herunterladen</span><span class="only-mobile">Desktop-Versionen ansehen</span></a>
         </div>
@@ -86,10 +86,10 @@
       <div class="guide-steps">
         <h2 id="steps-title">So nimmst du die Livestreams eines Kanals auf</h2>
         <ol class="steps" aria-labelledby="steps-title">
-          <li><strong>Kanal hinzufügen</strong><span>Füge den Link des Kanals ein oder importiere auf einmal die Kanäle, denen du auf Twitch folgst.</span></li>
-          <li><strong>Haken bei „Record its lives“ setzen</strong><span>Lege auch fest, wie oft Aval prüft, bis zu einmal pro Minute.</span></li>
-          <li><strong>Aval laufen lassen</strong><span>Schließ das Fenster, wenn du magst: Aval bleibt neben der Uhr und nimmt auf, sobald ein Stream beginnt.</span></li>
-          <li><strong>Aufnahme wiederfinden</strong><span>Der Stream erscheint in der Warteschlange, wie ein Download. Ist er zu Ende, öffnest du die Datei oder ihren Ordner über ihre Zeile.</span></li>
+          <li><strong>Kanal hinzufügen</strong><span>Füge unter „Channels“ den Link des Kanals ein oder importiere auf einmal die Kanäle, denen du auf Twitch folgst.</span></li>
+          <li><strong>Haken bei „Record its lives“ setzen</strong><span>Lege dann fest, wie oft Aval prüft: von alle 30 Sekunden bis alle 10 Minuten.</span></li>
+          <li><strong>Aval laufen und den Computer wach lassen</strong><span>Das Fenster kannst du schließen: Aval bleibt neben der Uhr, am Mac in der Menüleiste. Schalte den automatischen Ruhezustand aus: Ein schlafender Computer nimmt nichts auf.</span></li>
+          <li><strong>Kontrollieren, dann die Datei öffnen</strong><span>Während der Aufnahme zeigt der Kanal „Recording“ an und der Stream steht in der Warteschlange. Ist er zu Ende, öffnest du die Datei oder ihren Ordner über ihre Zeile.</span></li>
         </ol>
       </div>
     </section>
@@ -115,15 +115,26 @@
       </div>
       <div class="block">
         <h2>Es funktioniert, während du nicht da bist</h2>
-        <p>Aval kann mit Windows starten, bleibt im Infobereich und zeigt seinen Fortschritt in der Taskleiste. Dein PC muss nur eingeschaltet und verbunden sein.</p>
+        <p>Aval kann mit dem Computer starten, bleibt neben der Uhr oder in der Menüleiste und zeigt dort seinen Fortschritt. Der Computer muss nur eingeschaltet, wach und online sein.</p>
       </div>
       <div class="block">
-        <h2>Mehrere Kanäle, mehrere Plattformen</h2>
-        <p>Folge Kanälen auf Twitch, Kick und YouTube in derselben Liste. Jeder Eintrag zeigt, ob der Kanal live ist und ob er aufgenommen wird.</p>
+        <h2>Überwachen heißt nicht aufnehmen</h2>
+        <p>Aval prüft die Kanäle deiner Liste auf Twitch, Kick und YouTube. Eine Aufnahme läuft nur, solange ein Kanal live ist, und nur, wenn „Record its lives“ angehakt ist. Die kostenlose Version nimmt einen Kanal automatisch auf, einen Livestream gleichzeitig. Aval Pro ist für bis zu 50 Kanäle gedacht und nimmt bis zu 10 Livestreams gleichzeitig auf.</p>
+        <p>Jede Aufnahme belegt einen der gleichzeitigen Downloads. Standardmäßig erlaubt Aval mit Pro 3: Erhöhe die Zahl in den Einstellungen auf bis zu 10, wenn deine Kanäle oft zugleich live sind.</p>
       </div>
       <div class="block">
-        <h2>Danach schneiden und behalten, was zählt</h2>
-        <p>Ist der Livestream vorbei, schneidet der integrierte Videoschnitt die gewünschten Passagen ohne Neukodierung heraus.</p>
+        <h2>Ein Beispiel</h2>
+        <p>Aval prüft jede Minute und der Kanal geht um 20:00 Uhr live. Die Aufnahme beginnt mit der nächsten Prüfung, gegen 20:01 Uhr. Bei einer Prüfung alle 10 Minuten könnte sie erst um 20:10 Uhr beginnen. Endet der Stream, endet auch die Aufnahme, und die Datei liegt in deinem Ordner.</p>
+      </div>
+      <div class="block">
+        <h2>Der Stream läuft schon oder ist schon vorbei</h2>
+        <p>Läuft schon: Aval nimmt ab dem Moment auf, in dem es den Kanal live sieht, nicht ab dem Beginn des Streams.</p>
+        <p>Schon vorbei: Wenn der Kanal seine Aufzeichnungen veröffentlicht, hilft die Anleitung für <a href="../../de/twitch-vod-herunterladen/">Twitch-VODs</a> oder <a href="../../de/kick-vod-herunterladen/">Kick-VODs</a>.</p>
+      </div>
+      <div class="block">
+        <h2>Speicherplatz einplanen, dann behalten, was zählt</h2>
+        <p>Bei 6 Mbit/s brauchen vier Stunden 10,8 GB, eine Stunde also 2,7 GB. Halte am Ende eines Streams zusätzlichen Platz frei: Aval kann die Aufnahme dann als MP4 neu schreiben.</p>
+        <p>Ist der Livestream vorbei, speicherst du mit dem integrierten Editor die gewünschten Ausschnitte ohne Neukodierung.</p>
       </div>
     </section>
 
@@ -134,6 +145,7 @@
           <li>Der Computer muss eingeschaltet, online und wach sein, und Aval muss laufen. Das Fenster kann geschlossen sein.</li>
           <li>Aval prüft die Kanäle in regelmäßigen Abständen: Die Aufnahme beginnt mit der Prüfung, die auf den Start des Streams folgt, nicht unbedingt mit seiner ersten Sekunde.</li>
           <li>Nach einem Abbruch des Streams oder deiner Verbindung verbindet sich Aval neu und fügt die Teile zusammen. Was während des Abbruchs gesendet wurde, kann fehlen.</li>
+          <li>Kanäle werden in beiden Versionen mit bis zu 1080p aufgenommen.</li>
           <li>Nimm nur deine eigenen Streams auf oder solche, deren Urheber es erlaubt.</li>
         </ul>
       </div>
@@ -148,7 +160,7 @@
         </details>
         <details>
           <summary>Kann Aval mehrere Livestreams gleichzeitig aufnehmen?</summary>
-          <p>Mit Aval Pro ja: Jede Aufnahme zählt zu den gleichzeitigen Downloads, bis zu 10. Die kostenlose Version nimmt einen Livestream gleichzeitig auf.</p>
+          <p>Mit Aval Pro ja, bis zu 10: Jede Aufnahme belegt einen der gleichzeitigen Downloads. Standardmäßig erlaubt Aval 3; in den Einstellungen kannst du auf 10 erhöhen. Die kostenlose Version nimmt einen Livestream gleichzeitig auf.</p>
         </details>
         <details>
           <summary>Kann ich Livestreams nur für Abonnenten aufnehmen?</summary>
@@ -182,7 +194,7 @@
       <div class="footer-grid">
         <div>
           <p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5c0 7 7 6 7 12.5M12 3.5V16M19 3.5c0 7-7 6-7 12.5M7.5 15.5 12 20.5l4.5-5"/></svg><span>Aval</span></p>
-          <p>Windows 10 und 11 · macOS 12 oder neuer · Linux (64-Bit)</p>
+          <p>Windows 10 und 11 · macOS 12 oder neuer · Linux (x86-64)</p>
           <p><a href="../../de/neuigkeiten/">Version 1.7.9</a> · <time datetime="2026-12-23">23. Dezember 2026</time></p>
         </div>
         <nav aria-label="Anleitungen"><ul><li><a href="../../de/twitch-vod-herunterladen/">Twitch-VODs herunterladen</a></li><li><a href="../../de/livestreams-aufnehmen/">Livestreams automatisch aufnehmen</a></li><li><a href="../../de/idm-alternative/">Eine Alternative zu IDM</a></li><li><a href="../../de/youtube-video-herunterladen/">YouTube-Videos herunterladen</a></li><li><a href="../../de/kick-vod-herunterladen/">Kick-VODs herunterladen</a></li><li><a href="../../de/tiktok-instagram-x-video-herunterladen/">Videos aus sozialen Netzwerken herunterladen</a></li></ul></nav>

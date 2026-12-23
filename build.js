@@ -3,11 +3,13 @@
 // languages and the sitemap; plus a 404 page.
 // content/changelog.md is a copy of the app's CHANGELOG.md, content/releases.json lists the
 // published versions (the first one is the latest, with the SHA-256 of its installers).
-// Run: node build.js   (then: node check.js)
+// content/calculator.json holds a page that exists in some languages only (see hasPage).
+// Run: node build.js   (then: node check.js, and node --test for the calculator and the checks themselves)
 // The generated .html files are committed: GitHub Pages serves the repository as it is.
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const calculator = require('./assets/calculator.js');
 
 const ROOT = __dirname;
 const BASE = 'https://avaldownloader.com/';
@@ -24,6 +26,8 @@ const ORDER = ['en', 'fr', 'de', 'es', 'pt-br'];
 const PAGE_KEYS = ['twitch', 'live', 'idm', 'youtube', 'kick', 'social'];
 /** Pages that are not use-case pages; download is not indexed (it starts the download). */
 const EXTRA_KEYS = ['download', 'changelog'];
+/** Pages written in some languages only, each from content/<key>.json: { "<language>": { slug, title, … } }. */
+const PARTIAL_KEYS = ['calculator'];
 const RELEASES_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'releases.json'), 'utf8'));
 const LATEST = RELEASES_DATA[0];
 /** The app speaks English and French: other languages show the English screenshots. */
@@ -44,6 +48,11 @@ const FILES = [
 ];
 /** Aval Pro prices: the only place they are written. {year} and {life} in the pricing texts are replaced by them. */
 const PRICING = { year: 19, life: 39, currency: 'EUR' };
+/** What each version allows, as in the app (electron/plan.js). check.js holds every text about it to these numbers. */
+const LIMITS = {
+  free: { height: 1080, downloads: 2, channels: 1, lives: 1 },
+  pro: { downloads: 10, channels: 50, lives: 10, downloadsByDefault: 3 },
+};
 // One identifier for the site as a whole: only the root page describes it, so that search engines read a single name.
 const SITE_ID = `${BASE}#website`;
 // The official profile of the app (it names avaldownloader.com as its site).
@@ -109,6 +118,19 @@ const iconLinks = to => `  <link rel="icon" href="${to}favicon.ico" sizes="16x16
   <link rel="icon" type="image/png" sizes="96x96" href="${to}assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="${to}assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="${to}assets/apple-touch-icon.png">`;
+/**
+ * A text of the content files, escaped, with its links: [words](page:live) leads to a page of the site in the
+ * same language, [words](https://…) to a source. Nothing else is interpreted, and what looks like a link
+ * without being one of these two (unknown page, parenthesis in the address) stops the build.
+ */
+function rich(content, up, text) {
+  const written = esc(text).replace(/\[([^\[\]]+)\]\((?:page:([a-z]+)|(https:\/\/[^()\s]+))\)(?!\))/g, (match, words, key, address) => {
+    if (key && !hasPage(content, key)) throw new Error(`${content.lang.code}: "${words}" links to the page "${key}", which does not exist in this language`);
+    return key ? `<a href="${(up + dirOf(content, key)) || './'}">${words}</a>` : `<a href="${address}" rel="noopener">${words}</a>`;
+  });
+  if (/\]\(/.test(written)) throw new Error(`${content.lang.code}: a link of this text cannot be read: ${text}`);
+  return written;
+}
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 const megabytes = bytes => Math.round(bytes / 1048576);
 const money = (content, amount) => new Intl.NumberFormat(content.lang.hreflang, { style: 'currency', currency: PRICING.currency, maximumFractionDigits: 0 }).format(amount);
@@ -151,14 +173,26 @@ function frenchSpaces(html) {
 }
 
 function loadContent() {
-  return ORDER.map(code => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${code}.json`), 'utf8')));
+  const all = ORDER.map(code => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${code}.json`), 'utf8')));
+  for (const key of PARTIAL_KEYS) {
+    const versions = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', `${key}.json`), 'utf8'));
+    // Not enumerable: check.js compares the languages key by key, and this page is not in all of them.
+    for (const content of all) if (versions[content.lang.code]) Object.defineProperty(content, key, { value: versions[content.lang.code] });
+  }
+  return all;
 }
+const pageOf = (content, key) => (PAGE_KEYS.includes(key) ? content.pages[key] : ['home', ...EXTRA_KEYS, ...PARTIAL_KEYS].includes(key) ? content[key] : undefined);
+/** Whether a page exists in a language: only those are linked, announced to search engines and listed. */
+const hasPage = (content, key) => Boolean(pageOf(content, key));
+const versionsOf = (all, key) => all.filter(content => hasPage(content, key));
+/** The guides to propose: the use-case pages, and the calculator where it exists. */
+const guideKeys = content => [...PAGE_KEYS, ...PARTIAL_KEYS.filter(key => hasPage(content, key))];
 
 /** Folder of a page, relative to the site root ('' for the English home page). */
 function dirOf(content, key) {
   const prefix = content.lang.code === ORDER[0] ? '' : `${content.lang.code}/`;
   if (key === 'home') return prefix;
-  return `${prefix}${(content.pages[key] || content[key]).slug}/`;
+  return `${prefix}${pageOf(content, key).slug}/`;
 }
 const urlOf = (content, key) => BASE + dirOf(content, key);
 /** Path from a page back to the site root ('' or '../' or '../../'). */
@@ -166,7 +200,7 @@ const upOf = (content, key) => '../'.repeat(dirOf(content, key).split('/').lengt
 
 function head(all, content, key, page, extra, noindex = false) {
   const up = upOf(content, key);
-  const alternates = all.map(other => `  <link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}">`).join('\n');
+  const alternates = versionsOf(all, key).map(other => `  <link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}">`).join('\n');
   const ogDescription = page.ogDescription || page.description;
   // Before the first paint: which installer the buttons name (is-mac, is-linux), or none on a phone or
   // a tablet (is-mobile; an iPad says "Macintosh" but has a touch screen). Without it: Windows.
@@ -214,7 +248,7 @@ function header(all, content, key) {
   const ui = content.ui;
   const links = [['uses', ui.navUses], ['features', ui.navFeatures], ['pricing', ui.navPricing], ['faq', ui.navFaq]]
     .map(([id, label]) => `<a href="${anchor(id)}">${esc(label)}</a>`).join('\n        ');
-  const languages = all.map(other => {
+  const languages = versionsOf(all, key).map(other => {
     const current = other === content;
     return `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}"${current ? ' aria-current="true"' : ''}>${esc(other.lang.name)}</a></li>`;
   }).join('');
@@ -246,9 +280,9 @@ function header(all, content, key) {
 function footer(all, content, key) {
   const up = upOf(content, key);
   const ui = content.ui;
-  const uses = PAGE_KEYS.map(page => `<li><a href="${up}${dirOf(content, page)}">${esc(content.pages[page].cardTitle)}</a></li>`).join('');
+  const uses = guideKeys(content).map(page => `<li><a href="${up}${dirOf(content, page)}">${esc(pageOf(content, page).cardTitle)}</a></li>`).join('');
   const changelog = `${up}${dirOf(content, 'changelog')}`;
-  const languages = all.map(other => `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}">${esc(other.lang.name)}</a></li>`).join('');
+  const languages = versionsOf(all, key).map(other => `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}">${esc(other.lang.name)}</a></li>`).join('');
   return `  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -410,7 +444,7 @@ function homePage(all, content) {
     inLanguage: ['en', 'fr'],
   };
   // The site has one name, "Aval", declared once, on the root page: search engines read it there.
-  const website = content === all[0] ? [jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'Aval', url: BASE, inLanguage: all.map(other => other.lang.hreflang) })] : [];
+  const website = content === all[0] ? [jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'Aval', alternateName: 'Aval Downloader', url: BASE, inLanguage: all.map(other => other.lang.hreflang) })] : [];
   const d = h.download;
   const useCard = entry => {
     const item = h.uses[entry.id];
@@ -660,7 +694,7 @@ ${h.extension.browsers.map(item => `            <div><dt>${esc(item.t)}</dt><dd>
         <nav class="guides" aria-labelledby="guides-title">
           <h3 id="guides-title">${esc(h.faq.guidesTitle)}</h3>
           <ul>
-${PAGE_KEYS.map(key => `            <li><a href="${guide(key)}">${esc(content.pages[key].cardTitle)}<span aria-hidden="true"> →</span></a></li>`).join('\n')}
+${guideKeys(content).map(key => `            <li><a href="${guide(key)}">${esc(pageOf(content, key).cardTitle)}<span aria-hidden="true"> →</span></a></li>`).join('\n')}
           </ul>
           <p class="small">${esc(ui.footerLegal)}</p>
         </nav>
@@ -681,20 +715,32 @@ ${PAGE_KEYS.map(key => `            <li><a href="${guide(key)}">${esc(content.pa
 ${footer(all, content, 'home')}`;
 }
 
+const breadcrumbSchema = (content, key) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Aval', item: urlOf(content, 'home') },
+    { '@type': 'ListItem', position: 2, name: pageOf(content, key).breadcrumb, item: urlOf(content, key) },
+  ],
+});
+const breadcrumbNav = (content, key) => `<nav class="breadcrumb" aria-label="${esc(content.ui.breadcrumbLabel)}">
+          <a href="${(upOf(content, key) + dirOf(content, 'home')) || './'}">${esc(content.ui.home)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(pageOf(content, key).breadcrumb)}</span>
+        </nav>`;
+/** Titled blocks of paragraphs and lists, two per row on a wide screen. */
+const proseBlocks = (content, up, sections) => sections.map(section => `      <div class="block">
+        <h2>${esc(section.h2)}</h2>${section.p.map(text => `
+        <p>${rich(content, up, text)}</p>`).join('')}${section.list.length ? `
+        <ul class="ticks">
+${section.list.map(item => `          <li>${rich(content, up, item)}</li>`).join('\n')}
+        </ul>` : ''}
+      </div>`).join('\n');
+
 function usePage(all, content, key) {
   const page = content.pages[key];
   const ui = content.ui;
   const up = upOf(content, key);
   const homeHref = (up + dirOf(content, 'home')) || './';
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Aval', item: urlOf(content, 'home') },
-      { '@type': 'ListItem', position: 2, name: page.breadcrumb, item: urlOf(content, key) },
-    ],
-  };
-  const others = PAGE_KEYS.filter(other => other !== key);
+  const others = guideKeys(content).filter(other => other !== key);
   const download = `${up}${dirOf(content, 'download')}`;
   // Twitch and Kick: the video already exists (this page) or the stream has not happened yet (the live guide).
   const next = page.next ? `
@@ -717,17 +763,15 @@ function usePage(all, content, key) {
     <section class="section container" aria-labelledby="table-title">
       <h2 id="table-title">${esc(page.table.caption)}</h2>
       ${compareTable(page.table.head, [{ rows: page.table.rows }], 'table-title')}
-      <p class="note">${esc(page.table.note)}</p>
+      <p class="note">${rich(content, up, page.table.note)}</p>
     </section>
 ` : '';
-  return `${head(all, content, key, page, [jsonLd(breadcrumb), jsonLd(faqSchema(page.faq))])}
+  return `${head(all, content, key, page, [jsonLd(breadcrumbSchema(content, key)), jsonLd(faqSchema(page.faq))])}
 ${header(all, content, key)}
   <main id="main">
     <section class="guide-head container">
       <div class="guide-intro">
-        <nav class="breadcrumb" aria-label="${esc(ui.breadcrumbLabel)}">
-          <a href="${homeHref}">${esc(ui.home)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(page.breadcrumb)}</span>
-        </nav>
+        ${breadcrumbNav(content, key)}
         <h1>${esc(page.h1)}</h1>
         <p class="lead">${esc(page.lead)}</p>
         <div class="actions">
@@ -748,18 +792,14 @@ ${stepItems(page.steps, '          ')}
     </section>
 ${next}
     <section class="section container prose">
-${page.sections.map(section => `      <div class="block">
-        <h2>${esc(section.h2)}</h2>
-${section.p.map(text => `        <p>${esc(text)}</p>`).join('\n')}${section.list.length ? `
-        ${ticks(section.list, '        ')}` : ''}
-      </div>`).join('\n')}
+${proseBlocks(content, up, page.sections)}
     </section>
 
     <section class="section container" aria-labelledby="limits-title">
       <div class="limits">
         <h2 id="limits-title">${esc(page.limits.h2)}</h2>
         <ul>
-${page.limits.items.map(item => `          <li>${esc(item)}</li>`).join('\n')}
+${page.limits.items.map(item => `          <li>${rich(content, up, item)}</li>`).join('\n')}
         </ul>
       </div>
     </section>
@@ -777,11 +817,120 @@ ${table}
       </div>
       <h2 class="h-small">${esc(ui.moreUses)}</h2>
       <ul class="more-list">
-${others.map(other => `        <li><a href="${up}${dirOf(content, other)}">${esc(content.pages[other].cardTitle)}<span aria-hidden="true"> →</span></a></li>`).join('\n')}
+${others.map(other => `        <li><a href="${up}${dirOf(content, other)}">${esc(pageOf(content, other).cardTitle)}<span aria-hidden="true"> →</span></a></li>`).join('\n')}
       </ul>
     </section>
   </main>
 ${footer(all, content, key)}`;
+}
+
+/** Bitrates (Mbit/s) and lengths (hours) of the calculator's static table, and the values its form starts with. */
+const SIZE_BITRATES = [3, 4.5, 6, 8, 12];
+const SIZE_HOURS = [1, 2, 4, 8, 24];
+const SIZE_DEFAULTS = { bitrate: 6, hours: 4, minutes: 0, sessions: 1, margin: 0 };
+
+/**
+ * Recording size calculator (languages of content/calculator.json). The form needs a script and only shows
+ * with one; the formula and the table are plain HTML, computed here by the same code (assets/calculator.js).
+ */
+function calculatorPage(all, content) {
+  const page = content.calculator;
+  const ui = content.ui;
+  const up = upOf(content, 'calculator');
+  const homeHref = (up + dirOf(content, 'home')) || './';
+  const download = `${up}${dirOf(content, 'download')}`;
+  const number = value => calculator.show(value, content.lang.hreflang);
+  const field = name => {
+    const item = page.fields[name];
+    const described = [item.hint ? `hint-${name}` : '', `error-${name}`].filter(Boolean).join(' ');
+    return `<div class="field field-${name}">
+              <label for="size-${name}">${esc(item.label)}</label>
+              <span class="entry"><input id="size-${name}" name="${name}" type="text" inputmode="${name === 'minutes' || name === 'sessions' ? 'numeric' : 'decimal'}" autocomplete="off" value="${esc(number(SIZE_DEFAULTS[name]))}" aria-describedby="${described}" data-error="${esc(item.error)}">${item.unit ? `<span class="entry-unit">${esc(item.unit)}</span>` : ''}</span>${item.hint ? `
+              <p class="field-hint" id="hint-${name}">${esc(item.hint)}</p>` : ''}
+              <p class="field-error" id="error-${name}" hidden></p>
+            </div>`;
+  };
+  const start = calculator.compute(SIZE_DEFAULTS);
+  const line = (name, label, value, extra = '') => `<div class="size-line${extra}">
+            <dt>${esc(label)}</dt>
+            <dd><strong><span id="size-${name}">${esc(number(value))}</span> ${esc(page.unit)}</strong> <span class="size-gib">${esc(page.gib)} <span id="size-${name}-gib">${esc(number(value / calculator.GB_PER_GIB))}</span> ${esc(page.gibUnit)}</span></dd>
+          </div>`;
+  const rows = SIZE_BITRATES.map(bitrate => `            <tr><th scope="row"><span class="rate">${esc(number(bitrate))} Mbit/s</span>${page.table.names[bitrate] ? ` <span class="rate-name">${esc(page.table.names[bitrate])}</span>` : ''}</th>${SIZE_HOURS.map(hours => `<td>${esc(number(calculator.compute({ bitrate, hours, minutes: 0, sessions: 1, margin: 0 }).raw))}</td>`).join('')}</tr>`);
+  return `${head(all, content, 'calculator', page, [jsonLd(breadcrumbSchema(content, 'calculator'))])}
+${header(all, content, 'calculator')}
+  <main id="main">
+    <section class="page-head container">
+      ${breadcrumbNav(content, 'calculator')}
+      <h1>${esc(page.h1)}</h1>
+      <p class="lead">${esc(page.lead)}</p>
+    </section>
+
+    <section class="container size-tool" aria-label="${esc(page.breadcrumb)}">
+      <form id="size-form" class="size-form" novalidate data-no-duration="${esc(page.noDuration)}">
+        <h2 class="h3">${esc(page.formTitle)}</h2>
+        ${field('bitrate')}
+        <fieldset class="size-duration">
+          <legend>${esc(page.durationLegend)}</legend>
+          ${field('hours')}
+          ${field('minutes')}
+        </fieldset>
+        ${field('sessions')}
+        ${field('margin')}
+        <p><button type="reset" class="btn btn-secondary btn-small">${esc(page.reset)}</button></p>
+      </form>
+      <div class="size-result" id="size-result" data-spoken="${esc(page.spoken)}" data-tiny="${esc(page.tiny)}">
+        <h2 class="h3">${esc(page.resultTitle)}</h2>
+        <dl>
+          ${line('raw', page.raw, start.raw)}
+          ${line('advised', page.advised, start.advised, ' size-main')}
+        </dl>
+        <p class="size-waiting" id="size-waiting" hidden>${esc(page.waiting)}</p>
+        <p class="small">${esc(page.private)}</p>
+        <p class="sr-only" id="size-spoken" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <!-- Here and not deferred: the form appears before what follows it is drawn, so nothing moves. -->
+    <script src="${up}assets/calculator.js"></script>
+
+    <section class="section container" aria-labelledby="size-table-title">
+      <h2 id="size-table-title">${esc(page.table.h2)}</h2>
+      <p class="intro">${esc(page.table.intro)}</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="size-table-title">
+        <table class="sizes">
+          <thead><tr><th scope="col">${esc(page.table.bitrate)}</th>${SIZE_HOURS.map(hours => `<th scope="col">${esc(page.table.hour.replace('{n}', hours))}</th>`).join('')}</tr></thead>
+          <tbody>
+${rows.join('\n')}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">${rich(content, up, page.table.note)}</p>
+    </section>
+
+    <section class="section container" aria-labelledby="formula-title">
+      <div class="limits">
+        <h2 id="formula-title">${esc(page.formula.h2)}</h2>
+${page.formula.p.map(text => `        <p>${esc(text)}</p>`).join('\n')}
+        <p>${esc(page.formula.example)}</p>
+      </div>
+    </section>
+
+    <section class="section container prose">
+${proseBlocks(content, up, page.sections)}
+    </section>
+
+    <section class="section container">
+      <div class="cta-band">
+        <h2>${esc(page.cta.h2)}</h2>
+        <p>${esc(page.cta.p)} <a href="${homeHref}#pricing">${esc(ui.trialLink)}</a></p>
+        <a class="btn btn-primary" href="${download}">${DOWN_ICON}${ctaLabel(ui)}</a>
+      </div>
+      <h2 class="h-small">${esc(ui.moreUses)}</h2>
+      <ul class="more-list">
+${PAGE_KEYS.map(other => `        <li><a href="${up}${dirOf(content, other)}">${esc(content.pages[other].cardTitle)}<span aria-hidden="true"> →</span></a></li>`).join('\n')}
+      </ul>
+    </section>
+  </main>
+${footer(all, content, 'calculator')}`;
 }
 
 /**
@@ -1037,11 +1186,12 @@ ${all.slice(0, 2).map(other => `    <p lang="${other.lang.hreflang}">${esc(other
 
 function sitemap(all) {
   const entries = [];
-  for (const key of ['home', ...PAGE_KEYS, 'changelog']) {
-    for (const content of all) {
+  for (const key of ['home', ...PAGE_KEYS, ...PARTIAL_KEYS, 'changelog']) {
+    const versions = versionsOf(all, key);
+    for (const content of versions) {
       entries.push(`  <url>
     <loc>${urlOf(content, key)}</loc>
-${all.map(other => `    <xhtml:link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}"/>`).join('\n')}
+${versions.map(other => `    <xhtml:link rel="alternate" hreflang="${other.lang.hreflang}" href="${urlOf(other, key)}"/>`).join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(all[0], key)}"/>
   </url>`);
     }
@@ -1066,6 +1216,7 @@ function build() {
     const polish = content.lang.code === 'fr' ? frenchSpaces : html => html;
     write(`${dirOf(content, 'home')}index.html`, polish(homePage(all, content)));
     for (const key of PAGE_KEYS) write(`${dirOf(content, key)}index.html`, polish(usePage(all, content, key)));
+    if (hasPage(content, 'calculator')) write(`${dirOf(content, 'calculator')}index.html`, polish(calculatorPage(all, content)));
     write(`${dirOf(content, 'download')}index.html`, polish(downloadPage(all, content)));
     write(`${dirOf(content, 'changelog')}index.html`, polish(changelogPage(all, content)));
   }
@@ -1074,7 +1225,7 @@ function build() {
   return written;
 }
 
-module.exports = { build, loadContent, dirOf, urlOf, ORDER, PAGE_KEYS, EXTRA_KEYS, BASE, DOWNLOAD, MAC, LINUX, EXTENSION, FILES };
+module.exports = { build, loadContent, dirOf, urlOf, hasPage, versionsOf, ORDER, PAGE_KEYS, EXTRA_KEYS, PARTIAL_KEYS, PRICING, LIMITS, rich, BASE, DOWNLOAD, MAC, LINUX, EXTENSION, FILES };
 
 if (require.main === module) {
   const written = build();
