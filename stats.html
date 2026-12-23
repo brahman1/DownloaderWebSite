@@ -246,6 +246,8 @@
       const HOST = `https://${VISITS_CODE}.goatcounter.com`;
       const KEY = 'aval-visits-key';
       const SINCE = '2026-12-23';
+      // The lists of the content blockers hold goatcounter.com: Brave refuses it out of the box.
+      const BLOCKED = 'Ce navigateur bloque GoatCounter. Dans Brave : clique sur le lion, à droite de l\'adresse, et désactive les protections pour ce site. La page se recharge et tes statistiques s\'affichent. Avec un autre bloqueur, autorise ce site ; ou ouvre cette page dans Chrome.';
       const $ = id => document.getElementById(id);
       const fmt = n => n.toLocaleString('fr-FR');
       const el = (tag, text, className) => { const node = document.createElement(tag); if (text != null) node.textContent = text; if (className) node.className = className; return node; };
@@ -268,7 +270,8 @@
           for (let attempt = 0; ; attempt++) {
             await new Promise(done => setTimeout(done, Math.max(0, last + 550 - Date.now())));
             last = Date.now();
-            const response = await fetch(`${HOST}/api/v0/stats/${path}?${new URLSearchParams(params)}`, { headers: { Authorization: `Bearer ${key}` }, cache: 'no-store' });
+            const response = await fetch(`${HOST}/api/v0/stats/${path}?${new URLSearchParams(params)}`, { headers: { Authorization: `Bearer ${key}` }, cache: 'no-store' })
+              .catch(() => { throw Object.assign(new Error(navigator.onLine ? BLOCKED : 'Pas de connexion à internet.'), { key: navigator.onLine }); });
             if (response.status === 429 && attempt < 3) { await new Promise(done => setTimeout(done, 1200)); continue; }
             if (response.status === 401 || response.status === 403) throw Object.assign(new Error(response.status === 401 ? 'GoatCounter ne reconnaît pas cette clé. Copie-la à nouveau, en entier.' : 'Cette clé n\'a pas le droit de lire les statistiques. Crées-en une avec « Read statistics » coché.'), { key: true });
             if (!response.ok) throw new Error(`GoatCounter a répondu ${response.status}. Réessaie dans un instant.`);
@@ -464,7 +467,7 @@
           }
         } catch (error) {
           if (stale()) return;
-          $('visits-error').textContent = error instanceof TypeError ? 'Impossible de joindre GoatCounter. Vérifie ta connexion ou ton bloqueur de contenu.' : error.message;
+          $('visits-error').textContent = error instanceof TypeError ? `Erreur de la page : ${error.message}` : error.message;
           $('visits-error').hidden = false;
           if (error.key) { $('setup').hidden = false; $('visits').hidden = true; }
         } finally {
