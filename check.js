@@ -240,6 +240,8 @@ if (!isVisitCounter(fs.readFileSync(path.join(ROOT, VISITS.script), 'utf8'))) fa
 const statsPage = fs.readFileSync(path.join(ROOT, 'stats.html'), 'utf8');
 if (!statsPage.includes(`const VISITS_CODE = '${visitsCode}';`)) fail('stats.html: VISITS_CODE must be the name set in build.js');
 if (/access-token/.test(statsPage)) fail('stats.html: this page is public, an access token would open the visits to everyone');
+if (/['"`=][a-z0-9]{32,}\b/i.test(statsPage)) fail('stats.html: this page is public, the key that reads the visits must stay in the browser');
+if (!statsPage.includes(`connect-src 'self' https://api.github.com https://${visitsCode}.goatcounter.com;`)) fail('stats.html: may only talk to GitHub and to the visit counter');
 for (const extra of ['privacy.html', 'stats.html', '404.html', 'buy/index.html']) if (counted(fs.readFileSync(path.join(ROOT, extra), 'utf8')).length) fail(`${extra}: must not have the visit counter`);
 // A counter that the site does not mention would break its word.
 if (visitsCode) {
