@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const calculator = require('./assets/calculator.js');
 const audit = require('./seo-audit.js');
 const { loadContent, rich } = require('./build.js');
@@ -169,4 +170,26 @@ test('the audit finds a working file at the root of the site', () => {
   const note = path.join(root, 'NOTES.md');
   fs.writeFileSync(note, 'x');
   try { assert.match(audit.problems(root).join('\n'), /NOTES\.md/); } finally { fs.rmSync(note); }
+});
+
+test('the check accepts pages with Windows line endings, and still finds one that is out of date', () => {
+  const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'aval-site-crlf-'));
+  try {
+    fs.cpSync(__dirname, copy, { recursive: true, filter: source => !/^(\.git|\.claude|node_modules)$/.test(path.relative(__dirname, source)) && !/\.(exe|dmg|deb|AppImage)$/i.test(source) });
+    const windows = folder => fs.readdirSync(folder, { withFileTypes: true }).forEach(entry => {
+      const file = path.join(folder, entry.name);
+      if (entry.isDirectory()) windows(file);
+      else if (/\.(html|js|css|json|md|xml|txt)$/.test(entry.name)) fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/\r?\n/g, '\r\n'));
+    });
+    const check = () => spawnSync(process.execPath, ['check.js'], { cwd: copy, encoding: 'utf8' });
+    windows(copy);
+    const first = check();
+    assert.equal(first.status, 0, first.stderr);
+    windows(copy);
+    const page = path.join(copy, 'fr', 'index.html');
+    fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace('<h1', '<h1 data-old'));
+    const second = check();
+    assert.equal(second.status, 1);
+    assert.match(second.stderr, /^fr\/index\.html: was not up to date[^\n]*\n\n1 problem/);
+  } finally { fs.rmSync(copy, { recursive: true, force: true }); }
 });

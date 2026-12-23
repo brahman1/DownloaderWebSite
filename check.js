@@ -102,14 +102,16 @@ for (const key of PARTIAL_KEYS) {
 }
 
 // 3. The pages on disk are the ones the content produces, and their links resolve.
+// Compared without the line endings: Git may have turned them into Windows ones, which changes no page.
+const readPage = file => fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
 const before = new Map();
 const files = [];
 for (const content of all) for (const key of ['home', ...PAGE_KEYS, ...EXTRA_KEYS, ...PARTIAL_KEYS]) if (hasPage(content, key)) files.push([content, key, `${dirOf(content, key)}index.html`]);
-for (const [, , file] of files) before.set(file, fs.existsSync(path.join(ROOT, file)) ? fs.readFileSync(path.join(ROOT, file), 'utf8') : null);
+for (const [, , file] of files) before.set(file, fs.existsSync(path.join(ROOT, file)) ? readPage(file) : null);
 build();
 
 for (const [content, key, file] of files) {
-  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const html = readPage(file);
   if (before.get(file) !== html) fail(`${file}: was not up to date (rebuilt now, commit the result)`);
   const count = pattern => (html.match(pattern) || []).length;
   if (count(/<h1[ >]/g) !== 1) fail(`${file}: needs exactly one h1`);
