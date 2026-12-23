@@ -146,15 +146,15 @@
         <div class="panel"><span>Windows</span><b id="c-win">…</b></div>
         <div class="panel"><span>Mac Apple Silicon</span><b id="c-arm">…</b></div>
         <div class="panel"><span>Mac Intel</span><b id="c-x64">…</b></div>
-        <div class="panel" id="other-tile" hidden><span>Linux et autres</span><b id="c-other">…</b></div>
+        <div class="panel"><span>Linux</span><b id="c-linux">…</b></div>
         <div class="panel"><span>Extension (zip)</span><b id="c-ext">…</b></div>
       </div>
       <details>
         <summary>Détail par version</summary>
         <div class="stats-scroll" tabindex="0" role="region" aria-label="Détail par version">
           <table class="stats-table" id="versions">
-            <thead><tr><th>Version</th><th>Publiée le</th><th>Windows</th><th>Mac</th><th>Extension</th><th>Total</th></tr></thead>
-            <tbody id="rows"><tr><td colspan="6">Chargement…</td></tr></tbody>
+            <thead><tr><th>Version</th><th>Publiée le</th><th>Windows</th><th>Mac</th><th>Linux</th><th>Extension</th><th>Total</th></tr></thead>
+            <tbody id="rows"><tr><td colspan="7">Chargement…</td></tr></tbody>
           </table>
         </div>
       </details>
@@ -176,31 +176,30 @@
       const KEY = 'aval-stats-history';
       const fmt = n => n.toLocaleString('fr-FR');
       const $ = id => document.getElementById(id);
-      const kind = name => /\.(sha256|blockmap|yml)$/i.test(name) ? null
+      const kind = name => /\.(sha256|blockmap|yml|sig)$/i.test(name) ? null
         : /arm64\.dmg$/i.test(name) ? 'arm' : /x64\.dmg$/i.test(name) ? 'x64'
-        : /\.exe$/i.test(name) ? 'win' : /extension.*\.zip$/i.test(name) ? 'ext' : 'other';
+        : /\.(deb|AppImage|rpm)$/i.test(name) ? 'linux' : /\.exe$/i.test(name) ? 'win' : /extension.*\.zip$/i.test(name) ? 'ext' : 'other';
       const today = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD, local time
 
       function readHistory() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
 
       function render(releases) {
-        const sum = { win: 0, arm: 0, x64: 0, ext: 0, other: 0 };
+        const sum = { win: 0, arm: 0, x64: 0, linux: 0, ext: 0, other: 0 };
         const rows = releases.map(release => {
-          const own = { win: 0, arm: 0, x64: 0, ext: 0, other: 0 };
+          const own = { win: 0, arm: 0, x64: 0, linux: 0, ext: 0, other: 0 };
           for (const asset of release.assets) { const k = kind(asset.name); if (k) { own[k] += asset.download_count; sum[k] += asset.download_count; } }
-          const total = own.win + own.arm + own.x64 + own.ext + own.other;
+          const total = own.win + own.arm + own.x64 + own.linux + own.ext + own.other;
           const date = new Date(release.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
-          return `<tr><td><b>${release.tag_name}</b></td><td>${date}</td><td>${fmt(own.win)}</td><td>${fmt(own.arm + own.x64)}</td><td>${fmt(own.ext)}</td><td><b>${fmt(total)}</b></td></tr>`;
+          return `<tr><td><b>${release.tag_name}</b></td><td>${date}</td><td>${fmt(own.win)}</td><td>${fmt(own.arm + own.x64)}</td><td>${fmt(own.linux)}</td><td>${fmt(own.ext)}</td><td><b>${fmt(total)}</b></td></tr>`;
         });
-        const total = sum.win + sum.arm + sum.x64 + sum.ext + sum.other;
+        const total = sum.win + sum.arm + sum.x64 + sum.linux + sum.ext + sum.other;
         $('total').textContent = fmt(total);
         $('c-win').textContent = fmt(sum.win);
         $('c-arm').textContent = fmt(sum.arm);
         $('c-x64').textContent = fmt(sum.x64);
         $('c-ext').textContent = fmt(sum.ext);
-        $('c-other').textContent = fmt(sum.other);
-        $('other-tile').hidden = !sum.other;
-        $('rows').innerHTML = rows.join('') || '<tr><td colspan="6">Aucune version publiée.</td></tr>';
+        $('c-linux').textContent = fmt(sum.linux);
+        $('rows').innerHTML = rows.join('') || '<tr><td colspan="7">Aucune version publiée.</td></tr>';
 
         // Progress since the last visit, then today's figure replaces any earlier one of the same day.
         const history = readHistory();
