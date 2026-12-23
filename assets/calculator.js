@@ -23,13 +23,15 @@
 
   /**
    * What a person types, as a number: "4.5" and "4,5" are the same, "10 000" is ten thousand.
-   * NaN when it is not a number, or when it could be read two ways ("6,000" in English: 6 or 6000? "6 5": 6.5 or 65?).
+   * NaN when it is not a number, or when it could be read two ways ("6,000" in English: 6 or 6000? "6 5": 6.5 or 65?
+   * "6.000" in German, Spanish or Portuguese, where the dot groups thousands: 6 or 6000?).
    */
   function parse(text, language) {
     var clean = String(text).trim();
     if (/^\d{1,3}([ \u00a0\u202f]\d{3})+([.,]\d+)?$/.test(clean)) clean = clean.replace(/[ \u00a0\u202f]/g, '');
     if (!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(clean)) return NaN;
     if (/^en/.test(language || '') && /^[+-]?[1-9]\d{0,2},\d{3}$/.test(clean)) return NaN;
+    if (/^(de|es|pt)/.test(language || '') && /^[+-]?[1-9]\d{0,2}\.\d{3}$/.test(clean)) return NaN;
     return Number(clean.replace(',', '.'));
   }
 

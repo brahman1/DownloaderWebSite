@@ -319,12 +319,45 @@
     <loc>https://avaldownloader.com/stream-recording-size-calculator/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://avaldownloader.com/de/aufnahmegroesse-livestream-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://avaldownloader.com/es/calcular-tamano-grabacion-directo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://avaldownloader.com/pt-br/calcular-tamanho-gravacao-live/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
   </url>
   <url>
     <loc>https://avaldownloader.com/fr/calculer-taille-enregistrement-live/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://avaldownloader.com/de/aufnahmegroesse-livestream-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://avaldownloader.com/es/calcular-tamano-grabacion-directo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://avaldownloader.com/pt-br/calcular-tamanho-gravacao-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+  </url>
+  <url>
+    <loc>https://avaldownloader.com/de/aufnahmegroesse-livestream-berechnen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://avaldownloader.com/de/aufnahmegroesse-livestream-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://avaldownloader.com/es/calcular-tamano-grabacion-directo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://avaldownloader.com/pt-br/calcular-tamanho-gravacao-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+  </url>
+  <url>
+    <loc>https://avaldownloader.com/es/calcular-tamano-grabacion-directo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://avaldownloader.com/de/aufnahmegroesse-livestream-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://avaldownloader.com/es/calcular-tamano-grabacion-directo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://avaldownloader.com/pt-br/calcular-tamanho-gravacao-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+  </url>
+  <url>
+    <loc>https://avaldownloader.com/pt-br/calcular-tamanho-gravacao-live/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://avaldownloader.com/fr/calculer-taille-enregistrement-live/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://avaldownloader.com/de/aufnahmegroesse-livestream-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://avaldownloader.com/es/calcular-tamano-grabacion-directo/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://avaldownloader.com/pt-br/calcular-tamanho-gravacao-live/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avaldownloader.com/stream-recording-size-calculator/"/>
   </url>
   <url>

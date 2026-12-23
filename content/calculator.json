@@ -98,5 +98,155 @@
       { "h2": "Gardez de la place pour la fin", "p": ["À la fin d'un direct, Aval peut réécrire l'enregistrement en MP4, sans réencoder, et n'efface l'original qu'une fois le nouveau fichier contrôlé. Pour ce moment, prévoyez environ deux fois la taille de l'enregistrement. Si le direct a coupé et que plusieurs morceaux sont à assembler, prévoyez jusqu'à trois fois.", "La suite : [enregistrer un live automatiquement](page:live), ou sauvegarder un direct déjà terminé avec le guide [VOD Twitch](page:twitch) ou [VOD Kick](page:kick)."], "list": [] }
     ],
     "cta": { "h2": "Enregistrez le prochain direct sans être là", "p": "Aval est un logiciel pour ordinateur : Windows, Mac et Linux. Essai Pro de 14 jours, puis une version gratuite qui enregistre un live à la fois." }
+  },
+  "de": {
+    "slug": "aufnahmegroesse-livestream-berechnen",
+    "title": "Größe einer Livestream-Aufnahme berechnen (GB) | Aval",
+    "description": "Berechne, wie viel Speicherplatz eine Livestream-Aufnahme braucht: nach Bitrate, Dauer und Anzahl der Streams. Kostenlos im Browser, nichts wird gesendet.",
+    "breadcrumb": "Aufnahmegröße berechnen",
+    "cardTitle": "Größe einer Aufnahme berechnen",
+    "h1": "Wie viel Speicherplatz braucht die Aufnahme eines Livestreams?",
+    "lead": "Gib die Bitrate und die Dauer ein. Bei 6 Mbit/s, einer üblichen Einstellung für 1080p mit 60 Bildern pro Sekunde, braucht eine Stunde 2,7 GB.",
+    "formTitle": "Deine Aufnahme",
+    "fields": {
+      "bitrate": { "label": "Gesamtbitrate, Bild und Ton", "unit": "Mbit/s", "hint": "6000 kbit/s sind 6 Mbit/s. Kennst du beide Werte einzeln, zähle sie zusammen: 6 + 0,16 = 6,16.", "error": "Gib eine Bitrate über 0 ein, bis 1000 Mbit/s, ohne Tausenderpunkt (6000 kbit/s sind 6)." },
+      "hours": { "label": "Stunden", "unit": "h", "error": "Gib eine Stundenzahl von 0 bis 8760 ein, ohne Tausenderpunkt." },
+      "minutes": { "label": "Minuten", "unit": "min", "error": "Gib eine ganze Zahl von Minuten ein, von 0 bis 59." },
+      "sessions": { "label": "Anzahl der Aufnahmen dieser Dauer", "unit": "", "hint": "Mehrere Streams oder mehrere Kanäle.", "error": "Gib eine ganze Zahl von Aufnahmen ein, von 1 bis 10000, ohne Tausenderpunkt." },
+      "margin": { "label": "Sicherheitsreserve (optional)", "unit": "%", "hint": "Für einen Stream, der länger läuft als geplant.", "error": "Gib eine Reserve von 0 bis 500 % ein." }
+    },
+    "durationLegend": "Dauer einer Aufnahme",
+    "noDuration": "Gib eine Dauer über null ein.",
+    "reset": "Zurücksetzen",
+    "resultTitle": "Ergebnis",
+    "raw": "Größe der Aufnahmen",
+    "advised": "Freizuhaltender Platz, Reserve eingerechnet",
+    "gib": "von Windows angezeigt als",
+    "waiting": "Korrigiere das rot markierte Feld, um das Ergebnis zu sehen.",
+    "spoken": "Größe der Aufnahmen: {raw} Gigabyte. Freizuhaltender Platz: {advised} Gigabyte.",
+    "tiny": "weniger als {n}",
+    "unit": "GB",
+    "gibUnit": "GB (GiB)",
+    "private": "Die Berechnung läuft in dieser Seite. Nichts wird gesendet oder gespeichert.",
+    "table": {
+      "h2": "Größe nach Bitrate und Dauer",
+      "intro": "Eine Aufnahme, ohne Reserve, in dezimalen Gigabyte (GB).",
+      "bitrate": "Gesamtbitrate",
+      "hour": "{n} h",
+      "names": { "3": "720p, 30 fps", "4.5": "720p60 oder 1080p30", "6": "1080p, 60 fps", "8": "", "12": "" },
+      "note": "Die Formate neben 3, 4,5 und 6 Mbit/s sind die Bildbitraten aus den [Übertragungsrichtlinien von Twitch](https://help.twitch.tv/s/article/broadcasting-guidelines?language=de), gelesen im Dezember 2026. Der Ton kommt mit bis zu 0,16 Mbit/s hinzu."
+    },
+    "formula": {
+      "h2": "Die Formel",
+      "p": ["Größe in GB = Bitrate in Mbit/s × Stunden × 0,45 × Anzahl der Aufnahmen. Danach mit (1 + Reserve ÷ 100) multiplizieren.", "Woher die 0,45 kommt: Eine Stunde hat 3600 Sekunden, und 8 Bit sind ein Byte. 1 Mbit/s über eine Stunde ergibt also 3600 ÷ 8 = 450 Megabyte, das sind 0,45 GB."],
+      "example": "Beispiel: 8 Mbit/s über 2 h 30, drei Aufnahmen, 10 % Reserve: 8 × 2,5 × 0,45 × 3 = 27 GB, und 29,7 GB mit der Reserve."
+    },
+    "sections": [
+      { "h2": "Die Bitrate eines Streams herausfinden", "p": ["Am sichersten ist messen: Nimm den Kanal einmal auf und teile die Größe der Datei durch ihre Dauer. Eine einstündige Datei mit 2,7 GB bedeutet 2,7 ÷ 0,45 = 6 Mbit/s.", "Wenn du selbst streamst, steht der Wert in den Ausgabe-Einstellungen deiner Streaming-Software. Zähle Bild und Ton zusammen."], "list": [] },
+      { "h2": "GB oder GiB: warum Windows weniger anzeigt", "p": ["Diese Seite rechnet in dezimalen Gigabyte, wie das Etikett einer Festplatte: 1 GB sind 1.000.000.000 Byte. Windows und die Liste in Aval teilen durch 1.073.741.824 und schreiben trotzdem „GB“. Dieselbe Datei mit 10,8 GB wird deshalb als 10,06 GB angezeigt. Es fehlen keine Daten."], "list": [] },
+      { "h2": "Warum die echte Datei abweichen kann", "p": [], "list": ["Viele Streams haben eine variable Bitrate: Ein Standbild wiegt weniger als ein Spiel in Bewegung.", "Die Plattform kann eine niedrigere Qualität anbieten als die gesendete oder sie während des Streams wechseln.", "Der Container (MP4, TS) bringt einen kleinen eigenen Anteil mit."] },
+      { "h2": "Platz für das Ende der Aufnahme lassen", "p": ["Wenn ein Stream endet, kann Aval die Aufnahme ohne Neukodierung als MP4-Datei neu schreiben und löscht das Original erst, wenn die neue Datei geprüft ist. Plane für diesen Moment etwa die doppelte Größe der Aufnahme ein. Ist der Stream abgebrochen und müssen mehrere Teile zusammengefügt werden, plane bis zum Dreifachen ein.", "Der nächste Schritt: [Livestreams automatisch aufnehmen](page:live), oder einen bereits beendeten Stream mit der Anleitung für [Twitch-VODs](page:twitch) oder [Kick-VODs](page:kick) sichern."], "list": [] }
+    ],
+    "cta": { "h2": "Nimm den nächsten Stream auf, ohne dabei zu sein", "p": "Aval ist ein Programm für den Computer: Windows, Mac und Linux. 14 Tage Pro, danach eine kostenlose Version, die einen Livestream gleichzeitig aufnimmt." }
+  },
+  "es": {
+    "slug": "calcular-tamano-grabacion-directo",
+    "title": "Calcular el tamaño de la grabación de un directo (GB) | Aval",
+    "description": "Calcula el espacio en disco que ocupa la grabación de un directo según su tasa de bits, su duración y el número de directos. Gratis, no se envía nada.",
+    "breadcrumb": "Tamaño de una grabación",
+    "cardTitle": "Calcular el tamaño de una grabación",
+    "h1": "¿Cuánto espacio en disco ocupa la grabación de un directo?",
+    "lead": "Indica la tasa de bits y la duración. A 6 Mbit/s, un ajuste habitual para 1080p a 60 fotogramas por segundo, una hora ocupa 2,7 GB.",
+    "formTitle": "Tu grabación",
+    "fields": {
+      "bitrate": { "label": "Tasa de bits total, imagen y sonido", "unit": "Mbit/s", "hint": "6000 kbit/s son 6 Mbit/s. Si los conoces por separado, súmalos: 6 + 0,16 = 6,16.", "error": "Indica una tasa de bits superior a 0, hasta 1000 Mbit/s, sin punto de millares (6000 kbit/s son 6)." },
+      "hours": { "label": "Horas", "unit": "h", "error": "Indica un número de horas de 0 a 8760, sin punto de millares." },
+      "minutes": { "label": "Minutos", "unit": "min", "error": "Indica un número entero de minutos, de 0 a 59." },
+      "sessions": { "label": "Número de grabaciones de esa duración", "unit": "", "hint": "Varios directos o varios canales.", "error": "Indica un número entero de grabaciones, de 1 a 10000, sin punto de millares." },
+      "margin": { "label": "Margen de seguridad (opcional)", "unit": "%", "hint": "Para un directo que dura más de lo previsto.", "error": "Indica un margen de 0 a 500 %." }
+    },
+    "durationLegend": "Duración de una grabación",
+    "noDuration": "Indica una duración superior a cero.",
+    "reset": "Restablecer",
+    "resultTitle": "Resultado",
+    "raw": "Tamaño de las grabaciones",
+    "advised": "Espacio que conviene dejar libre, con el margen",
+    "gib": "Windows lo muestra como",
+    "waiting": "Corrige el campo marcado en rojo para ver el resultado.",
+    "spoken": "Tamaño de las grabaciones: {raw} gigabytes. Espacio que conviene dejar libre: {advised} gigabytes.",
+    "tiny": "menos de {n}",
+    "unit": "GB",
+    "gibUnit": "GB (GiB)",
+    "private": "El cálculo se hace en esta página. No se envía ni se guarda nada.",
+    "table": {
+      "h2": "Tamaño según la tasa de bits y la duración",
+      "intro": "Una grabación, sin margen, en gigabytes decimales (GB).",
+      "bitrate": "Tasa de bits total",
+      "hour": "{n} h",
+      "names": { "3": "720p, 30 fps", "4.5": "720p60 o 1080p30", "6": "1080p, 60 fps", "8": "", "12": "" },
+      "note": "Los formatos indicados junto a 3, 4,5 y 6 Mbit/s son las tasas de bits de imagen de las [directrices de transmisión de Twitch](https://help.twitch.tv/s/article/broadcasting-guidelines?language=es), consultadas en diciembre de 2026. El sonido añade hasta 0,16 Mbit/s."
+    },
+    "formula": {
+      "h2": "La fórmula",
+      "p": ["Tamaño en GB = tasa de bits en Mbit/s × horas × 0,45 × número de grabaciones. Después, multiplica por (1 + margen ÷ 100).", "De dónde sale el 0,45: una hora tiene 3600 segundos, y 8 bits forman un byte. 1 Mbit/s durante una hora da, por tanto, 3600 ÷ 8 = 450 megabytes, es decir, 0,45 GB."],
+      "example": "Ejemplo: 8 Mbit/s durante 2 h 30, tres grabaciones, 10 % de margen: 8 × 2,5 × 0,45 × 3 = 27 GB, y 29,7 GB con el margen."
+    },
+    "sections": [
+      { "h2": "Averiguar la tasa de bits de un directo", "p": ["Lo más seguro es medir: graba el canal una vez y divide el tamaño del archivo entre su duración. Un archivo de una hora de 2,7 GB da 2,7 ÷ 0,45 = 6 Mbit/s.", "Si eres tú quien emite, la cifra está en los ajustes de salida de tu programa de streaming. Suma la imagen y el sonido."], "list": [] },
+      { "h2": "GB o GiB: por qué Windows muestra menos", "p": ["Esta página cuenta en gigabytes decimales, como la etiqueta de un disco duro: 1 GB son 1.000.000.000 bytes. Windows, y la lista de Aval, dividen entre 1.073.741.824 y escriben igualmente «GB». El mismo archivo de 10,8 GB aparece, por tanto, como 10,06 GB. No falta ningún dato."], "list": [] },
+      { "h2": "Por qué el archivo real puede ser distinto", "p": [], "list": ["Muchos directos tienen una tasa de bits variable: una pantalla fija pesa menos que un juego en movimiento.", "La plataforma puede ofrecer una calidad inferior a la que se envió, o cambiarla durante el directo.", "El contenedor (MP4, TS) añade una pequeña parte propia."] },
+      { "h2": "Deja sitio para el final de la grabación", "p": ["Cuando termina un directo, Aval puede reescribir la grabación como archivo MP4, sin recodificar, y solo borra el original cuando el nuevo archivo está comprobado. Para ese momento, prevé unas dos veces el tamaño de la grabación. Si el directo se cortó y hay que unir varios trozos, prevé hasta tres veces.", "El paso siguiente: [grabar directos automáticamente](page:live), o guardar un directo ya terminado con la guía de [VOD de Twitch](page:twitch) o de [VOD de Kick](page:kick)."], "list": [] }
+    ],
+    "cta": { "h2": "Graba el próximo directo sin estar delante", "p": "Aval es un programa de escritorio para Windows, Mac y Linux. 14 días de Pro y, después, una versión gratuita que graba un directo a la vez." }
+  },
+  "pt-br": {
+    "slug": "calcular-tamanho-gravacao-live",
+    "title": "Calcular o tamanho da gravação de uma live (GB) | Aval",
+    "description": "Calcule o espaço em disco que a gravação de uma live ocupa, conforme a taxa de bits, a duração e o número de lives. Grátis, na própria página, nada é enviado.",
+    "breadcrumb": "Tamanho de uma gravação",
+    "cardTitle": "Calcular o tamanho de uma gravação",
+    "h1": "Quanto espaço em disco a gravação de uma live ocupa?",
+    "lead": "Informe a taxa de bits e a duração. A 6 Mbit/s, um ajuste comum para 1080p a 60 quadros por segundo, uma hora ocupa 2,7 GB.",
+    "formTitle": "Sua gravação",
+    "fields": {
+      "bitrate": { "label": "Taxa de bits total, imagem e som", "unit": "Mbit/s", "hint": "6000 kbit/s são 6 Mbit/s. Se você conhece os dois valores separados, some: 6 + 0,16 = 6,16.", "error": "Informe uma taxa de bits acima de 0, até 1000 Mbit/s, sem ponto de milhar (6000 kbit/s são 6)." },
+      "hours": { "label": "Horas", "unit": "h", "error": "Informe um número de horas de 0 a 8760, sem ponto de milhar." },
+      "minutes": { "label": "Minutos", "unit": "min", "error": "Informe um número inteiro de minutos, de 0 a 59." },
+      "sessions": { "label": "Número de gravações com essa duração", "unit": "", "hint": "Várias lives ou vários canais.", "error": "Informe um número inteiro de gravações, de 1 a 10000, sem ponto de milhar." },
+      "margin": { "label": "Margem de segurança (opcional)", "unit": "%", "hint": "Para uma live que dura mais do que o previsto.", "error": "Informe uma margem de 0 a 500 %." }
+    },
+    "durationLegend": "Duração de uma gravação",
+    "noDuration": "Informe uma duração acima de zero.",
+    "reset": "Redefinir",
+    "resultTitle": "Resultado",
+    "raw": "Tamanho das gravações",
+    "advised": "Espaço a manter livre, com a margem",
+    "gib": "o Windows mostra como",
+    "waiting": "Corrija o campo marcado em vermelho para ver o resultado.",
+    "spoken": "Tamanho das gravações: {raw} gigabytes. Espaço a manter livre: {advised} gigabytes.",
+    "tiny": "menos de {n}",
+    "unit": "GB",
+    "gibUnit": "GB (GiB)",
+    "private": "O cálculo é feito nesta página. Nada é enviado nem guardado.",
+    "table": {
+      "h2": "Tamanho conforme a taxa de bits e a duração",
+      "intro": "Uma gravação, sem margem, em gigabytes decimais (GB).",
+      "bitrate": "Taxa de bits total",
+      "hour": "{n} h",
+      "names": { "3": "720p, 30 fps", "4.5": "720p60 ou 1080p30", "6": "1080p, 60 fps", "8": "", "12": "" },
+      "note": "Os formatos indicados ao lado de 3, 4,5 e 6 Mbit/s são as taxas de bits de imagem das [diretrizes de transmissão da Twitch](https://help.twitch.tv/s/article/broadcasting-guidelines?language=pt_BR), consultadas em dezembro de 2026. O som acrescenta até 0,16 Mbit/s."
+    },
+    "formula": {
+      "h2": "A fórmula",
+      "p": ["Tamanho em GB = taxa de bits em Mbit/s × horas × 0,45 × número de gravações. Depois, multiplique por (1 + margem ÷ 100).", "De onde vem o 0,45: uma hora tem 3600 segundos, e 8 bits formam um byte. 1 Mbit/s durante uma hora dá, portanto, 3600 ÷ 8 = 450 megabytes, ou seja, 0,45 GB."],
+      "example": "Exemplo: 8 Mbit/s durante 2 h 30, três gravações, 10 % de margem: 8 × 2,5 × 0,45 × 3 = 27 GB, e 29,7 GB com a margem."
+    },
+    "sections": [
+      { "h2": "Descobrir a taxa de bits de uma live", "p": ["O mais seguro é medir: grave o canal uma vez e divida o tamanho do arquivo pela duração. Um arquivo de uma hora com 2,7 GB dá 2,7 ÷ 0,45 = 6 Mbit/s.", "Se é você quem transmite, o número está nas configurações de saída do seu programa de streaming. Some a imagem e o som."], "list": [] },
+      { "h2": "GB ou GiB: por que o Windows mostra menos", "p": ["Esta página conta em gigabytes decimais, como a etiqueta de um HD: 1 GB são 1.000.000.000 bytes. O Windows, e a lista do Aval, dividem por 1.073.741.824 e mesmo assim escrevem “GB”. O mesmo arquivo de 10,8 GB aparece, portanto, como 10,06 GB. Não falta nenhum dado."], "list": [] },
+      { "h2": "Por que o arquivo real pode ser diferente", "p": [], "list": ["Muitas lives têm taxa de bits variável: uma tela parada pesa menos do que um jogo em movimento.", "A plataforma pode oferecer uma qualidade inferior à que foi enviada, ou mudá-la durante a live.", "O contêiner (MP4, TS) acrescenta uma pequena parte própria."] },
+      { "h2": "Deixe espaço para o fim da gravação", "p": ["Quando uma live termina, o Aval pode reescrever a gravação como arquivo MP4, sem recodificar, e só apaga o original depois que o novo arquivo foi conferido. Para esse momento, reserve cerca de duas vezes o tamanho da gravação. Se a live caiu e for preciso juntar vários trechos, reserve até três vezes.", "O próximo passo: [gravar lives automaticamente](page:live), ou salvar uma live que já terminou com o guia de [VOD da Twitch](page:twitch) ou de [VOD do Kick](page:kick)."], "list": [] }
+    ],
+    "cta": { "h2": "Grave a próxima live sem estar presente", "p": "O Aval é um programa para computador: Windows, Mac e Linux. 14 dias de Pro e, depois, uma versão gratuita que grava uma live por vez." }
   }
 }

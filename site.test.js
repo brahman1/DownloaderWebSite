@@ -43,6 +43,8 @@ test('both decimal separators are read, in both languages', () => {
 
 test('a number that could mean two things is refused rather than guessed', () => {
   assert.ok(Number.isNaN(calculator.parse('6,000', 'en')));
+  for (const language of ['de', 'es', 'pt-BR']) { assert.ok(Number.isNaN(calculator.parse('6.000', language)), language); assert.equal(calculator.parse('6,5', language), 6.5); assert.equal(calculator.parse('6.16', language), 6.16); }
+  assert.equal(calculator.parse('6.000', 'fr'), 6);
 });
 
 test('spaces group thousands, and nothing else', () => {
@@ -93,7 +95,7 @@ test('links in the texts: one page of the site or one https address, or the buil
   assert.equal(rich(en, '', '[x](https://example.com/?a=1&b="2")').includes('"2"'), false);
   assert.match(rich(en, '', '[x](https://example.com/a)'), /^<a href="https:\/\/example\.com\/a" rel="noopener">x<\/a>$/);
   for (const text of ['[x](page:ui)', '[x](page:lang)', '[x](page:nowhere)', '[x](javascript:alert)', '[x](http://example.com)', '[x](https://example.com/a_(b))']) assert.throws(() => rich(en, '', text), undefined, text);
-  assert.throws(() => rich(de, '', '[x](page:calculator)'), /does not exist in this language/);
+  assert.match(rich(de, '../', '[x](page:calculator)'), /^<a href="\.\.\/de\/aufnahmegroesse-livestream-berechnen\/">x<\/a>$/);
 });
 
 test('results are written the way each language writes them', () => {

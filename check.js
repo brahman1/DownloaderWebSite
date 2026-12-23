@@ -32,7 +32,7 @@ function compare(a, b, where, code) {
 }
 
 // The same figures in every language: a price, a limit or a delay changed in one of them only is a mistake.
-// Two texts differ on purpose: the screenshots were taken separately, and the calculator exists in English and French only.
+// Two texts differ on purpose: the screenshots were taken separately, and the live guide's size paragraph is older in German, Spanish and Portuguese (it also gives the size per hour).
 const OWN_FIGURES = ['content.ui.alts.panel', 'content.pages.live.sections[5].p[0]'];
 const figures = text => [...new Set(text.replace(/\]\([^)]*\)/g, ']').replace(/(\d)[.,\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d) ?h ?(\d\d)(?!\d)/g, '$1:$2').match(/\d+(?:[.:]\d+)*/g) || [])].sort().join(' ');
 function compareFigures(a, b, where, code) {
