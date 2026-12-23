@@ -9,12 +9,17 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const calculator = require('./assets/calculator.js');
 const audit = require('./seo-audit.js');
-const { loadContent, rich } = require('./build.js');
+const { loadContent, rich, PRICING } = require('./build.js');
 const texts5 = require('./content/calculator.json');
 
 const near = (value, expected) => assert.ok(Math.abs(value - expected) < 1e-9, `${value} instead of ${expected}`);
 const size = (bitrate, hours, minutes = 0, sessions = 1, margin = 0) => calculator.compute({ bitrate, hours, minutes, sessions, margin });
 const texts = values => ({ bitrate: '6', hours: '4', minutes: '0', sessions: '1', margin: '0', ...values });
+
+// A price is a decision of the publisher: changing it means changing this line too, on purpose.
+test('the prices are the ones decided: 19 EUR for one year, 39 EUR for life', () => {
+  assert.deepEqual(PRICING, { year: 19, life: 39, currency: 'EUR' });
+});
 
 test('6 Mbit/s for four hours is 10.8 GB, and the margin comes on top', () => {
   near(size(6, 4).raw, 10.8);

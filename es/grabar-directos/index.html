@@ -39,7 +39,7 @@
   <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aval","item":"https://avaldownloader.com/es/"},{"@type":"ListItem","position":2,"name":"Grabar directos","item":"https://avaldownloader.com/es/grabar-directos/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Mi equipo tiene que estar encendido?","acceptedAnswer":{"@type":"Answer","text":"Sí. La grabación se hace en tu PC, así que debe estar encendido, conectado y sin suspender. La ventana de Aval puede estar cerrada."}},{"@type":"Question","name":"¿Puede Aval grabar varios directos al mismo tiempo?","acceptedAnswer":{"@type":"Answer","text":"Con Aval Pro, sí, hasta 10: cada grabación ocupa una de las descargas simultáneas. De forma predeterminada, Aval permite 3; puedes subir a 10 en los ajustes. La versión gratuita graba un directo a la vez."}},{"@type":"Question","name":"¿Puedo grabar directos solo para suscriptores?","acceptedAnswer":{"@type":"Answer","text":"Sí, si estás suscrito: inicia sesión en el sitio una sola vez dentro de Aval, con tu propia cuenta."}},{"@type":"Question","name":"¿Puedo grabar cualquier canal?","acceptedAnswer":{"@type":"Answer","text":"Graba solo aquello que tengas derecho a conservar: tus propios directos o aquellos cuyo autor lo permita."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Mi equipo tiene que estar encendido?","acceptedAnswer":{"@type":"Answer","text":"Sí. La grabación se hace en tu PC, así que debe estar encendido, conectado y sin suspender. La ventana de Aval puede estar cerrada, mientras el ajuste «Keep running when the window is closed» esté activado, como lo está por defecto."}},{"@type":"Question","name":"¿Puede Aval grabar varios directos al mismo tiempo?","acceptedAnswer":{"@type":"Answer","text":"Con Aval Pro, sí, hasta 10: cada grabación ocupa una de las descargas simultáneas. De forma predeterminada, Aval permite 3; puedes subir a 10 en los ajustes. La versión gratuita graba un directo a la vez."}},{"@type":"Question","name":"Ventana cerrada, sesión bloqueada, suspensión: ¿qué sigue grabando?","acceptedAnswer":{"@type":"Answer","text":"Con el ajuste «Keep running when the window is closed», activado por defecto, cerrar la ventana no cambia nada: Aval sigue comprobando y grabando desde su icono junto al reloj, o en la barra de menús. Si desactivaste ese ajuste, cerrar la ventana cierra Aval en Windows y Linux. Bloquear la sesión tampoco cambia nada. En suspensión o hibernación no se comprueba ni se graba nada: un portátil suele suspenderse al cerrar la tapa. Si sales de Aval o apagas el equipo, no se graba nada."}},{"@type":"Question","name":"¿Puedo grabar directos solo para suscriptores?","acceptedAnswer":{"@type":"Answer","text":"Sí, si estás suscrito: inicia sesión en el sitio una sola vez dentro de Aval, con tu propia cuenta."}},{"@type":"Question","name":"¿Puedo grabar cualquier canal?","acceptedAnswer":{"@type":"Answer","text":"Graba solo aquello que tengas derecho a conservar: tus propios directos o aquellos cuyo autor lo permita."}}]}</script>
   <script src="../../assets/site.js" defer></script>
 </head>
 <body>
@@ -88,7 +88,7 @@
         <ol class="steps" aria-labelledby="steps-title">
           <li><strong>Añade el canal</strong><span>En «Channels», pega el enlace del canal o importa de una vez los canales que sigues en Twitch.</span></li>
           <li><strong>Marca «Record its lives»</strong><span>Elige después cada cuánto comprueba Aval: desde cada 30 segundos hasta cada 10 minutos.</span></li>
-          <li><strong>Deja Aval en marcha y el ordenador despierto</strong><span>Puedes cerrar la ventana: Aval se queda junto al reloj, o en la barra de menús en un Mac. Desactiva la suspensión automática: un ordenador suspendido no graba nada.</span></li>
+          <li><strong>Deja Aval en marcha y el ordenador despierto</strong><span>Puedes cerrar la ventana: con el ajuste por defecto, Aval se queda junto al reloj, o en la barra de menús en un Mac. Desactiva la suspensión automática: un ordenador suspendido no graba nada.</span></li>
           <li><strong>Comprueba y encuentra el archivo</strong><span>Mientras graba, el canal muestra «Recording» y el directo está en la cola. Cuando termina, abre el archivo o su carpeta desde su línea.</span></li>
         </ol>
       </div>
@@ -115,7 +115,8 @@
       </div>
       <div class="block">
         <h2>Funciona cuando no estás</h2>
-        <p>Aval puede iniciarse con el ordenador, se queda junto al reloj o en la barra de menús y muestra ahí su progreso. El ordenador solo tiene que estar encendido, despierto y conectado.</p>
+        <p>Aval puede iniciarse con el ordenador. Con el ajuste por defecto, se queda junto al reloj o en la barra de menús cuando cierras su ventana, y muestra ahí su progreso. El ordenador solo tiene que estar encendido, despierto y conectado.</p>
+        <p>Sin scripts, sin línea de comandos y sin servidor: Aval es una aplicación de escritorio y todo se configura desde su ventana.</p>
       </div>
       <div class="block">
         <h2>Vigilar un canal no es grabarlo</h2>
@@ -142,11 +143,12 @@
       <div class="limits">
         <h2 id="limits-title">Lo que hace falta para que funcione</h2>
         <ul>
-          <li>El ordenador tiene que estar encendido, conectado y sin suspender, con Aval en marcha. La ventana puede estar cerrada.</li>
+          <li>El ordenador tiene que estar encendido, conectado y sin suspender, con Aval en marcha. La ventana puede estar cerrada: Aval sigue en segundo plano, un ajuste activado por defecto.</li>
           <li>Aval comprueba los canales a intervalos regulares: la grabación empieza en la comprobación que sigue al inicio del directo, no necesariamente en su primer segundo.</li>
           <li>Tras un corte del directo o de tu conexión, Aval se reconecta y une las partes. Lo emitido durante el corte puede faltar.</li>
           <li>Los canales se graban hasta en 1080p, en ambas versiones.</li>
           <li>Graba solo tus propios directos o aquellos cuyo autor lo permita.</li>
+          <li>Fallo conocido de la versión 1.7.9: tras una primera grabación, los siguientes directos del mismo canal se pierden hasta que reinicias Aval, y puede que no se encuentre el directo de un canal de YouTube vigilado. Ambos están corregidos en la próxima versión. Hasta entonces, reinicia Aval después de cada grabación.</li>
         </ul>
       </div>
     </section>
@@ -156,11 +158,15 @@
       <div class="faq-list">
         <details open>
           <summary>¿Mi equipo tiene que estar encendido?</summary>
-          <p>Sí. La grabación se hace en tu PC, así que debe estar encendido, conectado y sin suspender. La ventana de Aval puede estar cerrada.</p>
+          <p>Sí. La grabación se hace en tu PC, así que debe estar encendido, conectado y sin suspender. La ventana de Aval puede estar cerrada, mientras el ajuste «Keep running when the window is closed» esté activado, como lo está por defecto.</p>
         </details>
         <details>
           <summary>¿Puede Aval grabar varios directos al mismo tiempo?</summary>
           <p>Con Aval Pro, sí, hasta 10: cada grabación ocupa una de las descargas simultáneas. De forma predeterminada, Aval permite 3; puedes subir a 10 en los ajustes. La versión gratuita graba un directo a la vez.</p>
+        </details>
+        <details>
+          <summary>Ventana cerrada, sesión bloqueada, suspensión: ¿qué sigue grabando?</summary>
+          <p>Con el ajuste «Keep running when the window is closed», activado por defecto, cerrar la ventana no cambia nada: Aval sigue comprobando y grabando desde su icono junto al reloj, o en la barra de menús. Si desactivaste ese ajuste, cerrar la ventana cierra Aval en Windows y Linux. Bloquear la sesión tampoco cambia nada. En suspensión o hibernación no se comprueba ni se graba nada: un portátil suele suspenderse al cerrar la tapa. Si sales de Aval o apagas el equipo, no se graba nada.</p>
         </details>
         <details>
           <summary>¿Puedo grabar directos solo para suscriptores?</summary>

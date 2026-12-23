@@ -108,7 +108,10 @@ const before = new Map();
 const files = [];
 for (const content of all) for (const key of ['home', ...PAGE_KEYS, ...EXTRA_KEYS, ...PARTIAL_KEYS]) if (hasPage(content, key)) files.push([content, key, `${dirOf(content, key)}index.html`]);
 for (const [, , file] of files) before.set(file, fs.existsSync(path.join(ROOT, file)) ? readPage(file) : null);
+// The sitemap and the error page come from the same build: an old copy on disk is a fault too.
+const alsoBuilt = ['sitemap.xml', '404.html'].map(file => [file, fs.existsSync(path.join(ROOT, file)) ? readPage(file) : null]);
 build();
+for (const [file, was] of alsoBuilt) if (was !== readPage(file)) fail(`${file}: was not up to date (rebuilt now, commit the result)`);
 
 for (const [content, key, file] of files) {
   const html = readPage(file);
@@ -148,6 +151,12 @@ for (const [content] of files.filter(([, key]) => key === 'download')) if (sitem
 if (!fs.existsSync(path.join(ROOT, '404.html'))) fail('404.html is missing');
 // The private download counter must stay out of search engines.
 if (!/<meta name="robots" content="noindex, nofollow">/.test(fs.readFileSync(path.join(ROOT, 'stats.html'), 'utf8'))) fail('stats.html: must not be indexed');
+// Every offer of the site, and the app's "Buy Aval Pro" button, open buy/: it sends to the one shop page and to nothing else.
+const SHOP = 'https://gumroad.com/l/vlgzrh';
+const buyPage = fs.readFileSync(path.join(ROOT, 'buy/index.html'), 'utf8');
+const shopLinks = buyPage.match(/https?:\/\/[^"'\s<)]+/g) || [];
+if (shopLinks.length < 3 || shopLinks.some(link => link !== SHOP)) fail(`buy/index.html: the redirection, the script and the link must all be ${SHOP}`);
+if (!/<meta name="robots" content="noindex">/.test(buyPage)) fail('buy/index.html: must not be indexed');
 if (sitemap.includes('stats.html')) fail('sitemap.xml: stats.html is private');
 for (const extra of ['privacy.html', '404.html']) if (/github\.com\/brahman1\/DownloaderWebSite\/(issues|tree|blob)/.test(fs.readFileSync(path.join(ROOT, extra), 'utf8'))) fail(`${extra}: links to the GitHub repository`);
 
