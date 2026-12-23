@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Téléchargements | Aval</title>
+  <title>Téléchargements et visites | Aval</title>
   <!-- Private page: not linked from the site, not in the sitemap, not indexed. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
@@ -24,6 +24,7 @@
     .stats-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     #days { min-width: 0; }
     .stats-note { font-size: 15px; opacity: .8; margin-top: 28px; }
+    .stats-visits { display: block; width: 100%; height: 1000px; margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
     .stats-error { color: #d14343; font-weight: 600; }
   </style>
 </head>
@@ -38,6 +39,7 @@
       <div class="stats-bar">
         <h1 style="margin:0">Téléchargements</h1>
         <button class="btn" id="refresh" type="button">Actualiser</button>
+        <a class="btn btn-secondary" href="#visites">Voir les visites</a>
         <span id="updated" class="stats-note" style="margin:0"></span>
       </div>
       <div class="stats-total" id="total" aria-live="polite">…</div>
@@ -68,7 +70,18 @@
         </table>
       </div>
 
-      <p class="stats-note">Les chiffres viennent de GitHub, qui compte chaque téléchargement d'un fichier de release : ceux du site, mais aussi les mises à jour faites depuis l'app, tes propres tests et certains robots. Ce sont donc des téléchargements, pas des personnes.</p>
+      <p class="stats-note">Ces chiffres viennent de GitHub, qui compte chaque téléchargement d'un fichier de release : ceux du site, mais aussi les mises à jour faites depuis l'app, tes propres tests et certains robots. Ce sont donc des téléchargements, pas des personnes.</p>
+
+      <h2 id="visites" style="margin-top:56px">Visites du site</h2>
+      <p class="stats-note" id="visits-off" style="margin-top:0">Le compteur de visites n'est pas encore activé.</p>
+      <div id="visits" hidden>
+        <p class="stats-note" style="margin-top:0">Pages vues heure par heure, provenance, pays, navigateur, système et taille d'écran. Les visites de la page « download/ » (et de ses traductions) donnent aussi l'heure des téléchargements lancés depuis le site. Ce tableau demande ta connexion à GoatCounter.</p>
+        <div class="stats-bar" style="margin-top:16px">
+          <a class="btn btn-primary" id="visits-link" target="_blank" rel="noopener">Ouvrir le tableau complet</a>
+          <button class="btn btn-secondary" type="button" data-visits-off="Ne pas compter mes visites" data-visits-on="Compter à nouveau mes visites" data-done="Tes visites ne sont pas comptées dans ce navigateur." hidden>Ne pas compter mes visites</button> <span role="status"></span>
+        </div>
+        <p class="stats-note">Si le cadre ci-dessous redemande sans cesse la connexion, ton navigateur bloque les cookies dans une page intégrée : passe par le bouton.</p>
+      </div>
     </section>
   </main>
   <script>
@@ -133,8 +146,37 @@
         }
       }
 
+      // The visits stay behind the GoatCounter login. Same name as VISITS.code in build.js; never put an access token here.
+      const VISITS_CODE = '';
+      if (VISITS_CODE) {
+        const dashboard = `https://${VISITS_CODE}.goatcounter.com/`;
+        $('visits-link').href = dashboard;
+        const frame = document.createElement('iframe');
+        frame.className = 'stats-visits';
+        frame.title = 'Tableau des visites (GoatCounter)';
+        frame.loading = 'lazy';
+        frame.src = dashboard;
+        $('visits').append(frame);
+        $('visits').hidden = false;
+        $('visits-off').hidden = true;
+      }
+
       $('refresh').addEventListener('click', load);
       load();
+    })();
+  </script>
+  <script>
+    // The visit counter reads this key and stays silent when it is "t".
+    (() => {
+      const KEY = 'skipgc';
+      const buttons = document.querySelectorAll('[data-visits-off]');
+      const off = () => { try { return localStorage.getItem(KEY) === 't'; } catch { return false; } };
+      const show = () => buttons.forEach(button => { button.textContent = off() ? button.dataset.visitsOn : button.dataset.visitsOff; button.nextElementSibling.textContent = off() ? button.dataset.done : ''; });
+      buttons.forEach(button => {
+        button.hidden = false;
+        button.addEventListener('click', () => { try { if (off()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, 't'); } catch { /* storage closed: nothing to remember */ } show(); });
+      });
+      show();
     })();
   </script>
 </body>

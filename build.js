@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const calculator = require('./assets/calculator.js');
 
 const ROOT = __dirname;
@@ -58,6 +59,22 @@ const SITE_ID = `${BASE}#website`;
 // The official profile of the app (it names avaldownloader.com as its site).
 const X_HANDLE = '@avaldownloader';
 const X_PROFILE = 'https://x.com/avaldownloader';
+// The visit counter (GoatCounter): no cookie, no IP address stored, totals per hour. `code` is the name chosen
+// for the account (<code>.goatcounter.com); empty, no page has the counter. stats.html holds the same name.
+// The script is a copy of https://gc.zgo.at/count.v5.js (ISC licence), unchanged: the site loads nothing from
+// another site, it only sends the count. check.js compares the copy with the hash GoatCounter publishes.
+// privacy.html (section 9) and the FAQ of the home pages say what it does: change them together.
+const VISITS = {
+  code: '',
+  script: 'assets/goatcounter.js',
+  sha384: 'atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ',
+  // The calculator says that nothing is sent: it is not counted.
+  skip: ['calculator'],
+};
+/** True for the text of the visit counter, to the last character: the only script allowed to send something. */
+const isVisitCounter = code => crypto.createHash('sha384').update(code.replace(/\r\n/g, '\n')).digest('base64') === VISITS.sha384;
+const visitCounter = (key, up) => (VISITS.code && !VISITS.skip.includes(key) ? `
+  <script data-goatcounter="https://${VISITS.code}.goatcounter.com/count" async src="${up}${VISITS.script}"></script>` : '');
 // The picture shown when a link is shared: the logo, the name and the queue. Its text is short and in English on every page.
 const SHARE_IMAGE = { file: 'assets/og.png', type: 'image/png', width: 1200, height: 630 };
 /**
@@ -237,7 +254,7 @@ ${iconLinks(up)}
   <script>(function (ua, c) { c.add('js'); if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) c.add('is-mobile'); else if (/Macintosh/.test(ua)) c.add('is-mac'); else if (/Linux/.test(ua)) c.add('is-linux'); })(navigator.userAgent, document.documentElement.classList);</script>
   <link rel="stylesheet" href="${up}style.css">
 ${extra.map(item => `  ${item}`).join('\n')}
-  <script src="${up}assets/site.js" defer></script>
+  <script src="${up}assets/site.js" defer></script>${visitCounter(key, up)}
 </head>`;
 }
 
@@ -1225,7 +1242,7 @@ function build() {
   return written;
 }
 
-module.exports = { build, loadContent, dirOf, urlOf, hasPage, versionsOf, ORDER, PAGE_KEYS, EXTRA_KEYS, PARTIAL_KEYS, PRICING, LIMITS, rich, BASE, DOWNLOAD, MAC, LINUX, EXTENSION, FILES };
+module.exports = { build, VISITS, isVisitCounter, loadContent, dirOf, urlOf, hasPage, versionsOf, ORDER, PAGE_KEYS, EXTRA_KEYS, PARTIAL_KEYS, PRICING, LIMITS, rich, BASE, DOWNLOAD, MAC, LINUX, EXTENSION, FILES };
 
 if (require.main === module) {
   const written = build();

@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { loadContent, dirOf, urlOf, hasPage, versionsOf, ORDER, PAGE_KEYS, EXTRA_KEYS, PARTIAL_KEYS, LIMITS, BASE, build } = require('./build.js');
+const { VISITS, isVisitCounter, loadContent, dirOf, urlOf, hasPage, versionsOf, ORDER, PAGE_KEYS, EXTRA_KEYS, PARTIAL_KEYS, LIMITS, BASE, build } = require('./build.js');
 const audit = require('./seo-audit.js');
 
 const ROOT = __dirname;
@@ -225,6 +225,27 @@ if (websites !== 1) fail(`the site must be described once (WebSite), found ${web
 for (const extra of ['privacy.html', '404.html']) if (!/rel="icon" href="[^"]*favicon\.ico"/.test(fs.readFileSync(path.join(ROOT, extra), 'utf8'))) fail(`${extra}: no link to favicon.ico`);
 // An IndexNow key file holds its own name and nothing else.
 for (const name of fs.readdirSync(ROOT)) if (/^[0-9a-f]{32}\.txt$/.test(name) && fs.readFileSync(path.join(ROOT, name), 'utf8') !== name.slice(0, 32)) fail(`${name}: must contain its own name without ".txt", and nothing else`);
+
+// The visit counter: only the script and the hash chosen in build.js, only on the pages that say so.
+const visitsCode = VISITS.code;
+if (visitsCode && !/^[a-z0-9][a-z0-9-]*$/.test(visitsCode)) fail('build.js: VISITS.code is the name before ".goatcounter.com", nothing else');
+const counted = html => (html.match(/<script[^>]*data-goatcounter=[^>]*>/g) || []);
+for (const [, key, file] of files) {
+  const scripts = counted(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+  const expected = visitsCode && !VISITS.skip.includes(key) ? 1 : 0;
+  if (scripts.length !== expected) fail(`${file}: ${scripts.length} visit counter(s), expected ${expected}`);
+  for (const script of scripts) if (!script.includes(`"https://${visitsCode}.goatcounter.com/count"`) || !script.includes(` src="${'../'.repeat(file.split('/').length - 1)}${VISITS.script}"`)) fail(`${file}: the visit counter is not the one of build.js`);
+}
+if (!isVisitCounter(fs.readFileSync(path.join(ROOT, VISITS.script), 'utf8'))) fail(`${VISITS.script}: is not the script GoatCounter published`);
+const statsPage = fs.readFileSync(path.join(ROOT, 'stats.html'), 'utf8');
+if (!statsPage.includes(`const VISITS_CODE = '${visitsCode}';`)) fail('stats.html: VISITS_CODE must be the name set in build.js');
+if (/access-token/.test(statsPage)) fail('stats.html: this page is public, an access token would open the visits to everyone');
+for (const extra of ['privacy.html', 'stats.html', '404.html', 'buy/index.html']) if (counted(fs.readFileSync(path.join(ROOT, extra), 'utf8')).length) fail(`${extra}: must not have the visit counter`);
+// A counter that the site does not mention would break its word.
+if (visitsCode) {
+  if ((fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8').match(/>GoatCounter<\/a>/g) || []).length !== 2) fail('privacy.html: must describe the visit counter in both languages');
+  for (const [index, content] of all.entries()) if (!content.home.faq.items.some(item => item.a.includes('GoatCounter'))) fail(`${ORDER[index]}: the FAQ must mention the visit counter`);
+}
 
 // 5. The built site read as a whole, the way a search engine does: titles, languages, links, data blocks, sitemap.
 for (const problem of audit.problems(ROOT)) fail(problem);
