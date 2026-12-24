@@ -82,6 +82,8 @@ const SHARE_IMAGE = { file: 'assets/og.png', type: 'image/png', width: 1200, hei
  * so replacing the file is enough. chapters: where each step listed under the player starts, in seconds,
  * in the order of home.demo.video.steps. lang: the language of the interface shown in the video.
  */
+// The 16-second clip of the browser extension, shown on the IDM page. English on-screen text.
+const EXTENSION_VIDEO = { file: 'assets/video/aval-extension-en.mp4', poster: 'assets/video/aval-extension-en-poster.webp', lang: 'en' };
 const VIDEO = { file: 'assets/video/aval-demo-en.mp4', poster: 'assets/video/aval-demo-en-poster.webp', lang: 'en', chapters: [3, 6, 16, 21, 34] };
 /**
  * Mentions of Aval by others, shown between the features and the downloads. Empty: the section is not
@@ -776,6 +778,28 @@ function usePage(all, content, key) {
       </div>
     </section>
 ` : '';
+  // The IDM page: what the browser extension does, shown in a short clip, with the steps to install it.
+  // The player fetches nothing but its poster until the visitor presses play.
+  const ext = content.home.extension;
+  const browser = page.browser ? `
+    <section class="section container">
+      <aside class="extension" id="extension" aria-labelledby="extension-title">
+        <div class="extension-text">
+          <p class="tag">${esc(ext.badge)}</p>
+          <h2 id="extension-title" class="h3">${esc(page.browser.h2)}</h2>
+          <p>${esc(ext.p)}</p>
+          <p><a class="btn btn-secondary" href="${EXTENSION}">${DOWN_ICON}${esc(ext.button)}</a></p>
+          ${foldedSteps(ext.stepsTitle, ext.steps)}
+        </div>
+        <figure class="extension-video">
+          <video controls playsinline preload="none" poster="${up}${EXTENSION_VIDEO.poster}" aria-label="${esc(page.browser.label)}"${content.lang.code === EXTENSION_VIDEO.lang ? '' : ` lang="${EXTENSION_VIDEO.lang}"`}>
+            <source src="${up}${EXTENSION_VIDEO.file}" type="video/mp4">
+          </video>
+          <figcaption>${esc(page.browser.caption.replace('{seconds}', Math.round(mp4Seconds(path.join(ROOT, EXTENSION_VIDEO.file)))))}</figcaption>
+        </figure>
+      </aside>
+    </section>
+` : '';
   const table = page.table ? `
     <section class="section container" aria-labelledby="table-title">
       <h2 id="table-title">${esc(page.table.caption)}</h2>
@@ -807,7 +831,7 @@ ${stepItems(page.steps, '          ')}
     <section class="container guide-figure">
       ${figure(content, GUIDE_FIGURE[key], up, true)}
     </section>
-${next}
+${browser}${next}
     <section class="section container prose">
 ${proseBlocks(content, up, page.sections)}
     </section>

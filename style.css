@@ -414,6 +414,9 @@ html:not(.is-mac):not(.is-linux):not(.is-mobile) .os-windows .btn-primary:hover,
 .extension-text > p { margin-top: 12px; color: var(--ink-2); }
 .extension-text > p:has(.btn) { margin-top: 18px; }
 .extension .fold { margin-top: 10px; }
+.extension-video { margin: 0; }
+.extension-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #0b1113; }
+.extension-video figcaption { margin-top: 10px; color: var(--ink-2); font-size: .9375rem; }
 .browsers { display: grid; align-content: start; }
 .browsers div { padding: 14px 0; border-top: 1px solid var(--line); }
 .browsers div:first-child { border-top: 0; padding-top: 0; }
