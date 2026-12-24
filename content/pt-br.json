@@ -303,7 +303,7 @@
         { "t": "O Aval divide o arquivo", "d": "Até 16 conexões baixam as partes em paralelo. Uma visualização em tempo real mostra cada uma sendo preenchida." },
         { "t": "Ele retoma após uma interrupção", "d": "Conexão perdida, PC reiniciado: o download continua de onde parou, quando o servidor permite." }
       ],
-      "browser": { "h2": "Um clique no navegador envia o vídeo para o Aval", "label": "Vídeo: a extensão do navegador envia um vídeo para o Aval", "caption": "{seconds} segundos, gravação de tela, sem voz, textos em inglês: um clique na página, o link chega ao Aval e o download termina." },
+      "browser": { "h2": "Um clique no navegador envia o vídeo para o Aval", "label": "Vídeo: a extensão do navegador envia um vídeo para o Aval", "help": "O botão de download aparece quando o ponteiro passa sobre o vídeo. Depois do clique, escolha a qualidade na janela do Aval, que pode ter ficado atrás do navegador. Se a extensão não encontrar o aplicativo, abra o Aval.", "caption": "{seconds} segundos, gravação de tela, sem voz, textos em inglês: um clique na página envia o link para o Aval, a qualidade é confirmada lá e o download termina." },
       "sections": [
         { "h2": "No Mac", "p": ["O site do IDM só menciona o Windows. O Aval vem como imagem de disco assinada pelo desenvolvedor (Developer ID) e depois notarizada pela Apple, para Macs com Apple Silicon e Intel, a partir do macOS 12. Abra a imagem e arraste o Aval para Aplicativos: a extensão do Safari está incluída."], "list": [] },
         { "h2": "No Linux", "p": ["Dois pacotes para computadores x86-64 (Intel ou AMD): um AppImage, sem nada para instalar e que se atualiza sozinho, ou um .deb para Debian, Ubuntu e Mint."], "list": [] },

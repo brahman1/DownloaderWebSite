@@ -303,7 +303,7 @@
         { "t": "Aval splits the file", "d": "Up to 16 connections download the pieces in parallel. A live view shows each one filling up." },
         { "t": "It resumes after a cut", "d": "Connection lost, PC restarted: the download continues where it stopped, when the server allows it." }
       ],
-      "browser": { "h2": "One click in the browser sends the video to Aval", "label": "Video: the browser extension sends a video to Aval", "caption": "{seconds} seconds, screen recording, no voice: a click on the page, the link reaches Aval, the download finishes." },
+      "browser": { "h2": "One click in the browser sends the video to Aval", "label": "Video: the browser extension sends a video to Aval", "help": "The Download button shows when the pointer is over the video. After the click, choose the quality in the Aval window, which may be behind your browser. If the extension cannot find the app, open Aval.", "caption": "{seconds} seconds, screen recording, no voice: a click on the page sends the link to Aval, the quality is confirmed there, and the download finishes." },
       "sections": [
         { "h2": "On a Mac", "p": ["IDM's site only lists Windows. Aval comes as a disk image signed by its developer (Developer ID), then notarized by Apple, for Apple Silicon and Intel Macs, on macOS 12 or later. Open the image and drag Aval to Applications: the Safari extension is included."], "list": [] },
         { "h2": "On Linux", "p": ["Two packages for x86-64 computers (Intel or AMD): an AppImage, with nothing to install and which updates itself, or a .deb for Debian, Ubuntu and Mint."], "list": [] },

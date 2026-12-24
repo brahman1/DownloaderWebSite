@@ -790,6 +790,7 @@ function usePage(all, content, key) {
           <p>${esc(ext.p)}</p>
           <p><a class="btn btn-secondary" href="${EXTENSION}">${DOWN_ICON}${esc(ext.button)}</a></p>
           ${foldedSteps(ext.stepsTitle, ext.steps)}
+          <p class="small">${esc(page.browser.help)}</p>
         </div>
         <figure class="extension-video">
           <video controls playsinline preload="none" poster="${up}${EXTENSION_VIDEO.poster}" aria-label="${esc(page.browser.label)}"${content.lang.code === EXTENSION_VIDEO.lang ? '' : ` lang="${EXTENSION_VIDEO.lang}"`}>
