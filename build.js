@@ -59,6 +59,14 @@ const SITE_ID = `${BASE}#website`;
 // The official profile of the app (it names avaldownloader.com as its site).
 const X_HANDLE = '@avaldownloader';
 const X_PROFILE = 'https://x.com/avaldownloader';
+// The official accounts of Aval, in the order the footer shows them. Each one names avaldownloader.com as its site.
+const PROFILES = [
+  { name: 'X', url: X_PROFILE },
+  { name: 'YouTube', url: 'https://www.youtube.com/@avaldownloader' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@avaldownloader' },
+  { name: 'Instagram', url: 'https://www.instagram.com/avaldownloader/' },
+  { name: 'Trustpilot', url: 'https://www.trustpilot.com/review/avaldownloader.com' },
+];
 // The visit counter (GoatCounter): no cookie, no IP address stored, totals per hour. `code` is the name chosen
 // for the account (<code>.goatcounter.com); empty, no page has the counter. stats.html holds the same name.
 // The script is a copy of https://gc.zgo.at/count.v5.js (ISC licence), unchanged: the site loads nothing from
@@ -302,6 +310,7 @@ function footer(all, content, key) {
   const uses = guideKeys(content).map(page => `<li><a href="${up}${dirOf(content, page)}">${esc(pageOf(content, page).cardTitle)}</a></li>`).join('');
   const changelog = `${up}${dirOf(content, 'changelog')}`;
   const languages = versionsOf(all, key).map(other => `<li><a href="${(up + dirOf(other, key)) || './'}" lang="${other.lang.hreflang}" hreflang="${other.lang.hreflang}">${esc(other.lang.name)}</a></li>`).join('');
+  const profiles = PROFILES.map(profile => `<a href="${profile.url}" rel="me noopener">${esc(profile.name)}</a>`).join(' · ');
   return `  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -309,6 +318,7 @@ function footer(all, content, key) {
           <p class="brand">${logo(22)}<span>Aval</span></p>
           <p>${esc(ui.footerPlatforms)}</p>
           <p><a href="${changelog}">${esc(content.download.version)} ${esc(LATEST.version)}</a> · <time datetime="${esc(LATEST.date)}">${esc(longDate(content, LATEST.date))}</time></p>
+          <p class="footer-profiles">${profiles}</p>
         </div>
         <nav aria-label="${esc(ui.sitesTitle)}"><ul>${uses}</ul></nav>
         <ul><li><a href="${up}${dirOf(content, 'download')}">${esc(ui.downloadLink)}</a></li><li><a href="${changelog}">${esc(ui.changelog)}</a></li><li><a href="${up}privacy.html">${esc(ui.privacy)}</a></li></ul>
@@ -449,7 +459,7 @@ function homePage(all, content) {
     description: h.description,
     url: urlOf(content, 'home'),
     image: `${BASE}${SHARE_IMAGE.file}`,
-    sameAs: [X_PROFILE],
+    sameAs: PROFILES.map(profile => profile.url),
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Windows 10, Windows 11, macOS 12, Linux',
     softwareVersion: LATEST.version,
