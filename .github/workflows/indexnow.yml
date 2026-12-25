@@ -1,0 +1,29 @@
+name: Notify IndexNow once the pages are online
+
+# GitHub Pages publishes main a minute or two after the push, and the site has no
+# address that tells which commit is online. So the script compares each changed
+# page of the site, byte for byte, with the one in this commit, and sends only then.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the changed pages, then notify IndexNow
+        run: node indexnow.js --since "${{ github.event.before }}" --wait
