@@ -81,6 +81,9 @@ const VISITS = {
 };
 /** True for the text of the visit counter, to the last character: the only script allowed to send something. */
 const isVisitCounter = code => crypto.createHash('sha384').update(code.replace(/\r\n/g, '\n')).digest('base64') === VISITS.sha384;
+// A link to a file tells the counter it was clicked ("download-windows"...): the only count of the downloads started
+// from the site, since GitHub's own also holds the updates made by the app and the robots.
+const clicked = id => (VISITS.code ? ` data-goatcounter-click="download-${id}" data-goatcounter-title="${id}"` : '');
 const visitCounter = (key, up) => (VISITS.code && !VISITS.skip.includes(key) ? `
   <script data-goatcounter="https://${VISITS.code}.goatcounter.com/count" async src="${up}${VISITS.script}"></script>` : '');
 // The picture shown when a link is shared: the logo, the name and the queue. Its text is short and in English on every page.
@@ -430,7 +433,7 @@ function filesTable(content, release, withLinks) {
     return `          <tr role="row"${withLinks ? ` id="${file.id}"` : ''}>
             <th scope="row" role="rowheader"><span class="file-name">${esc(fileName(file.url))}</span><span class="file-for">${esc(label[file.id])}</span></th>
             <td role="cell" data-label="SHA-256"><span id="${id}">${hashCode(hash)}</span> <button type="button" class="copy" data-copy="${esc(hash)}" data-done="${esc(content.ui.copied)}" data-fail="${esc(content.ui.copyFailed)}" data-select="${id}" hidden>${esc(content.ui.copy)}<span class="sr-only"> SHA-256 · ${esc(fileName(file.url))}</span></button></td>${withLinks ? `
-            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="${file.url}">${DOWN_ICON}${esc(page.get)}<span class="sr-only"> ${esc(fileName(file.url))}</span></a></td>` : ''}
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="${file.url}"${clicked(file.id)}>${DOWN_ICON}${esc(page.get)}<span class="sr-only"> ${esc(fileName(file.url))}</span></a></td>` : ''}
           </tr>`;
   });
   return `<table class="files" role="table">
@@ -655,7 +658,7 @@ ${mentions}    <section class="section band" id="download" aria-labelledby="down
             <p class="tag">${esc(h.extension.badge)}</p>
             <h3 id="extension-title">${esc(h.extension.h3)}</h3>
             <p>${esc(h.extension.p)}</p>
-            <p><a class="btn btn-secondary" href="${EXTENSION}">${DOWN_ICON}${esc(h.extension.button)}</a></p>
+            <p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(h.extension.button)}</a></p>
             ${foldedSteps(h.extension.stepsTitle, h.extension.steps)}
           </div>
           <dl class="browsers">
@@ -798,7 +801,7 @@ function usePage(all, content, key) {
           <p class="tag">${esc(ext.badge)}</p>
           <h2 id="extension-title" class="h3">${esc(page.browser.h2)}</h2>
           <p>${esc(ext.p)}</p>
-          <p><a class="btn btn-secondary" href="${EXTENSION}">${DOWN_ICON}${esc(ext.button)}</a></p>
+          <p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(ext.button)}</a></p>
           ${foldedSteps(ext.stepsTitle, ext.steps)}
           <p class="small">${esc(page.browser.help)}</p>
         </div>
@@ -1017,7 +1020,12 @@ function downloadPage(all, content) {
     if (entry && entry.type === 'back_forward') manual = true;
     var chosen = manual ? null : files[wanted] ? wanted : (!hash && os === 'windows' ? 'windows' : null);
     var timer = null;
-    if (chosen) { c.add('dl-start'); timer = setTimeout(function () { timer = null; location.href = files[chosen]; }, 800); }
+    if (chosen) { c.add('dl-start'); timer = setTimeout(function () {
+      timer = null;
+      // The download that starts by itself is counted like a click on its button.
+      if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'download-' + chosen, title: chosen, event: true });
+      location.href = files[chosen];
+    }, 800); }
     document.addEventListener('click', function (event) {
       var link = event.target.closest && event.target.closest('a[href]');
       if (!link || !timer) return;
@@ -1028,7 +1036,9 @@ function downloadPage(all, content) {
       var kept = chosen || (files[wanted] ? wanted : os), name = chosen && files[chosen].slice(files[chosen].lastIndexOf('/') + 1);
       if (chosen) {
         [].forEach.call(document.querySelectorAll('.dl-file'), function (node) { node.textContent = name; });
-        document.getElementById('dl-manual').href = files[chosen];
+        var again = document.getElementById('dl-manual');
+        again.href = files[chosen];
+        if (again.dataset.goatcounterClick) { again.dataset.goatcounterClick = 'download-' + chosen; again.dataset.goatcounterTitle = chosen; }
       }
       var row = document.getElementById(files[wanted] ? wanted : chosen || '');
       if (row) row.classList.add('is-chosen');
@@ -1050,18 +1060,18 @@ ${header(all, content, 'download')}
       <p class="lead when-idle only-linux">${esc(page.linuxLead)}</p>
       <p class="lead only-mobile">${esc(page.mobile)}</p>
       <div class="actions when-start">
-        <a class="btn btn-secondary" id="dl-manual" href="${DOWNLOAD}">${DOWN_ICON}${esc(page.manual)}</a>
+        <a class="btn btn-secondary" id="dl-manual" href="${DOWNLOAD}"${clicked('windows')}>${DOWN_ICON}${esc(page.manual)}</a>
       </div>
       <div class="actions when-idle only-win">
-        <a class="btn btn-primary" href="${DOWNLOAD}">${DOWN_ICON}${esc(d.button)}</a>
+        <a class="btn btn-primary" href="${DOWNLOAD}"${clicked('windows')}>${DOWN_ICON}${esc(d.button)}</a>
       </div>
       <div class="actions when-idle only-mac">
-        <a class="btn btn-primary" href="${MAC.arm64}">${DOWN_ICON}${esc(d.macArm)}</a>
-        <a class="btn btn-secondary" href="${MAC.x64}">${DOWN_ICON}${esc(d.macIntel)}</a>
+        <a class="btn btn-primary" href="${MAC.arm64}"${clicked('mac-arm64')}>${DOWN_ICON}${esc(d.macArm)}</a>
+        <a class="btn btn-secondary" href="${MAC.x64}"${clicked('mac-x64')}>${DOWN_ICON}${esc(d.macIntel)}</a>
       </div>
       <div class="actions when-idle only-linux">
-        <a class="btn btn-primary" href="${LINUX.appimage}">${DOWN_ICON}${esc(d.linuxAppImage)}</a>
-        <a class="btn btn-secondary" href="${LINUX.deb}">${DOWN_ICON}${esc(d.linuxDeb)}</a>
+        <a class="btn btn-primary" href="${LINUX.appimage}"${clicked('linux-appimage')}>${DOWN_ICON}${esc(d.linuxAppImage)}</a>
+        <a class="btn btn-secondary" href="${LINUX.deb}"${clicked('linux-deb')}>${DOWN_ICON}${esc(d.linuxDeb)}</a>
       </div>
       <div class="actions only-mobile">
         <a class="btn btn-primary" href="#versions">${esc(ui.ctaMobile)}</a>
@@ -1102,7 +1112,7 @@ ${header(all, content, 'download')}
           <p class="tag">${esc(home.extension.badge)}</p>
           <h2 id="extension-title" class="h3">${esc(home.extension.h3)}</h2>
           <p>${esc(home.extension.p)}</p>
-          <p><a class="btn btn-secondary" href="${EXTENSION}">${DOWN_ICON}${esc(home.extension.button)}</a></p>
+          <p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(home.extension.button)}</a></p>
           ${foldedSteps(home.extension.stepsTitle, home.extension.steps)}
         </div>
         <dl class="browsers">

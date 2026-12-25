@@ -52,7 +52,12 @@
     if (entry && entry.type === 'back_forward') manual = true;
     var chosen = manual ? null : files[wanted] ? wanted : (!hash && os === 'windows' ? 'windows' : null);
     var timer = null;
-    if (chosen) { c.add('dl-start'); timer = setTimeout(function () { timer = null; location.href = files[chosen]; }, 800); }
+    if (chosen) { c.add('dl-start'); timer = setTimeout(function () {
+      timer = null;
+      // The download that starts by itself is counted like a click on its button.
+      if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'download-' + chosen, title: chosen, event: true });
+      location.href = files[chosen];
+    }, 800); }
     document.addEventListener('click', function (event) {
       var link = event.target.closest && event.target.closest('a[href]');
       if (!link || !timer) return;
@@ -63,7 +68,9 @@
       var kept = chosen || (files[wanted] ? wanted : os), name = chosen && files[chosen].slice(files[chosen].lastIndexOf('/') + 1);
       if (chosen) {
         [].forEach.call(document.querySelectorAll('.dl-file'), function (node) { node.textContent = name; });
-        document.getElementById('dl-manual').href = files[chosen];
+        var again = document.getElementById('dl-manual');
+        again.href = files[chosen];
+        if (again.dataset.goatcounterClick) { again.dataset.goatcounterClick = 'download-' + chosen; again.dataset.goatcounterTitle = chosen; }
       }
       var row = document.getElementById(files[wanted] ? wanted : chosen || '');
       if (row) row.classList.add('is-chosen');
@@ -112,18 +119,18 @@
       <p class="lead when-idle only-linux">Choose your package: the download starts when you click.</p>
       <p class="lead only-mobile">Aval installs on a Windows PC, a Mac or a Linux computer. Nothing is downloaded on this device: open this page on your computer.</p>
       <div class="actions when-start">
-        <a class="btn btn-secondary" id="dl-manual" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download not starting? Click here.</a>
+        <a class="btn btn-secondary" id="dl-manual" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe" data-goatcounter-click="download-windows" data-goatcounter-title="windows"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download not starting? Click here.</a>
       </div>
       <div class="actions when-idle only-win">
-        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download for Windows (.exe)</a>
+        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe" data-goatcounter-click="download-windows" data-goatcounter-title="windows"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download for Windows (.exe)</a>
       </div>
       <div class="actions when-idle only-mac">
-        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Apple Silicon (M1 and later)</a>
-        <a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Intel Mac</a>
+        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg" data-goatcounter-click="download-mac-arm64" data-goatcounter-title="mac-arm64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Apple Silicon (M1 and later)</a>
+        <a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg" data-goatcounter-click="download-mac-x64" data-goatcounter-title="mac-x64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Intel Mac</a>
       </div>
       <div class="actions when-idle only-linux">
-        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>AppImage (all distributions)</a>
-        <a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>.deb (Ubuntu, Debian, Mint)</a>
+        <a class="btn btn-primary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage" data-goatcounter-click="download-linux-appimage" data-goatcounter-title="linux-appimage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>AppImage (all distributions)</a>
+        <a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb" data-goatcounter-click="download-linux-deb" data-goatcounter-title="linux-deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>.deb (Ubuntu, Debian, Mint)</a>
       </div>
       <div class="actions only-mobile">
         <a class="btn btn-primary" href="#versions">See the desktop versions</a>
@@ -147,27 +154,27 @@
           <tr role="row" id="windows">
             <th scope="row" role="rowheader"><span class="file-name">Aval_Setup.exe</span><span class="file-for">Windows 10 and 11 (64-bit)</span></th>
             <td role="cell" data-label="SHA-256"><span id="sha-windows"><code class="hash"><span>d286a30b</span><wbr><span>d3f6fa0e</span><wbr><span>e2e932ad</span><wbr><span>a17992c1</span><wbr><span>1df5eee2</span><wbr><span>f0eaf1d6</span><wbr><span>73d4ce4f</span><wbr><span>bf740a58</span></code></span> <button type="button" class="copy" data-copy="d286a30bd3f6fa0ee2e932ada17992c11df5eee2f0eaf1d673d4ce4fbf740a58" data-done="Copied" data-fail="Could not copy: select the text by hand." data-select="sha-windows" hidden>Copy<span class="sr-only"> SHA-256 · Aval_Setup.exe</span></button></td>
-            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_Setup.exe</span></a></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Setup.exe" data-goatcounter-click="download-windows" data-goatcounter-title="windows"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_Setup.exe</span></a></td>
           </tr>
           <tr role="row" id="mac-arm64">
             <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_arm64.dmg</span><span class="file-for">macOS · Apple Silicon (M1 and later)</span></th>
             <td role="cell" data-label="SHA-256"><span id="sha-mac-arm64"><code class="hash"><span>67a72afd</span><wbr><span>5e7fa8cb</span><wbr><span>86ba9a07</span><wbr><span>740843ce</span><wbr><span>e15234a1</span><wbr><span>b341e6b2</span><wbr><span>3c582218</span><wbr><span>05be2f62</span></code></span> <button type="button" class="copy" data-copy="67a72afd5e7fa8cb86ba9a07740843cee15234a1b341e6b23c58221805be2f62" data-done="Copied" data-fail="Could not copy: select the text by hand." data-select="sha-mac-arm64" hidden>Copy<span class="sr-only"> SHA-256 · Aval_macOS_arm64.dmg</span></button></td>
-            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_macOS_arm64.dmg</span></a></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_arm64.dmg" data-goatcounter-click="download-mac-arm64" data-goatcounter-title="mac-arm64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_macOS_arm64.dmg</span></a></td>
           </tr>
           <tr role="row" id="mac-x64">
             <th scope="row" role="rowheader"><span class="file-name">Aval_macOS_x64.dmg</span><span class="file-for">macOS · Intel Mac</span></th>
             <td role="cell" data-label="SHA-256"><span id="sha-mac-x64"><code class="hash"><span>8a16b4b5</span><wbr><span>723c961c</span><wbr><span>ae2fd900</span><wbr><span>630a36b4</span><wbr><span>4f062c4b</span><wbr><span>0cfedc79</span><wbr><span>e7725604</span><wbr><span>d08cd92b</span></code></span> <button type="button" class="copy" data-copy="8a16b4b5723c961cae2fd900630a36b44f062c4b0cfedc79e7725604d08cd92b" data-done="Copied" data-fail="Could not copy: select the text by hand." data-select="sha-mac-x64" hidden>Copy<span class="sr-only"> SHA-256 · Aval_macOS_x64.dmg</span></button></td>
-            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_macOS_x64.dmg</span></a></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_macOS_x64.dmg" data-goatcounter-click="download-mac-x64" data-goatcounter-title="mac-x64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_macOS_x64.dmg</span></a></td>
           </tr>
           <tr role="row" id="linux-appimage">
             <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_x86_64.AppImage</span><span class="file-for">Linux · AppImage (all distributions)</span></th>
             <td role="cell" data-label="SHA-256"><span id="sha-linux-appimage"><code class="hash"><span>b5a4f9f1</span><wbr><span>63229a04</span><wbr><span>62a960e1</span><wbr><span>21d55a5b</span><wbr><span>eeef23fd</span><wbr><span>6625cee0</span><wbr><span>20000d1d</span><wbr><span>ab0e9c05</span></code></span> <button type="button" class="copy" data-copy="b5a4f9f163229a0462a960e121d55a5beeef23fd6625cee020000d1dab0e9c05" data-done="Copied" data-fail="Could not copy: select the text by hand." data-select="sha-linux-appimage" hidden>Copy<span class="sr-only"> SHA-256 · Aval_Linux_x86_64.AppImage</span></button></td>
-            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_Linux_x86_64.AppImage</span></a></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_x86_64.AppImage" data-goatcounter-click="download-linux-appimage" data-goatcounter-title="linux-appimage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_Linux_x86_64.AppImage</span></a></td>
           </tr>
           <tr role="row" id="linux-deb">
             <th scope="row" role="rowheader"><span class="file-name">Aval_Linux_amd64.deb</span><span class="file-for">Linux · .deb (Ubuntu, Debian, Mint)</span></th>
             <td role="cell" data-label="SHA-256"><span id="sha-linux-deb"><code class="hash"><span>f96ecd2e</span><wbr><span>b5130754</span><wbr><span>08210bee</span><wbr><span>12e9f816</span><wbr><span>0f1fa7c6</span><wbr><span>a249266b</span><wbr><span>dddf003c</span><wbr><span>d11292e2</span></code></span> <button type="button" class="copy" data-copy="f96ecd2eb513075408210bee12e9f8160f1fa7c6a249266bdddf003cd11292e2" data-done="Copied" data-fail="Could not copy: select the text by hand." data-select="sha-linux-deb" hidden>Copy<span class="sr-only"> SHA-256 · Aval_Linux_amd64.deb</span></button></td>
-            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_Linux_amd64.deb</span></a></td>
+            <td role="cell" class="file-get"><a class="btn btn-secondary btn-small" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Linux_amd64.deb" data-goatcounter-click="download-linux-deb" data-goatcounter-title="linux-deb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download<span class="sr-only"> Aval_Linux_amd64.deb</span></a></td>
           </tr>
           </tbody>
         </table>
@@ -215,7 +222,7 @@
           <p class="tag">Browser extension</p>
           <h2 id="extension-title" class="h3">The Aval button in your browser</h2>
           <p>The extension adds a download button on videos and images and sends your browser downloads to Aval. It links to the app by itself, no code to type. Sharing your sign-in on a site is done site by site, after you agree.</p>
-          <p><a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Extension.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download the extension (.zip)</a></p>
+          <p><a class="btn btn-secondary" href="https://github.com/brahman1/DownloaderWebSite/releases/latest/download/Aval_Extension.zip" data-goatcounter-click="download-extension" data-goatcounter-title="extension"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Download the extension (.zip)</a></p>
           <details class="fold">
             <summary>Install the extension by hand (Chrome, Edge, Brave)</summary>
             <ol class="steps">

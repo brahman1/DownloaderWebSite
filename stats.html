@@ -115,6 +115,7 @@
         </div>
         <div class="tiles">
           <div class="panel main-figure"><span>Pages vues</span><b id="v-total">…</b><small id="v-delta"></small></div>
+          <div class="panel"><span>Téléchargements lancés depuis le site</span><b id="v-clicks">…</b><small id="v-clicks-note"></small></div>
           <div class="panel"><span>Page de téléchargement ouverte</span><b id="v-download">…</b><small>fois, toutes langues confondues</small></div>
           <div class="panel"><span>Heure la plus active</span><b id="v-hour">…</b><small id="v-hour-note"></small></div>
           <div class="panel"><span>Premier pays</span><b id="v-country">…</b><small id="v-country-note"></small></div>
@@ -246,6 +247,7 @@
       const HOST = `https://${VISITS_CODE}.goatcounter.com`;
       const KEY = 'aval-visits-key';
       const SINCE = '2026-12-23';
+      const CLICKS_SINCE = '25 décembre 2026';
       // The lists of the content blockers hold goatcounter.com: Brave refuses it out of the box.
       const BLOCKED = 'Ce navigateur bloque GoatCounter. Dans Brave : clique sur le lion, à droite de l\'adresse, et désactive les protections pour ce site. La page se recharge et tes statistiques s\'affichent. Avec un autre bloqueur, autorise ce site ; ou ouvre cette page dans Chrome.';
       const $ = id => document.getElementById(id);
@@ -450,6 +452,11 @@
           const [pages, map] = await Promise.all([ask('hits', { ...range, limit: 100 }), frenchPages()]);
           if (stale()) return;
           const hits = (pages.hits || []).filter(hit => !hit.event);
+          // The clicks on the links to the files, and the download the download page starts by itself. Counted since CLICKS_SINCE.
+          const clicks = (pages.hits || []).filter(hit => hit.event && /^\/?download-/.test(hit.path)).map(hit => ({ id: hit.path.replace(/^\/?download-/, ''), count: hit.count }));
+          const group = test => sum(clicks.filter(click => test(click.id)).map(click => click.count));
+          $('v-clicks').textContent = fmt(group(id => id !== 'extension'));
+          $('v-clicks-note').textContent = `Windows ${fmt(group(id => id === 'windows'))}, Mac ${fmt(group(id => id.startsWith('mac')))}, Linux ${fmt(group(id => id.startsWith('linux')))}, extension ${fmt(group(id => id === 'extension'))}. Compté depuis le ${CLICKS_SINCE}.`;
           $('v-download').textContent = fmt(sum(hits.filter(hit => DOWNLOAD.includes(clean(hit.path))).map(hit => hit.count)));
           const share = rows => sum(rows.map(row => row.count)) || 1;
           const rows = hits.map(hit => pageName(hit, map));
