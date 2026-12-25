@@ -659,7 +659,7 @@ ${mentions}    <section class="section band" id="download" aria-labelledby="down
             <p class="tag">${esc(h.extension.badge)}</p>
             <h3 id="extension-title">${esc(h.extension.h3)}</h3>
             <p>${esc(h.extension.p)}</p>
-            ${foldedSteps(h.extension.stepsTitle, h.extension.steps, '', '', `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(h.extension.button)}</a></p>`)}
+            ${foldedSteps(h.extension.stepsTitle, h.extension.steps, '', h.extension.stepsNote, `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(h.extension.button)}</a></p>`)}
           </div>
           <dl class="browsers">
 ${h.extension.browsers.map(item => `            <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}
@@ -801,7 +801,7 @@ function usePage(all, content, key) {
           <p class="tag">${esc(ext.badge)}</p>
           <h2 id="extension-title" class="h3">${esc(page.browser.h2)}</h2>
           <p>${esc(ext.p)}</p>
-          ${foldedSteps(ext.stepsTitle, ext.steps, '', '', `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(ext.button)}</a></p>`)}
+          ${foldedSteps(ext.stepsTitle, ext.steps, '', ext.stepsNote, `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(ext.button)}</a></p>`)}
           <p class="small">${esc(page.browser.help)}</p>
         </div>
         <figure class="extension-video">
@@ -1111,7 +1111,7 @@ ${header(all, content, 'download')}
           <p class="tag">${esc(home.extension.badge)}</p>
           <h2 id="extension-title" class="h3">${esc(home.extension.h3)}</h2>
           <p>${esc(home.extension.p)}</p>
-          ${foldedSteps(home.extension.stepsTitle, home.extension.steps, '', '', `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(home.extension.button)}</a></p>`)}
+          ${foldedSteps(home.extension.stepsTitle, home.extension.steps, '', home.extension.stepsNote, `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(home.extension.button)}</a></p>`)}
         </div>
         <dl class="browsers">
 ${home.extension.browsers.map(item => `          <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}

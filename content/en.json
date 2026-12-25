@@ -155,6 +155,7 @@
       ],
       "button": "Download the extension (.zip)",
       "stepsTitle": "Without the app's guide: install the extension by hand (Chrome, Edge, Brave)",
+      "stepsNote": "Installed by hand, the extension does not update with the app: for a new version, download the .zip again and reload it in the browser.",
       "steps": [
         { "t": "Unzip the file", "d": "Keep the \"Aval-extension\" folder somewhere it will stay, for example in Documents: the browser loads it from there." },
         { "t": "Open the extensions page", "d": "Type chrome://extensions in the address bar (edge://extensions in Edge), then turn on \"Developer mode\" at the top right." },

@@ -155,6 +155,7 @@
       ],
       "button": "Erweiterung herunterladen (.zip)",
       "stepsTitle": "Ohne die Anleitung der App: Erweiterung von Hand installieren (Chrome, Edge, Brave)",
+      "stepsNote": "Von Hand installiert, aktualisiert sich die Erweiterung nicht mit der App: Für eine neue Version lädst du die .zip-Datei erneut herunter und lädst die Erweiterung im Browser neu.",
       "steps": [
         { "t": "Datei entpacken", "d": "Lege den Ordner „Aval-extension“ an einen festen Ort, zum Beispiel in Dokumente: Der Browser lädt ihn von dort." },
         { "t": "Erweiterungsseite öffnen", "d": "Gib chrome://extensions in die Adressleiste ein (edge://extensions in Edge) und aktiviere oben rechts den „Entwicklermodus“." },

@@ -155,6 +155,7 @@
       ],
       "button": "Télécharger l'extension (.zip)",
       "stepsTitle": "Sans le guide de l'app : installer l'extension à la main (Chrome, Edge, Brave)",
+      "stepsNote": "Installée à la main, l'extension ne se met pas à jour avec l'app : pour une nouvelle version, retéléchargez le .zip et rechargez-la dans le navigateur.",
       "steps": [
         { "t": "Décompressez le fichier", "d": "Rangez le dossier « Aval-extension » à un endroit où il restera, par exemple dans Documents : le navigateur le charge depuis là." },
         { "t": "Ouvrez la page des extensions", "d": "Tapez chrome://extensions dans la barre d'adresse (edge://extensions dans Edge), puis activez le « Mode développeur » en haut à droite." },

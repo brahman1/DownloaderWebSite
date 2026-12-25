@@ -155,6 +155,7 @@
       ],
       "button": "Baixar a extensão (.zip)",
       "stepsTitle": "Sem o guia do app: instalar a extensão manualmente (Chrome, Edge, Brave)",
+      "stepsNote": "Instalada manualmente, a extensão não é atualizada junto com o app: para uma versão nova, baixe o .zip de novo e recarregue-a no navegador.",
       "steps": [
         { "t": "Descompacte o arquivo", "d": "Guarde a pasta \"Aval-extension\" em um lugar onde ela vai ficar, por exemplo em Documentos: o navegador a carrega de lá." },
         { "t": "Abra a página de extensões", "d": "Digite chrome://extensions na barra de endereço (edge://extensions no Edge) e ative o \"Modo do desenvolvedor\" no canto superior direito." },
