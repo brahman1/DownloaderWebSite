@@ -151,7 +151,7 @@
         { "t": "Chrome, Brave, Chromium", "d": "Installation depuis l'app Aval : elle ouvre le navigateur et affiche les étapes restantes, quatre sous Windows et Linux, trois sur Mac. Installée ainsi, l'extension se met à jour avec l'app." },
         { "t": "Edge", "d": "L'app ouvre la fiche de l'extension dans la boutique de modules d'Edge, où vous l'ajoutez. Edge la met ensuite à jour." },
         { "t": "Safari", "d": "L'extension est fournie avec l'app Mac : activez-la dans Safari > Réglages > Extensions." },
-        { "t": "Firefox", "d": "L'extension a été envoyée à la boutique de Mozilla. Elle sera proposée ici dès sa publication." }
+        { "t": "Firefox", "d": "L'extension est dans la boutique de Mozilla, où vous l'ajoutez à Firefox. Ses mises à jour viennent de cette boutique.", "link": "Aval dans la boutique de Mozilla" }
       ],
       "button": "Télécharger l'extension (.zip)",
       "stepsTitle": "Sans le guide de l'app : installer l'extension à la main (Chrome, Edge, Brave)",

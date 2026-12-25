@@ -151,7 +151,7 @@
         { "t": "Chrome, Brave, Chromium", "d": "Installed from the Aval app: it opens the browser and shows the steps left, four on Windows and Linux, three on a Mac. Installed this way, the extension updates with the app." },
         { "t": "Edge", "d": "The app opens the extension's page in Edge's add-on store, where you add it. Edge then keeps it up to date." },
         { "t": "Safari", "d": "The extension comes with the Mac app: turn it on in Safari > Settings > Extensions." },
-        { "t": "Firefox", "d": "The extension has been sent to Mozilla's add-on store. It will be offered here once it is published." }
+        { "t": "Firefox", "d": "The extension is on Mozilla's add-on store, where you add it to Firefox. Its updates come from that store.", "link": "Aval on Mozilla's add-on store" }
       ],
       "button": "Download the extension (.zip)",
       "stepsTitle": "Without the app's guide: install the extension by hand (Chrome, Edge, Brave)",

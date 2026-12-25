@@ -18,6 +18,9 @@ const RELEASES = 'https://github.com/brahman1/DownloaderWebSite/releases/latest'
 const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
 /** The extension as a .zip, for installing it by hand. The app's own guided installation is the main path. */
 const EXTENSION = `${RELEASES}/download/Aval_Extension.zip`;
+// The extension's page on Mozilla's add-on store: the Firefox card of the browsers links to it (its "link" text).
+const FIREFOX = 'https://addons.mozilla.org/addon/aval-downloader/';
+const browserCard = item => `<div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}${item.link ? ` <a href="${FIREFOX}" rel="noopener">${esc(item.link)}</a>` : ''}</dd></div>`;
 /** Mac disk images, signed and notarized; the app's updater looks for these exact names. */
 const MAC = { arm64: `${RELEASES}/download/Aval_macOS_arm64.dmg`, x64: `${RELEASES}/download/Aval_macOS_x64.dmg` };
 /** Linux packages (64-bit): the AppImage for every distribution, the .deb for Debian and Ubuntu. */
@@ -662,7 +665,7 @@ ${mentions}    <section class="section band" id="download" aria-labelledby="down
             ${foldedSteps(h.extension.stepsTitle, h.extension.steps, '', h.extension.stepsNote, `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(h.extension.button)}</a></p>`)}
           </div>
           <dl class="browsers">
-${h.extension.browsers.map(item => `            <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}
+${h.extension.browsers.map(item => `            ${browserCard(item)}`).join('\n')}
           </dl>
         </aside>
       </div>
@@ -1114,7 +1117,7 @@ ${header(all, content, 'download')}
           ${foldedSteps(home.extension.stepsTitle, home.extension.steps, '', home.extension.stepsNote, `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(home.extension.button)}</a></p>`)}
         </div>
         <dl class="browsers">
-${home.extension.browsers.map(item => `          <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}
+${home.extension.browsers.map(item => `          ${browserCard(item)}`).join('\n')}
         </dl>
       </aside>
       <p class="note">${esc(ui.footerLegal)}</p>
