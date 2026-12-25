@@ -1,6 +1,7 @@
 [
  { "version": "1.7.13", "date": "2026-12-25", "size": 187370790, "sha256": "bb10e87dd5e5b2e2c76b4965aee827e63aa3ae6d94157a7d7530e5b8d8317c3c",
-   "linux": { "Aval_Linux_x86_64.AppImage": "55601943ca2148331ec87bf005369230a28c496a631f4ca76f23a856783decb4", "Aval_Linux_amd64.deb": "4a056ca620fbbfbe9770e6539768eb0286dda269a2a1c26c79590a440a784f8a" } },
+   "linux": { "Aval_Linux_x86_64.AppImage": "55601943ca2148331ec87bf005369230a28c496a631f4ca76f23a856783decb4", "Aval_Linux_amd64.deb": "4a056ca620fbbfbe9770e6539768eb0286dda269a2a1c26c79590a440a784f8a" },
+   "mac": { "arm64": "7f97b43ebc52d6ae142a3ceedadeb9bd7e4b8b9fbc4189dd9ceb16a3e53786bf", "x64": "75c7151de3db9de5451b9228394df1f247c05a020849e8576f3ca8e40aaf8b2c" } },
  { "version": "1.7.11", "date": "2026-12-24", "size": 187367713, "sha256": "d286a30bd3f6fa0ee2e932ada17992c11df5eee2f0eaf1d673d4ce4fbf740a58",
    "linux": { "Aval_Linux_x86_64.AppImage": "b5a4f9f163229a0462a960e121d55a5beeef23fd6625cee020000d1dab0e9c05", "Aval_Linux_amd64.deb": "f96ecd2eb513075408210bee12e9f8160f1fa7c6a249266bdddf003cd11292e2" },
    "mac": { "arm64": "67a72afd5e7fa8cb86ba9a07740843cee15234a1b341e6b23c58221805be2f62", "x64": "8a16b4b5723c961cae2fd900630a36b44f062c4b0cfedc79e7725604d08cd92b" } },
