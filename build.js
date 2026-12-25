@@ -16,7 +16,7 @@ const ROOT = __dirname;
 const BASE = 'https://avaldownloader.com/';
 const RELEASES = 'https://github.com/brahman1/DownloaderWebSite/releases/latest';
 const DOWNLOAD = `${RELEASES}/download/Aval_Setup.exe`;
-/** Manual install of the browser extension, until it is listed on the stores. */
+/** The extension as a .zip, for installing it by hand. The app's own guided installation is the main path. */
 const EXTENSION = `${RELEASES}/download/Aval_Extension.zip`;
 /** Mac disk images, signed and notarized; the app's updater looks for these exact names. */
 const MAC = { arm64: `${RELEASES}/download/Aval_macOS_arm64.dmg`, x64: `${RELEASES}/download/Aval_macOS_x64.dmg` };
@@ -381,12 +381,13 @@ function figure(content, kind, up, eager = false) {
 }
 
 const stepItems = (steps, indent = '        ') => steps.map(step => `${indent}<li><strong>${esc(step.t)}</strong><span>${esc(step.d)}</span></li>`).join('\n');
-const foldedSteps = (label, steps, id = '', intro = '') => `<details class="fold"${id ? ` id="${id}"` : ''}>
+const foldedSteps = (label, steps, id = '', intro = '', after = '') => `<details class="fold"${id ? ` id="${id}"` : ''}>
             <summary>${esc(label)}</summary>${intro ? `
             <p>${esc(intro)}</p>` : ''}
             <ol class="steps">
 ${stepItems(steps, '              ')}
-            </ol>
+            </ol>${after ? `
+            ${after}` : ''}
           </details>`;
 const ticks = (items, indent = '          ') => `<ul class="ticks">
 ${items.map(item => `${indent}  <li>${esc(item)}</li>`).join('\n')}
@@ -658,8 +659,7 @@ ${mentions}    <section class="section band" id="download" aria-labelledby="down
             <p class="tag">${esc(h.extension.badge)}</p>
             <h3 id="extension-title">${esc(h.extension.h3)}</h3>
             <p>${esc(h.extension.p)}</p>
-            <p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(h.extension.button)}</a></p>
-            ${foldedSteps(h.extension.stepsTitle, h.extension.steps)}
+            ${foldedSteps(h.extension.stepsTitle, h.extension.steps, '', '', `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(h.extension.button)}</a></p>`)}
           </div>
           <dl class="browsers">
 ${h.extension.browsers.map(item => `            <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}
@@ -801,8 +801,7 @@ function usePage(all, content, key) {
           <p class="tag">${esc(ext.badge)}</p>
           <h2 id="extension-title" class="h3">${esc(page.browser.h2)}</h2>
           <p>${esc(ext.p)}</p>
-          <p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(ext.button)}</a></p>
-          ${foldedSteps(ext.stepsTitle, ext.steps)}
+          ${foldedSteps(ext.stepsTitle, ext.steps, '', '', `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(ext.button)}</a></p>`)}
           <p class="small">${esc(page.browser.help)}</p>
         </div>
         <figure class="extension-video">
@@ -1112,8 +1111,7 @@ ${header(all, content, 'download')}
           <p class="tag">${esc(home.extension.badge)}</p>
           <h2 id="extension-title" class="h3">${esc(home.extension.h3)}</h2>
           <p>${esc(home.extension.p)}</p>
-          <p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(home.extension.button)}</a></p>
-          ${foldedSteps(home.extension.stepsTitle, home.extension.steps)}
+          ${foldedSteps(home.extension.stepsTitle, home.extension.steps, '', '', `<p><a class="btn btn-secondary" href="${EXTENSION}"${clicked('extension')}>${DOWN_ICON}${esc(home.extension.button)}</a></p>`)}
         </div>
         <dl class="browsers">
 ${home.extension.browsers.map(item => `          <div><dt>${esc(item.t)}</dt><dd>${esc(item.d)}</dd></div>`).join('\n')}

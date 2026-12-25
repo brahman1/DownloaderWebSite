@@ -146,14 +146,15 @@
     "extension": {
       "badge": "Browser extension",
       "h3": "The Aval button in your browser",
-      "p": "The extension adds a download button on videos and images and sends your browser downloads to Aval. It links to the app by itself, no code to type. Sharing your sign-in on a site is done site by site, after you agree.",
+      "p": "The extension adds a download button on videos and images and sends your browser downloads to Aval. The app offers to install it when it opens and tells you once the browser is linked, with no code to type. Sharing your sign-in on a site is done site by site, after you agree.",
       "browsers": [
-        { "t": "Chrome, Edge, Brave", "d": "Installed by hand from the .zip file, in one minute. The store listings are under review." },
+        { "t": "Chrome, Brave, Chromium", "d": "Installed from the Aval app: it opens the browser and shows the steps left, four on Windows and Linux, three on a Mac. Installed this way, the extension updates with the app." },
+        { "t": "Edge", "d": "The app opens the extension's page in Edge's add-on store, where you add it. Edge then keeps it up to date." },
         { "t": "Safari", "d": "The extension comes with the Mac app: turn it on in Safari > Settings > Extensions." },
         { "t": "Firefox", "d": "The extension has been sent to Mozilla's add-on store. It will be offered here once it is published." }
       ],
       "button": "Download the extension (.zip)",
-      "stepsTitle": "Install the extension by hand (Chrome, Edge, Brave)",
+      "stepsTitle": "Without the app's guide: install the extension by hand (Chrome, Edge, Brave)",
       "steps": [
         { "t": "Unzip the file", "d": "Keep the \"Aval-extension\" folder somewhere it will stay, for example in Documents: the browser loads it from there." },
         { "t": "Open the extensions page", "d": "Type chrome://extensions in the address bar (edge://extensions in Edge), then turn on \"Developer mode\" at the top right." },
@@ -213,7 +214,7 @@
         { "q": "What happens to my data?", "a": "Downloads, history and cookies stay on your computer. The app only connects to download, to check your licence and to look for updates. This website sets no cookies. It counts visits with GoatCounter, without storing your IP address." },
         { "q": "Can I download anything?", "a": "No. Only download what you have the right to download: your own videos, free content, or content whose author allows it. Aval does not get around DRM protection. Respect each site's terms and copyright law." },
         { "q": "Is Aval safe?", "a": "Aval contains no advertising, no tracker and no bundled software. Each installer has its SHA-256 published on the \"What's new\" page, so you can check that the file is the official one. The Mac disk images are notarized by Apple. The Windows installer is not signed with a certificate, so SmartScreen may show a warning the first time." },
-        { "q": "Do I need the browser extension?", "a": "No. You can paste links in the app. The extension adds a download button on videos and images, sends your browser downloads to Aval and can share your sign-in on a site, one site at a time and after asking you." },
+        { "q": "Do I need the browser extension?", "a": "No. You can paste links in the app. The extension adds a download button on videos and images, sends your browser downloads to Aval and can share your sign-in on a site, one site at a time and after asking you. The app offers to install it when it opens." },
         { "q": "Why the name Aval?", "a": "Aval is French for downstream: the place where everything you download ends up." }
       ]
     },
@@ -331,7 +332,7 @@
       "faqTitle": "Questions about switching",
       "faq": [
         { "q": "Is Aval free?", "a": "Yes: 14 days with everything unlocked, then a free version with limits (1080p, 2 downloads at a time). Aval Pro raises them." },
-        { "q": "Does Aval catch downloads from my browser?", "a": "Yes, with its extension for Chrome, Edge and Brave. It links to the app by itself, without a code. Until it is listed on the stores, it installs by hand in one minute." },
+        { "q": "Does Aval catch downloads from my browser?", "a": "Yes, with its extension for Chrome, Edge, Brave and Chromium. The app guides the installation, and the extension links to it by itself, without a code." },
         { "q": "Can I keep both programs?", "a": "Yes. Aval installs separately. If both browser extensions are active, turn off download capture in one of them so they do not catch the same file." }
       ],
       "cta": { "h2": "Try Aval on your next download", "p": "14-day Pro trial, then free. No account needed." }

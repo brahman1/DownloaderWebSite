@@ -146,14 +146,15 @@
     "extension": {
       "badge": "Extension du navigateur",
       "h3": "Le bouton Aval dans votre navigateur",
-      "p": "L'extension ajoute un bouton de téléchargement sur les vidéos et les images, et confie à Aval les téléchargements de votre navigateur. Elle se relie seule à l'app, sans code à saisir. Le partage de votre connexion à un site se fait site par site, après votre accord.",
+      "p": "L'extension ajoute un bouton de téléchargement sur les vidéos et les images, et confie à Aval les téléchargements de votre navigateur. L'app propose de l'installer à son ouverture et vous dit quand le navigateur est relié, sans code à saisir. Le partage de votre connexion à un site se fait site par site, après votre accord.",
       "browsers": [
-        { "t": "Chrome, Edge, Brave", "d": "Installation à la main avec le fichier .zip, en une minute. Les fiches des boutiques sont en cours d'examen." },
+        { "t": "Chrome, Brave, Chromium", "d": "Installation depuis l'app Aval : elle ouvre le navigateur et affiche les étapes restantes, quatre sous Windows et Linux, trois sur Mac. Installée ainsi, l'extension se met à jour avec l'app." },
+        { "t": "Edge", "d": "L'app ouvre la fiche de l'extension dans la boutique de modules d'Edge, où vous l'ajoutez. Edge la met ensuite à jour." },
         { "t": "Safari", "d": "L'extension est fournie avec l'app Mac : activez-la dans Safari > Réglages > Extensions." },
         { "t": "Firefox", "d": "L'extension a été envoyée à la boutique de Mozilla. Elle sera proposée ici dès sa publication." }
       ],
       "button": "Télécharger l'extension (.zip)",
-      "stepsTitle": "Installer l'extension à la main (Chrome, Edge, Brave)",
+      "stepsTitle": "Sans le guide de l'app : installer l'extension à la main (Chrome, Edge, Brave)",
       "steps": [
         { "t": "Décompressez le fichier", "d": "Rangez le dossier « Aval-extension » à un endroit où il restera, par exemple dans Documents : le navigateur le charge depuis là." },
         { "t": "Ouvrez la page des extensions", "d": "Tapez chrome://extensions dans la barre d'adresse (edge://extensions dans Edge), puis activez le « Mode développeur » en haut à droite." },
@@ -213,7 +214,7 @@
         { "q": "Que deviennent mes données ?", "a": "Les téléchargements, l'historique et les cookies restent sur votre ordinateur. L'app ne se connecte que pour télécharger, vérifier votre licence et chercher les mises à jour. Ce site ne dépose aucun cookie. Il compte les visites avec GoatCounter, sans conserver votre adresse IP." },
         { "q": "Puis-je tout télécharger ?", "a": "Non. Ne téléchargez que ce que vous avez le droit de télécharger : vos propres vidéos, des contenus libres, ou des contenus dont l'auteur l'autorise. Aval ne contourne pas les protections DRM. Respectez les conditions de chaque site et le droit d'auteur." },
         { "q": "Aval est-il sûr ?", "a": "Aval ne contient ni publicité, ni traceur, ni logiciel ajouté. Le SHA-256 de chaque installeur est publié sur la page « Nouveautés », pour vérifier que le fichier est bien l'officiel. Les images disque Mac sont notarisées par Apple. L'installeur Windows n'est pas signé par un certificat : SmartScreen peut donc afficher un avertissement la première fois." },
-        { "q": "Ai-je besoin de l'extension du navigateur ?", "a": "Non. Vous pouvez coller les liens dans l'app. L'extension ajoute un bouton de téléchargement sur les vidéos et les images, confie à Aval les téléchargements du navigateur et peut partager votre connexion à un site, site par site et après vous l'avoir demandé." },
+        { "q": "Ai-je besoin de l'extension du navigateur ?", "a": "Non. Vous pouvez coller les liens dans l'app. L'extension ajoute un bouton de téléchargement sur les vidéos et les images, confie à Aval les téléchargements du navigateur et peut partager votre connexion à un site, site par site et après vous l'avoir demandé. L'app propose de l'installer à son ouverture." },
         { "q": "Pourquoi le nom Aval ?", "a": "L'aval, c'est le sens du courant : là où arrive tout ce que vous téléchargez." }
       ]
     },
@@ -331,7 +332,7 @@
       "faqTitle": "Questions sur le changement",
       "faq": [
         { "q": "Aval est-il gratuit ?", "a": "Oui : 14 jours avec tout débloqué, puis une version gratuite avec des limites (1080p, 2 téléchargements à la fois). Aval Pro les relève." },
-        { "q": "Aval récupère-t-il les téléchargements de mon navigateur ?", "a": "Oui, avec son extension pour Chrome, Edge et Brave. Elle se relie seule à l'app, sans code. En attendant sa fiche sur les boutiques, elle s'installe à la main en une minute." },
+        { "q": "Aval récupère-t-il les téléchargements de mon navigateur ?", "a": "Oui, avec son extension pour Chrome, Edge, Brave et Chromium. L'app guide l'installation, et l'extension se relie seule à l'app, sans code." },
         { "q": "Puis-je garder les deux logiciels ?", "a": "Oui. Aval s'installe à part. Si les deux extensions navigateur sont actives, désactivez la capture des téléchargements dans l'une des deux pour qu'elles ne prennent pas le même fichier." }
       ],
       "cta": { "h2": "Essayez Aval sur votre prochain téléchargement", "p": "Essai Pro de 14 jours, puis gratuit. Aucun compte à créer." }
